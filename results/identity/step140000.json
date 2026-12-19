@@ -1,0 +1,2002 @@
+{
+  "export": {
+    "embed_out.weight": "892e446ad8ed5c583a7ff9136a9b321bdacbe4fcfb2e275a29305d4d247b2ba7",
+    "gpt_neox.embed_in.weight": "dd6a16c60eef1f0eda1e3a5aa13627eb2d158471efe293b6d9d03d26522bc7e3",
+    "gpt_neox.final_layer_norm.bias": "88436d79e16d82c1dfa97df4f5ebb42f7cc7657951abeeb846e58384b44fd5c2",
+    "gpt_neox.final_layer_norm.weight": "028a815b610d12bc2b21892f85a7df037e6800636de991461fcb692eff688868",
+    "gpt_neox.layers.0.attention.dense.bias": "5575453cf8757a0c046f3b8f671c11e07b2847bc60c7eb664eaafcf67327a4be",
+    "gpt_neox.layers.0.attention.dense.weight": "e4b95ff25805ff8a5b253c78751e26e5ab35f4c07f351800843368e9a9580d3c",
+    "gpt_neox.layers.0.attention.query_key_value.bias": "c00d2323079b18105fab6a5b25b543404307ae0e8c4caaec87d9007da064128f",
+    "gpt_neox.layers.0.attention.query_key_value.weight": "d043da7355891f0e6791be591989bb0e0d5eb9253016cf86ce7ac9d0f4b674bc",
+    "gpt_neox.layers.0.input_layernorm.bias": "c3dcc8498d6a7acdf81160b00dc8aa3160078a75bc66e11b24bcdccbdd6545d2",
+    "gpt_neox.layers.0.input_layernorm.weight": "e08e44301776bbcc4b5c14b45062c7eadc47a3e25ea1e9b669de58d5e4a6634c",
+    "gpt_neox.layers.0.mlp.dense_4h_to_h.bias": "0c81c3e905a60ef1c92238f310c23cf3a682ee23e023fa9c7416e221a648c2e8",
+    "gpt_neox.layers.0.mlp.dense_4h_to_h.weight": "a8f117be2f83b8563b661b92e7c847386e936fe7529aacfb8ae5e05c6c5247bd",
+    "gpt_neox.layers.0.mlp.dense_h_to_4h.bias": "6c5d0ec82f4459c769b2bf54d9e026df5bfcb6d9459db0b9629b998983d4cebb",
+    "gpt_neox.layers.0.mlp.dense_h_to_4h.weight": "84a1d957c5a17d9c3935c625b23544d51ba2ddcbdce8a1b8836752e67c02a1bd",
+    "gpt_neox.layers.0.post_attention_layernorm.bias": "b7a12ff05445352efe2c2606f6d609fbb72899fb7a480d1b4be1c1832112a5f6",
+    "gpt_neox.layers.0.post_attention_layernorm.weight": "5f0ab8d83e64f5769341d9fef3b68ffbc6beecb73c7de0a62271532ded0712cb",
+    "gpt_neox.layers.1.attention.dense.bias": "6623ee6aa3afe988bb4a55ec310af74887465afc06fca79657188bd48627a4f4",
+    "gpt_neox.layers.1.attention.dense.weight": "f55590262d5e5ca2499037286528ed9e67e7b7cf490fbcd5ee7a4eb825930b08",
+    "gpt_neox.layers.1.attention.query_key_value.bias": "acd2c6028fa6b99a2c43dd045d5330e284a23c58abf7b74f721f5628bde9307c",
+    "gpt_neox.layers.1.attention.query_key_value.weight": "5db58b75d2d4d42e81c9414f269766383034fc089801051ba82bbabe3d3c7989",
+    "gpt_neox.layers.1.input_layernorm.bias": "9ec484f1d60abb6767d632b9c7a767ffb76818816a2659622b7a8978845b0cdd",
+    "gpt_neox.layers.1.input_layernorm.weight": "9e162ca0af9c659b0462c75119b573312c09771212f14274434ee91fab70bef8",
+    "gpt_neox.layers.1.mlp.dense_4h_to_h.bias": "4379e888c47389f7d08b92b400965b5c7f40abdbadc946390c921abb10e0ab65",
+    "gpt_neox.layers.1.mlp.dense_4h_to_h.weight": "163ee79395fb77f3c867dbaf12def48fa01619257b0b57ffda1ff8bee9faf34f",
+    "gpt_neox.layers.1.mlp.dense_h_to_4h.bias": "2d8981bd250062f26474d4ff61eae865218129de321a76775fbeac232e67c4a6",
+    "gpt_neox.layers.1.mlp.dense_h_to_4h.weight": "ff26749bd0b749935398c7303f1310afb255440335f2baf8985d7cb204e70bb7",
+    "gpt_neox.layers.1.post_attention_layernorm.bias": "8f96b8ea57a1b617290861925b91ba815c26bf793d2906a98603e4ef90a11182",
+    "gpt_neox.layers.1.post_attention_layernorm.weight": "e11433cab4d7ac28fe9adbd0e684aa19956c3f36ae93652871757f502fae560d",
+    "gpt_neox.layers.10.attention.dense.bias": "9b46a95c926fd5978c3ac54b46ccaf46816a854b8eca147842684fd3cac051df",
+    "gpt_neox.layers.10.attention.dense.weight": "1379f08d3189fd17df634a30a8212717271c51c0d55c807f5e32aa1dad748939",
+    "gpt_neox.layers.10.attention.query_key_value.bias": "5877ea070bdc22ea07e01febd56c1b27538a493d615c751f601d24fcad610322",
+    "gpt_neox.layers.10.attention.query_key_value.weight": "8236069758e39058e36c7e976342e472e0285e2952a206c780c62746bae34ed1",
+    "gpt_neox.layers.10.input_layernorm.bias": "c043715be4ee662e5b8a862965de5abd9e36c3c95122b90b64f2d42f7daea9f4",
+    "gpt_neox.layers.10.input_layernorm.weight": "fc5c644d703967a0e52c6664494124b371aae7b8595c4594b7b858ff25aa5861",
+    "gpt_neox.layers.10.mlp.dense_4h_to_h.bias": "ce7e0373311c2d927a65aad299f559dcc65e15f581e81dfd7dc7929fb35b3c92",
+    "gpt_neox.layers.10.mlp.dense_4h_to_h.weight": "72cc653483bfb52223c4b6dba6f35264ba0b068c20a5a4a0bc338f6192a7bbfd",
+    "gpt_neox.layers.10.mlp.dense_h_to_4h.bias": "7b61e7ac085100a0e743ee0344604ec06b75cda3587fff2a737f8454af8433bb",
+    "gpt_neox.layers.10.mlp.dense_h_to_4h.weight": "3fbfa39b6d84577b01b5ff4bd80e2fc27292efc539c6c3cc3f9b9c5b121adee9",
+    "gpt_neox.layers.10.post_attention_layernorm.bias": "37bcdc16344075d2744d432fdf4541749d542125f39ce7925e02596fd5736883",
+    "gpt_neox.layers.10.post_attention_layernorm.weight": "27a4c4d772d9e758500624bd8ff54272cdf9b3acc75e0f7a9fdce0ef8598545d",
+    "gpt_neox.layers.11.attention.dense.bias": "d9b1ea321c646fea81a30324b1a676dc82476cc8c7f8838c2c8966b946ecd418",
+    "gpt_neox.layers.11.attention.dense.weight": "3a074e689ecd8fd7d95b33dbd06394c92d9a42a667e0e8f372b6162c80a8713a",
+    "gpt_neox.layers.11.attention.query_key_value.bias": "f2987cd67393f9ee88a0c21c660c76f9641a7a592342ac0b64e906a4de3b120a",
+    "gpt_neox.layers.11.attention.query_key_value.weight": "c174bbf80d3b4e2941a34c030127b4336e4174e22e4f83f2decb10f08e540d90",
+    "gpt_neox.layers.11.input_layernorm.bias": "e7c69af832dd33e947a0ef7e793fdf83dc8ddeb9ab903422538f9deb23a28de4",
+    "gpt_neox.layers.11.input_layernorm.weight": "e13377952fbb9cc137e0194153a60fc52b708ca2ba646465dce65dc1e9803ace",
+    "gpt_neox.layers.11.mlp.dense_4h_to_h.bias": "3b4e3dace8ca654da6c60b83de23af74203555525c5212c4d496330a83e2e7b5",
+    "gpt_neox.layers.11.mlp.dense_4h_to_h.weight": "2f55e91dcb516ce1d3445ff00510091bfcc25bcc759e1f1782340e5a11c10e20",
+    "gpt_neox.layers.11.mlp.dense_h_to_4h.bias": "db9eaadec93a5c4aa9f3388d42074a0f72536a5f099d81d044e37e9f3b246ea0",
+    "gpt_neox.layers.11.mlp.dense_h_to_4h.weight": "a784322ccf99e124fabc8c3e70f43ded0e6d232703507ad64a82045e32ebc1f5",
+    "gpt_neox.layers.11.post_attention_layernorm.bias": "6867f2691dd00447e9f1453115fb532599fb92c94b9d8d9992904a42a0fe26c6",
+    "gpt_neox.layers.11.post_attention_layernorm.weight": "3e0a12fb3d72d9f667e2c7b44434c67ce95f2701f6ceb93159cabf8929d29137",
+    "gpt_neox.layers.12.attention.dense.bias": "c9f5815c3759c20709f4b210dd10b32ae0f7ae7d54738afaecb3b506c5c5f749",
+    "gpt_neox.layers.12.attention.dense.weight": "85796b708fa2f7e79dfde2ba3d6045a56a1947a2bf4495d38662425feace7428",
+    "gpt_neox.layers.12.attention.query_key_value.bias": "6c115f8f9da24d37b2c84b2402a63db5504c0f04b4633804a92124e71aaf5a93",
+    "gpt_neox.layers.12.attention.query_key_value.weight": "411a3b98d820bd93f18a29433cc711d14e70af973f10e68be2c26c80e3b3ba1d",
+    "gpt_neox.layers.12.input_layernorm.bias": "cc72fe03e8f7bb76614a67511ad2aa50c8a13efbbfbd3385481f4ce2c4fbcba3",
+    "gpt_neox.layers.12.input_layernorm.weight": "e44903361ea41cd2cda8a2e20a9f40715a4362c058504ee5c5b75eeb5c5a8020",
+    "gpt_neox.layers.12.mlp.dense_4h_to_h.bias": "9b5b272f77a285125cfea64bc33b2353f62426c0a90a42a7c0dec49220d6a23a",
+    "gpt_neox.layers.12.mlp.dense_4h_to_h.weight": "902b60c9d5e8c9244f6074b975c5405900c8d68eaff3140c07beee80bf2c99c9",
+    "gpt_neox.layers.12.mlp.dense_h_to_4h.bias": "0be39d004f34137a731acb81fb7fd562c6ea5a0d57fafe5fa584bfb0617dddfe",
+    "gpt_neox.layers.12.mlp.dense_h_to_4h.weight": "524e830051bd6e0e4e1dcb8da3a15f6c787f6f6fbb88683ff1567ba630abc02e",
+    "gpt_neox.layers.12.post_attention_layernorm.bias": "e51f262f919b600fc427279c884ea7948e8992a6da49c29934eb12e7ddd9ecdb",
+    "gpt_neox.layers.12.post_attention_layernorm.weight": "b3174996a1172b9f42f7f864b664274e8b6f61c90716d950294a465a8029b1e3",
+    "gpt_neox.layers.13.attention.dense.bias": "55169533f670ca98af93f9b8156296ea675c7e1d2f9e15f1c0b71bc1d1de2d02",
+    "gpt_neox.layers.13.attention.dense.weight": "c113136047df7b70a367c44d10be199907d7849769aff8d91d594298d08dde5d",
+    "gpt_neox.layers.13.attention.query_key_value.bias": "4ccbd7c91a8d0dadf68235e9eac144b4f9e4926e8df63994292b2e98aef62b43",
+    "gpt_neox.layers.13.attention.query_key_value.weight": "a563e4e7b9237e0fb81e799b731ce1c766dccd842be9a54c6e842d3ca4f3a6cb",
+    "gpt_neox.layers.13.input_layernorm.bias": "5d60d00b722f3e10529965b51bb213c1daca99753c3e89e646b2fb84de842d3d",
+    "gpt_neox.layers.13.input_layernorm.weight": "38225d964c51b7f0b8f8e9b80b8092ff571ea72a69b34d43e0b9428cd52414da",
+    "gpt_neox.layers.13.mlp.dense_4h_to_h.bias": "1a92ba536a970a819cb413e42980b9ca3082e284af07d541b939c930caf209c0",
+    "gpt_neox.layers.13.mlp.dense_4h_to_h.weight": "c751bf4efdaf5aee5efc60b41cd8853b3c071aa65698a28dd2fcd8625ab78ef4",
+    "gpt_neox.layers.13.mlp.dense_h_to_4h.bias": "e8f891a013c6844d2e5866025b0219cf41dc91a1d62574ecbc05f09045e0d329",
+    "gpt_neox.layers.13.mlp.dense_h_to_4h.weight": "4c027103513954dc884302e02509171db85ad36a6f092a980cd9618456f73471",
+    "gpt_neox.layers.13.post_attention_layernorm.bias": "3b61ffb722666cd71c6f7b39dffcc9821d506dbde79acd6f3ff62f5fbb85fa60",
+    "gpt_neox.layers.13.post_attention_layernorm.weight": "9f0975367ad087acbc0eb95fd3fe232bf37a32d6f8a3c71f81783c78875f2dd3",
+    "gpt_neox.layers.14.attention.dense.bias": "9aff74f346480d867f8c5e9dbf4f3cb01a57f199c2cca22822ddce950e29588a",
+    "gpt_neox.layers.14.attention.dense.weight": "c882b02dfba3ee0b597b515e2cb4d0c091a3662f07254de559ebab36ce1a8b55",
+    "gpt_neox.layers.14.attention.query_key_value.bias": "d01de95cf29721aedee707142b2a7c361d3764a40e431eb37a6315c99ec6e1a9",
+    "gpt_neox.layers.14.attention.query_key_value.weight": "7d7da4a24b51a6b1c5d77590f1bf61f911bc863924fb94d8af3ad818d2d8502e",
+    "gpt_neox.layers.14.input_layernorm.bias": "c0455bb4f2890e59929402ab9e8e3700e698311fd6793e5068a9385cd2aefcd2",
+    "gpt_neox.layers.14.input_layernorm.weight": "9ef28171032e088742d4f3638a4dec17e4b68642b3db4ab032ccd7fd67a123be",
+    "gpt_neox.layers.14.mlp.dense_4h_to_h.bias": "e71b945b7f66c323f9fcffd9e1cb6fbdf3a7aa10b9e07e0b1f6f9104cf9c9c27",
+    "gpt_neox.layers.14.mlp.dense_4h_to_h.weight": "0465b654b388c3784acb2e60db7979b7de02df66212242d72a4bad6c1f5ff52b",
+    "gpt_neox.layers.14.mlp.dense_h_to_4h.bias": "5630acf32ee118210e4126a21d88ea67ccfb29473bd2dcc18526f2f4293591c5",
+    "gpt_neox.layers.14.mlp.dense_h_to_4h.weight": "f95cff8a34c267f89fd3f238dc214f15b2cbd397ab7ea284d32e0d3e1d02ae53",
+    "gpt_neox.layers.14.post_attention_layernorm.bias": "e28c9196524213d39dbc0dcd051a201b5a89c651b64350fc4678bbd52c301bd5",
+    "gpt_neox.layers.14.post_attention_layernorm.weight": "438cdfe7a8e6b7cf13771f2cc500b6738b8c9d0a9f45406d49e18ca7bb10664d",
+    "gpt_neox.layers.15.attention.dense.bias": "f2bbe54b287f8caa5106f57f501e9964893ef314448fe4cb403764f00a5c0213",
+    "gpt_neox.layers.15.attention.dense.weight": "dd364027e1238b6baa154658100d172ec4faa2999aaaddbc562022ad58a7dbf5",
+    "gpt_neox.layers.15.attention.query_key_value.bias": "e75854c8fb579f9feba5186fe2cc31536507435fc121455a44e61301382546d3",
+    "gpt_neox.layers.15.attention.query_key_value.weight": "1aff8a84aa49b1d88d01bb65e0dbbde2576741d64ea32154d06fc3ad5581b00b",
+    "gpt_neox.layers.15.input_layernorm.bias": "009d4dabdd2ad8050a885fed515def75fc76a1c5a5bfdcffea49a230cb734616",
+    "gpt_neox.layers.15.input_layernorm.weight": "c3349ab90e3d88ff6719cf75ca0a74befd919c2b7bc580b999a73b80e53feec6",
+    "gpt_neox.layers.15.mlp.dense_4h_to_h.bias": "0c61d5faacaa8c6bee2b41b5b6bc7e03383dd4fc6fb808cb3f85ade1e902de21",
+    "gpt_neox.layers.15.mlp.dense_4h_to_h.weight": "976db0e23f32f9a8f56c84dd396dbc5c9fa7a1190d5518262e99574af71e2677",
+    "gpt_neox.layers.15.mlp.dense_h_to_4h.bias": "dfd3994e96538162a5b8c955bff21435ccc16be45d9bd6049b7250802a6947e5",
+    "gpt_neox.layers.15.mlp.dense_h_to_4h.weight": "757c09331c2ca5d7a6d52eb5cb49860064ee4b780ff8181f52ede8fda4c33a6e",
+    "gpt_neox.layers.15.post_attention_layernorm.bias": "e50f514eb587e1cbdca9d5dd0d23c0eccc1dfc351b5a2afc4747f367f8ff4bd3",
+    "gpt_neox.layers.15.post_attention_layernorm.weight": "cfc550a5467ae9749b77434fe94490f8c07e3a58718f2d34791f3ef600bbfd8d",
+    "gpt_neox.layers.16.attention.dense.bias": "4d5c4384a829e96e9e287a9386336c86fd5362f96749dd4d76aed1ef4debdb4b",
+    "gpt_neox.layers.16.attention.dense.weight": "be4a8e774c621231439dd20f3a99b60e83754579e8101e3241c237ccafdeee6a",
+    "gpt_neox.layers.16.attention.query_key_value.bias": "f7884a7d31a2f6760ec45f9825e4755d46b3a6e9cf0718c6fa18f30025515eea",
+    "gpt_neox.layers.16.attention.query_key_value.weight": "c9797c3198a97e1813dd99f02c08b4c1e148dda2ff9f6ae38b8554b4f3b64956",
+    "gpt_neox.layers.16.input_layernorm.bias": "2378ae01172fdd9b5670a93c7ec9184094bca14c9801b47b90b068cb044ad6ac",
+    "gpt_neox.layers.16.input_layernorm.weight": "021efef34c8b0ba6e2a8f5a60bb3ed333522d5db8d2d11a981f6b6a6006e7e64",
+    "gpt_neox.layers.16.mlp.dense_4h_to_h.bias": "c0e64155e5f8bc2f693320e5ef28c4779512b8e48673ace2feef1ad53383ac16",
+    "gpt_neox.layers.16.mlp.dense_4h_to_h.weight": "b06b4f9c043f7e6a78abc45a527ffd0a64480bd1df84c7df8e4269de86f67c3d",
+    "gpt_neox.layers.16.mlp.dense_h_to_4h.bias": "fb2f23bc943300cc0aa03182092b80be0ba5e688c19a3bbe16ad8d794684fff2",
+    "gpt_neox.layers.16.mlp.dense_h_to_4h.weight": "f34fc2a4d3c7d9fc94681540f4c1c290c22105c5a2568e16ad13788c1132eb19",
+    "gpt_neox.layers.16.post_attention_layernorm.bias": "d674ffd0835b9a5789bc9c87b4f8159ea56c2dc96de8cc99f6f45e53a64ea68d",
+    "gpt_neox.layers.16.post_attention_layernorm.weight": "cab644906efda37e24ca5b6722ec7bcda877b99285b5a259acc58d80bedda1f1",
+    "gpt_neox.layers.17.attention.dense.bias": "2c4fd6b701877bd8d6ea375efd13ae5ffbe64bd1135daa8cfbafe02bd8741409",
+    "gpt_neox.layers.17.attention.dense.weight": "9fd5deb996d8fbfda133a477623477fdd88ab12e2fabadb72d66a6e83ea7b8cc",
+    "gpt_neox.layers.17.attention.query_key_value.bias": "06895540571fa36dd95a0940b999084a510f0c6dbe71ae7ec7d4a8fe4be08f2c",
+    "gpt_neox.layers.17.attention.query_key_value.weight": "f3f7c7e89639bf0b45f01960b1fc582ab7df3ee7813f6f11b20acc35aa6b5bad",
+    "gpt_neox.layers.17.input_layernorm.bias": "48731f0ad56ef85e4c4377e77dd40d65d85d7900c8bae762161e6f6796842a06",
+    "gpt_neox.layers.17.input_layernorm.weight": "4c3df7531ecbf023a615cbbf03435148e78a4b76bed735bdbe6abd093a41ae67",
+    "gpt_neox.layers.17.mlp.dense_4h_to_h.bias": "3c4b7ad471a9101a8a4bd07be3e6af082405efd534f5b53d052954a910e8b0df",
+    "gpt_neox.layers.17.mlp.dense_4h_to_h.weight": "e9bd17109380f5fbc874b66320fe7ff211b040804b3e3b17d070ef43461483ae",
+    "gpt_neox.layers.17.mlp.dense_h_to_4h.bias": "ebe83e907ee0d06205af2de2b654d5359484d3ee1e45d48f588e1def0515f01f",
+    "gpt_neox.layers.17.mlp.dense_h_to_4h.weight": "2d113e2954dfd26fd9ee5d96d285442f47770ce46a64f32de0f6bef5a8be1257",
+    "gpt_neox.layers.17.post_attention_layernorm.bias": "8cc8bc00bf51de2b0b1f84ff82b4d9b6c5f306a22afbf241d1ec83131443a784",
+    "gpt_neox.layers.17.post_attention_layernorm.weight": "e749334e2b4202a74e27b08cf77badd415795615c146df18dfeb7e2e058673a4",
+    "gpt_neox.layers.18.attention.dense.bias": "325d7f2d58ad50b18550e73776e545c28659eea268cbb162d5fe0aad330a1b17",
+    "gpt_neox.layers.18.attention.dense.weight": "d45ed1ef72d6fce1679eadaac1821ed9b20637bb0a93044916f3e72a402329af",
+    "gpt_neox.layers.18.attention.query_key_value.bias": "853bbdabda7c08d64f25ddd7b9bf3b5e06284cb2c71e20b3ec1c5f2db2d5219a",
+    "gpt_neox.layers.18.attention.query_key_value.weight": "95034f0dee7f5c7e93610ee551050fe586a54e00cc13810aa0328f9b8529bc8b",
+    "gpt_neox.layers.18.input_layernorm.bias": "d85d17289201af88a15f85adbead27856546399de57c670d96c17183db9e014a",
+    "gpt_neox.layers.18.input_layernorm.weight": "9fa3e96960ac67cec59ba5933bc0d43a0c259fc784f34ae73752be831129158c",
+    "gpt_neox.layers.18.mlp.dense_4h_to_h.bias": "ae9a5b6dbe333629e11bf9387590609eed007a7520c763d24f36414fbfdfca17",
+    "gpt_neox.layers.18.mlp.dense_4h_to_h.weight": "d5daf0ac42256a98093784fbe076d160474bdb319cc48c447bca8597307890cf",
+    "gpt_neox.layers.18.mlp.dense_h_to_4h.bias": "f4312311dc8430756d6a6815ecf772620eff1ee3ef39bc1f93faa23acf529543",
+    "gpt_neox.layers.18.mlp.dense_h_to_4h.weight": "088299eb870786b0b2974dc1ebb20463abb362864053de9bc8664aa366c1cdc6",
+    "gpt_neox.layers.18.post_attention_layernorm.bias": "fe6e8c9cc87eb5c0dceec3a950b28365f43a103df3171a242a999cbda50b6f21",
+    "gpt_neox.layers.18.post_attention_layernorm.weight": "93144c8231e9f9ca537a703d46196d4ece272d65999a75958e5fd4b70c13e873",
+    "gpt_neox.layers.19.attention.dense.bias": "e779e7ecbed3f2c4812cfcd2dd30397b852db98421d53b7dbbffa25d28b6977c",
+    "gpt_neox.layers.19.attention.dense.weight": "f4e158d241852ecb5d7ddabbcc08760a14c588bd23641d27da1525007e038ca6",
+    "gpt_neox.layers.19.attention.query_key_value.bias": "6071c20eedee91484b298344fdd7050a03ee798abf7e78092fe87f646cba5469",
+    "gpt_neox.layers.19.attention.query_key_value.weight": "84f1a03556a0524b539a3f4ff098e632190d7aa4fe60bb25785af6df2cd277f1",
+    "gpt_neox.layers.19.input_layernorm.bias": "97fefbcd674bcc9f87f2877dcdd2714f26feb7d19cdc8710eed2e5eb24ae1dde",
+    "gpt_neox.layers.19.input_layernorm.weight": "800fa2f3d09a5ccfbc773b2848c7006d8f95db401c38c32fa662fd880f4209bc",
+    "gpt_neox.layers.19.mlp.dense_4h_to_h.bias": "9385cf91e1ceaa0655cba793d0fba0ee0c6ceceda9166c2e6d5a5d318c3ee228",
+    "gpt_neox.layers.19.mlp.dense_4h_to_h.weight": "4d553fae8c77f104dabbed053f870d6f5e487568b37a124f7116eb8d7cef371f",
+    "gpt_neox.layers.19.mlp.dense_h_to_4h.bias": "0a3f29a3ad68a5ce9d09f9e2de2455e114da0ceb95cc451fdab37862061a7122",
+    "gpt_neox.layers.19.mlp.dense_h_to_4h.weight": "666f259b2b445c817757574923343553432118becc66fcb3effbbeb8636002dd",
+    "gpt_neox.layers.19.post_attention_layernorm.bias": "3675c03a44b93e3fbb638eb8aa29d05309f8b88dcd8801cea51f04e212f58819",
+    "gpt_neox.layers.19.post_attention_layernorm.weight": "97ba3a81ad247087bca1f3992bd91871f064b52fa760a9212d5f79e045175652",
+    "gpt_neox.layers.2.attention.dense.bias": "b5c8c9d3b19b250df3e1e66a7556767addae6a2078edf8f36aa2709fa773c5df",
+    "gpt_neox.layers.2.attention.dense.weight": "0002608b06c704b05c4c5cff39b4195b7e7497cef004f912fc5667b125b89ff4",
+    "gpt_neox.layers.2.attention.query_key_value.bias": "c1f49ccf78f82e59aead0c782b5dd608c3198e3f8e3e71873af44db9433f8d18",
+    "gpt_neox.layers.2.attention.query_key_value.weight": "16ce583be476bc3a38b9de5b1d7544f80a652fa1974cdec420b22a7d1806c127",
+    "gpt_neox.layers.2.input_layernorm.bias": "39d7210cbab75a82df4d0d149d1bf99b50dc4acd7d83aa994adea52fdb794d5a",
+    "gpt_neox.layers.2.input_layernorm.weight": "cb0ff7de1c91c80a001e00f6fcecab5ceba1cb2dfabb460fc37b58edda1f1000",
+    "gpt_neox.layers.2.mlp.dense_4h_to_h.bias": "c26897a90a572ca489f01de8c821c90ccfce2f9c883c456a10add2caf7b1b236",
+    "gpt_neox.layers.2.mlp.dense_4h_to_h.weight": "d7da694e94211ac3e325feb831740725dd33e4155235a7abeb4a37246f5306f3",
+    "gpt_neox.layers.2.mlp.dense_h_to_4h.bias": "f694e49a3730d559cdb8fbd5b61834a1882d4057dc42722ba178a0bfbd1b283c",
+    "gpt_neox.layers.2.mlp.dense_h_to_4h.weight": "ca9d9fea4a76a95941cd3959e89a25d4b5683f5e33e2e8cfd6ea2f7f3b2094c3",
+    "gpt_neox.layers.2.post_attention_layernorm.bias": "6294edd924b27e5b31d4bb9a1fc75060352cb00a868edcc07e5de57fab8151e5",
+    "gpt_neox.layers.2.post_attention_layernorm.weight": "bb66ca5473b10edd04184cfeb254389802d14415ca8ea501b40ccdd31a1c597f",
+    "gpt_neox.layers.20.attention.dense.bias": "db975f4e0a6bd566a3b363275f88c7b219b30223bfc664cba52fdfbe9eec2993",
+    "gpt_neox.layers.20.attention.dense.weight": "e90d3cea18216eb0b178fe4254f76f9f2762691cb8690157c0c738cdea360980",
+    "gpt_neox.layers.20.attention.query_key_value.bias": "e02de8df0b35c3051b4cf7568a6ec0149970179e2e548f2205977a864cb260e2",
+    "gpt_neox.layers.20.attention.query_key_value.weight": "8a2283d6e85597c51aad8becfe2b456bf88082b474569932c45e21bcf6e208f0",
+    "gpt_neox.layers.20.input_layernorm.bias": "5c7755230b5650aa195a320063630bddc659cfbae0a819b6fff5bc5ec80c8e37",
+    "gpt_neox.layers.20.input_layernorm.weight": "1871fcc5096660374b284a7c942896af7a1bfa5c4ca304837b22279971717a45",
+    "gpt_neox.layers.20.mlp.dense_4h_to_h.bias": "ad80c0ee719fbfd138110d26d596e79928cd6aa9bec00889a831cfcbec7ba88e",
+    "gpt_neox.layers.20.mlp.dense_4h_to_h.weight": "0da4116c9654243f56a1e368217e1b52d33f43301c0a0a43f441cc0fbf300b1c",
+    "gpt_neox.layers.20.mlp.dense_h_to_4h.bias": "8550baddca16a1b8865b2c3751f5527c4c720ef1f49d894ae8b5c39bc2d3571a",
+    "gpt_neox.layers.20.mlp.dense_h_to_4h.weight": "24ffd0302da6b8471e620390f03ba9f7b54b22bae59ed56244876260725271b6",
+    "gpt_neox.layers.20.post_attention_layernorm.bias": "5855fc6d7d4fdba6bb94fc0198f8f19224c5a8932bb96e2dcfdc1ee33b64bc07",
+    "gpt_neox.layers.20.post_attention_layernorm.weight": "8cb3d6d67e44368476c2face05ce3cb9cc4661a22ee8be5f186e583875a7e532",
+    "gpt_neox.layers.21.attention.dense.bias": "7d257fc486a839248ef36e65f34f401f593c4a74aab2abfaef9e3471063cf5d7",
+    "gpt_neox.layers.21.attention.dense.weight": "bf3c7278e8d960932a3edd2c89b396bea400d777450cb704b78ba747ec02f69b",
+    "gpt_neox.layers.21.attention.query_key_value.bias": "c5614d95afcb4bc0e9dd52412bd7d6ef7e6fa090ab7bdbfc8cc2ac0a722b259b",
+    "gpt_neox.layers.21.attention.query_key_value.weight": "82588833c515ae73f18b1900aa5d8e1f4439576ce066a8373c8afb32a9dfee27",
+    "gpt_neox.layers.21.input_layernorm.bias": "11a71051d529208cf1f6cb7115a030c313800a9e3699893d0ed12d76dce8dd59",
+    "gpt_neox.layers.21.input_layernorm.weight": "549426b38b671d2cdd4b8fa75ed5993f021b175f590769b7b39d24e9044bd718",
+    "gpt_neox.layers.21.mlp.dense_4h_to_h.bias": "a9c2ef2b7d27705971031438bd37bce471b59f35c4221579f9c20b8e6ff66dde",
+    "gpt_neox.layers.21.mlp.dense_4h_to_h.weight": "9366a098261cece272bf004d1e16211bc0816253bd076ee25ffeeeaba715b55f",
+    "gpt_neox.layers.21.mlp.dense_h_to_4h.bias": "1a954ebf3aecf97fc7bd531105e6d77b834a1bcfe7b5445f4dd9b19c8d93b6c2",
+    "gpt_neox.layers.21.mlp.dense_h_to_4h.weight": "1537c21996366fc536a14729f5b9663c4dc8cda27fe4cea3dc5ef8b333e93bdf",
+    "gpt_neox.layers.21.post_attention_layernorm.bias": "102776f7f97b15f7aaaf0afca13ba86b373097d638969e86f85fe46a1536c86d",
+    "gpt_neox.layers.21.post_attention_layernorm.weight": "6f2706a19ebec71132cd344ae6f69435457103bfe1bd9646c276830dcacb1e7f",
+    "gpt_neox.layers.22.attention.dense.bias": "45493416b20e05ccf5eb1883cf8755134036e39c2e9d2d73a660fd2b3de411df",
+    "gpt_neox.layers.22.attention.dense.weight": "655b42879d68cf36a580be5c4a355b8c9ac8fe61d5991bc0c940c7b7a2641f22",
+    "gpt_neox.layers.22.attention.query_key_value.bias": "1459aba72c3607470cf20b9763fac444a5b3af00fd228e935051e1c23cebd215",
+    "gpt_neox.layers.22.attention.query_key_value.weight": "4f44fb488761ec8ba85d5500130a43f30148d242696b096f53317dbda4404440",
+    "gpt_neox.layers.22.input_layernorm.bias": "0c322453bb126f13e1c8afc68bc2f97d23afcead437eeb94275014254bcce146",
+    "gpt_neox.layers.22.input_layernorm.weight": "ca73cc2a7b53f063bdc7b3016f1aafe3614be2a70d08329475ba8de9cb2c6088",
+    "gpt_neox.layers.22.mlp.dense_4h_to_h.bias": "339979c7e82bde73dace49de0a5d3e859ba6cb74b00026ea908f720ca506425a",
+    "gpt_neox.layers.22.mlp.dense_4h_to_h.weight": "40476605c12e10d8357b8345304dacf25d8a288179ab990cc3b1b36beff84cad",
+    "gpt_neox.layers.22.mlp.dense_h_to_4h.bias": "d9f2f8b2d0b85578cd43584d1a0dbc5cf577bc69db06d9d732ecd4226cd8e7d4",
+    "gpt_neox.layers.22.mlp.dense_h_to_4h.weight": "754975581d98003a996c927655ea3c5c928f3b1f7d04f26b43b2253418eee5ad",
+    "gpt_neox.layers.22.post_attention_layernorm.bias": "ff4cb900682d749faa0e4d1f34315ed14f75d7dce15eaeda39047827888e14fd",
+    "gpt_neox.layers.22.post_attention_layernorm.weight": "b24517ebf9ae6d3835e04f328bb576d0293ef94f2fc26bfac49e6306db9935a4",
+    "gpt_neox.layers.23.attention.dense.bias": "60c054b03b16aa324561c92cbdfec90ed8be4a1418e8a280631559eed4fb5dfd",
+    "gpt_neox.layers.23.attention.dense.weight": "54265209c1b3f7964b8c1115e430c17446ec24ea309cbda233384875e0046124",
+    "gpt_neox.layers.23.attention.query_key_value.bias": "dd9a61432fd6ec32d3a359ea89ce84b10dd0bc93ae57c2315142747ae682c8ce",
+    "gpt_neox.layers.23.attention.query_key_value.weight": "ac6e5b4ce5ee64148e0d30a9213403e015612baab8ca833c94d2928c5c1a4b51",
+    "gpt_neox.layers.23.input_layernorm.bias": "2f1e0690a1d4901b2bbac0c2cece8a39b44d812d4f8b5303890d0605b707bdd3",
+    "gpt_neox.layers.23.input_layernorm.weight": "18a82bb7ee280dbb1e740c8b43119f4d10099958d7fed25d2090a7c879f5fdc9",
+    "gpt_neox.layers.23.mlp.dense_4h_to_h.bias": "6cec4da4009982bbd73114cd78319384445cd7cdf28a9cf2c36202862ff480f9",
+    "gpt_neox.layers.23.mlp.dense_4h_to_h.weight": "96c4a50136374ecfaf73213c45bb8208b69bc3c7d813a2ce9fe7899b1473aa17",
+    "gpt_neox.layers.23.mlp.dense_h_to_4h.bias": "01179be820a86cf9df232d47f2cf7ba1cf5ab50d6848a27a781655488df91544",
+    "gpt_neox.layers.23.mlp.dense_h_to_4h.weight": "c9472592b733b653c555c37a8358e153a2f842a02242963259dc64c02d8ef34b",
+    "gpt_neox.layers.23.post_attention_layernorm.bias": "49abab0af5b202b36676d32f5b0268fcb871ee4d9798982dd759e47f1caabd1c",
+    "gpt_neox.layers.23.post_attention_layernorm.weight": "dc405e3f0f9b7fe37b743ece462eb07166f909001f5023f44e7d8dae2bfd217d",
+    "gpt_neox.layers.24.attention.dense.bias": "f6cdf3c007ba377ab8dbcaddb0f55b2a7eb986422cd57b154a3f9203bd101905",
+    "gpt_neox.layers.24.attention.dense.weight": "02c50a10264bed3e6b45e84a6c8c552c7e02f176355ecccfc2b01767053ee611",
+    "gpt_neox.layers.24.attention.query_key_value.bias": "954c8e6a8f188937acc7c2aa0807e106a88d68ccb6c7eb95fa8e4acd4fac3a09",
+    "gpt_neox.layers.24.attention.query_key_value.weight": "41d62b463a4e12322d99b30782b836cc90408e9aff0e66a62dcf4b10dd6c4643",
+    "gpt_neox.layers.24.input_layernorm.bias": "4e503c22e280be1df8886ba2f1db14d45fdf44479f5cbe13e23e1092142520aa",
+    "gpt_neox.layers.24.input_layernorm.weight": "fef25a1795b506986819cd80546279c70da090e024f9a06b17b5e2ab6a7d854a",
+    "gpt_neox.layers.24.mlp.dense_4h_to_h.bias": "3eef27eacb9f116008a69425e695de76773f10dfcb76763b48b4e35458716626",
+    "gpt_neox.layers.24.mlp.dense_4h_to_h.weight": "f734bc87f50e979070ac7d0003b4b1aefcbcc6cbcc259d04bedf2f60d5135d4a",
+    "gpt_neox.layers.24.mlp.dense_h_to_4h.bias": "86343e4e0ba9fe752d25b3a2bb7ef7bd92011dde9f29a86d29f4e30bd0a16b7f",
+    "gpt_neox.layers.24.mlp.dense_h_to_4h.weight": "b399047df105d0e5905bc0d4b6fc8898f583d5efecf72898e96a461bf088018a",
+    "gpt_neox.layers.24.post_attention_layernorm.bias": "4fb48e9d5cb8928d9dd09696b9e4b5e9fc39843c2aeaac4be8135d8f21673d48",
+    "gpt_neox.layers.24.post_attention_layernorm.weight": "2a9b8512f0046c617c879f8f850e6c4aa3512fa7dd313589406002ba40b48692",
+    "gpt_neox.layers.25.attention.dense.bias": "3193c857b184982d036f0756df3b18eaf5d7366d90a68d16fb47ea943be32335",
+    "gpt_neox.layers.25.attention.dense.weight": "d2cd09d7432c0bf42dab8cd0dd15f26b62701bb0408c2ae70bd9d8bee9ac16f6",
+    "gpt_neox.layers.25.attention.query_key_value.bias": "9e741fed53142e3fad65e869423301d747988934587be0bf255fa0aaf4eb67ad",
+    "gpt_neox.layers.25.attention.query_key_value.weight": "e0b52bff1f8e1e8a84b4cd1626d2b4e44be54b29ac077db2633b7a83c4963b12",
+    "gpt_neox.layers.25.input_layernorm.bias": "6618d366c4548b0950ec4a3cac722dd2d473fa6d231f603521621a6d7a225e0d",
+    "gpt_neox.layers.25.input_layernorm.weight": "d54097bcabdb198d58b6b7865c0639c7a39f402ff6dc2e24459c6b82c4de5da4",
+    "gpt_neox.layers.25.mlp.dense_4h_to_h.bias": "919e9eced3124f140e37ba20524584c603a6bedb484ab78186c75de7b17d54e6",
+    "gpt_neox.layers.25.mlp.dense_4h_to_h.weight": "3481f9ba2388195222bd05dc55b54806797309d0d9f3e0574fc021a5e1d05911",
+    "gpt_neox.layers.25.mlp.dense_h_to_4h.bias": "8fb56547e40b9b1dbee4c14fddae6bfcbca995effd2d9c24c0d76d12e42bb0f3",
+    "gpt_neox.layers.25.mlp.dense_h_to_4h.weight": "e96f1a5bf627129857c7a49cad743529d8686b583ee8fb559e90450527b30836",
+    "gpt_neox.layers.25.post_attention_layernorm.bias": "9c0f75e967d62697636d7898d673ffde8b8e09ae6b605d383e25f587f78737c5",
+    "gpt_neox.layers.25.post_attention_layernorm.weight": "2e3ed1ff2b6c529a1237aa2ed697208aaffddcc25a43172c090f5f0a12dbf007",
+    "gpt_neox.layers.26.attention.dense.bias": "71418c830c359d38e8e8adfb98f729acf40ff849a065e4afe1113889cce3651b",
+    "gpt_neox.layers.26.attention.dense.weight": "1ba2e2b12e5713889919f486685fd2cb8f7668456f639851010b03a48c6465b4",
+    "gpt_neox.layers.26.attention.query_key_value.bias": "13a2e522f61630d1a6816c23dfcadeed25ae93fdc0008145de0b0dc434b6261f",
+    "gpt_neox.layers.26.attention.query_key_value.weight": "1913365fcadbfd17fb383aa1411b0829a912eac924fc169626e7dd5db3655a11",
+    "gpt_neox.layers.26.input_layernorm.bias": "e62d60d5bc11996eeb830a03c04e1c505bc1010ea85dbf97f0af352338e5e4c2",
+    "gpt_neox.layers.26.input_layernorm.weight": "66a4efed2f6c4d439af75e48ecc07336980b2d1e55afdc4bcbb7ec8cbb048bf5",
+    "gpt_neox.layers.26.mlp.dense_4h_to_h.bias": "34d240ef15c3c688aa0a1f05bf5e97ac77dc390224fc71c5ec388a24153c1ea5",
+    "gpt_neox.layers.26.mlp.dense_4h_to_h.weight": "27a9ad1502c08f0d4d88f1eb4761ac636a2822bb5740be6ae16a6f2e7e71ce1d",
+    "gpt_neox.layers.26.mlp.dense_h_to_4h.bias": "b1f7ab3139befdd521bfd4d15929fcece21cd978e143b70dcb3f3189ebf9ab3f",
+    "gpt_neox.layers.26.mlp.dense_h_to_4h.weight": "188f46f8aa618adc59734dbc86748e1b5406b562e1df01791aca4fe472926c0b",
+    "gpt_neox.layers.26.post_attention_layernorm.bias": "bc83fb811a6cfdb79f012fd158a9801a0df3acb733d33fb50056856aa9e2e0d7",
+    "gpt_neox.layers.26.post_attention_layernorm.weight": "c02dddebd6ff92ecfcf78d654dc6cc4d184d122c9106535d34bb0f6fc22ce55d",
+    "gpt_neox.layers.27.attention.dense.bias": "dabcb20abc1ba941c751e1002744a77c1bd751fe0231b4c1304cd70a08712ae0",
+    "gpt_neox.layers.27.attention.dense.weight": "70abe4f7652bff201bc3fe262c3069e8749f64fdf326d07d779d68c94d25df4b",
+    "gpt_neox.layers.27.attention.query_key_value.bias": "d7b720104f404cba82b95966f0a0b4db4c3b1fa1646112f4bde7afea9050331f",
+    "gpt_neox.layers.27.attention.query_key_value.weight": "30ce6ccf0db1b711cc50fcd326a2144df76d2e8d84c5af76edfd291c2619b49a",
+    "gpt_neox.layers.27.input_layernorm.bias": "f0294ded90da6b6c36af5c99792d345abc8250bddc648e5aae494163a2b679a0",
+    "gpt_neox.layers.27.input_layernorm.weight": "7a9fdff4a2b3133ca04812d733a05fc2d6539caf56ad6faebf31f8bb7d376dc9",
+    "gpt_neox.layers.27.mlp.dense_4h_to_h.bias": "d7d429fc8a338601c74e8311322ac847d9a47b4335618e47533da258f1018ca0",
+    "gpt_neox.layers.27.mlp.dense_4h_to_h.weight": "ccd2d42375098d0cc6bd57c6e3e052a8cdd1d149e575de2cf8c205c0392e776b",
+    "gpt_neox.layers.27.mlp.dense_h_to_4h.bias": "7100bc7421d9fd6c7726f543f332b1fba542efb8f0f71dfbac1b683b75ad2774",
+    "gpt_neox.layers.27.mlp.dense_h_to_4h.weight": "52c876857ec1df5f175be0e426844f4366ab0e859ff1de7f815a320e6a45e9e3",
+    "gpt_neox.layers.27.post_attention_layernorm.bias": "0a121dd6c08ce47e56cecd60ee2b43c5e4e637946f76ad2818046fa6b36c3d34",
+    "gpt_neox.layers.27.post_attention_layernorm.weight": "b99a7efd2c359919fb768fc1be92771306c319599ea159cf6ba24683d0e58ae4",
+    "gpt_neox.layers.28.attention.dense.bias": "dd4784df1b206d1537884933d3978263f6689b84d4599e88a0df4a744f9a0cc2",
+    "gpt_neox.layers.28.attention.dense.weight": "8873219556f417c8d61dfc9844143e50e276f41e5aa9c0f0ad4f65376a4926d8",
+    "gpt_neox.layers.28.attention.query_key_value.bias": "b0e89d2f60a40ee7e381b3c9216dc3372d101a8052d27c9ed00bbf9baabe5a29",
+    "gpt_neox.layers.28.attention.query_key_value.weight": "8607ab2cc8d9450011278cea86289138a559f18b48425149630892572ca2ed74",
+    "gpt_neox.layers.28.input_layernorm.bias": "75523628aaf923e79d36d1c7701e3ee930d6aeb5bf96d0287dabb6e19a1ac5df",
+    "gpt_neox.layers.28.input_layernorm.weight": "8e05548412e000e71743b5806b30d1b0af4e75bdf6b9de8beb62c5fc4f668ea9",
+    "gpt_neox.layers.28.mlp.dense_4h_to_h.bias": "24d9e6b1886b2ea2bcfb92c8cc148a0a93bcd42b368a5a657e48af775ee67724",
+    "gpt_neox.layers.28.mlp.dense_4h_to_h.weight": "2321aabd1435ad4b0c0a4c84e81897c4b4fd29bea1f6021b40e1929229d10028",
+    "gpt_neox.layers.28.mlp.dense_h_to_4h.bias": "335105b51db916d80145a4f03e2ea9137fa0167d1bad185007e78de2ee3d6ec8",
+    "gpt_neox.layers.28.mlp.dense_h_to_4h.weight": "30dbae66d06316fc295316a75f3a6156ba9016782dd6d8a7e29ecbf841814bdb",
+    "gpt_neox.layers.28.post_attention_layernorm.bias": "427a0558d472cd21f78a616fc00a7341e7ed4234b641a37b232e4f8e1dbe254c",
+    "gpt_neox.layers.28.post_attention_layernorm.weight": "f664cef9f4e17e69f45f235e8349e423231c393f8342e07f9f230bcd978f1589",
+    "gpt_neox.layers.29.attention.dense.bias": "b7e25f96d519f9cff9163765a9f434eb2395ae1eaa70c03e2c06400d527a8e42",
+    "gpt_neox.layers.29.attention.dense.weight": "2822a0072e717334a3e12fdf819da847b688deda054165852fb3f5037a58f7d9",
+    "gpt_neox.layers.29.attention.query_key_value.bias": "85ae885b624e3518c1465119d152308adc92b586fa9437eb1e9d0361624e865e",
+    "gpt_neox.layers.29.attention.query_key_value.weight": "d373589327433e11bad657af091637f04e20003971922528d85c2f7df336c457",
+    "gpt_neox.layers.29.input_layernorm.bias": "935d2b3f1f91e97b8ede25831bdc2a5a276d4f61f76b64d6fa43d95132d93b75",
+    "gpt_neox.layers.29.input_layernorm.weight": "4e87ec6928f0dc4b8fc382fef30f4241d146ffbd9f54743a6d5dc2136f116099",
+    "gpt_neox.layers.29.mlp.dense_4h_to_h.bias": "394b7863bdacf42713572af044fe0a9a010c1a5122cd2c02ab2a682b834286a7",
+    "gpt_neox.layers.29.mlp.dense_4h_to_h.weight": "f3fb6e2ca1a6e2710f3b563efbd644242757a3b6245316072349cfca386317d9",
+    "gpt_neox.layers.29.mlp.dense_h_to_4h.bias": "c1cd2adfa99d0b7f19ac507e8a7320426817a6e6d2673ed00fa18da35c775f05",
+    "gpt_neox.layers.29.mlp.dense_h_to_4h.weight": "b58def5896a2fea430bb59b5ae46ae8dbd51067a4020a71b8c537447a78f084e",
+    "gpt_neox.layers.29.post_attention_layernorm.bias": "14657349c200b05b7d8a4f85d7ef7a033f95dfc9180bd92e60d1045794e39199",
+    "gpt_neox.layers.29.post_attention_layernorm.weight": "0eba22904467625cd7cd7a43899f052ada35763e0974c2980916d2fdaf5581ed",
+    "gpt_neox.layers.3.attention.dense.bias": "327dae5739ddcb1cadd52d8eec867d23e828734e8232792841e278af7cad968c",
+    "gpt_neox.layers.3.attention.dense.weight": "593943887ae2f1247a9a5ea846679621848f8189c05c6e49bf07f56f01283795",
+    "gpt_neox.layers.3.attention.query_key_value.bias": "801e42f7faa6ec1764babbf72a5ac6d65e9fc0543dde29b736efe35db84fd673",
+    "gpt_neox.layers.3.attention.query_key_value.weight": "e71f6985ae7ffac20ed8edfc171226fbcde84e52fa0b4af3ebf80d8790b9495c",
+    "gpt_neox.layers.3.input_layernorm.bias": "d7432ad976b8f7063ffa549b243e63a64cad79952a51a0c3bbf00983821f0ceb",
+    "gpt_neox.layers.3.input_layernorm.weight": "32cb71c294d0d5577692040b0da1afee50199243251dd704829c382bcb130f6e",
+    "gpt_neox.layers.3.mlp.dense_4h_to_h.bias": "874deea4bf56f039d9da7d702d2b7b60c72c813107517e9a60f57e9c4ec4bd98",
+    "gpt_neox.layers.3.mlp.dense_4h_to_h.weight": "2aa48dd5f0d4e5eeb914edc4df19a69b9a5fced93fc2b1c7bc008e7d7a6d7074",
+    "gpt_neox.layers.3.mlp.dense_h_to_4h.bias": "87c8fc28b97c789d701b18f7e0d69dd7f8845d4414add1e18313bd0882b72e69",
+    "gpt_neox.layers.3.mlp.dense_h_to_4h.weight": "6baf1b8d85076a7ffdc8c7e4559b8a280084704c9e0571ca84d4e9db165417d3",
+    "gpt_neox.layers.3.post_attention_layernorm.bias": "4c1d1d03d54fbb12898be8cd303d63dd973f4fdb08f34e67eacb2cdf7ee1d95d",
+    "gpt_neox.layers.3.post_attention_layernorm.weight": "c10726c8d62584b601804ec0d951fc236b33c26b130f534e60c7c6dc980c9264",
+    "gpt_neox.layers.30.attention.dense.bias": "80f23513af0221b0635037f233799b2c186759be1eba513e21f4a4653fbb757b",
+    "gpt_neox.layers.30.attention.dense.weight": "8c0df24c93a03271fad024ca586a01f470a2268aa6b8a7256636242741cee92e",
+    "gpt_neox.layers.30.attention.query_key_value.bias": "ced15572fe6b7d17acdd21b89901dfd86ac267a1e3160be02651ce81a6b3e880",
+    "gpt_neox.layers.30.attention.query_key_value.weight": "3676889d74363359cb823c016a077d51e4593f18704e774dc8f2d6a3a7c7da76",
+    "gpt_neox.layers.30.input_layernorm.bias": "5568643aec122aa9b4f2d4521b544245e8e00d832697d452976d4a3bab8698e2",
+    "gpt_neox.layers.30.input_layernorm.weight": "92b46278cef17f7bc6ade5ed77f52516575151b8cb701774e56434c1cd9330b5",
+    "gpt_neox.layers.30.mlp.dense_4h_to_h.bias": "c040872f38c0ef80eaf9d2e0aee6bb4953efb09fb2002754234851f630d69b69",
+    "gpt_neox.layers.30.mlp.dense_4h_to_h.weight": "625bf855236442762fbc53197f75412053a7fadc73c89da7fda6818e02c03d77",
+    "gpt_neox.layers.30.mlp.dense_h_to_4h.bias": "97c1db7ed5f0b932225d43de48b393e426eb3c5df2a02a3ae8fbe7e7112955cd",
+    "gpt_neox.layers.30.mlp.dense_h_to_4h.weight": "96e49ea08e18ab0401c751db0734fabf2ff2fe9c31f589e69bdf478cbaa09f66",
+    "gpt_neox.layers.30.post_attention_layernorm.bias": "71c21eb3bd9e6b986221c428404306c62999b3df1ff7b81b3fa3dcba053b8b07",
+    "gpt_neox.layers.30.post_attention_layernorm.weight": "c07233801e6ea1b7cd43e97326b8c869a42911f83af48169e660151b4320e0ad",
+    "gpt_neox.layers.31.attention.dense.bias": "44579376fc3917b9f0d9819ec024db0a14bc6606ade1c92969535e006e7dfee4",
+    "gpt_neox.layers.31.attention.dense.weight": "3d98d15e824b6fb416be78f5d9c3ed3dcc766bda486a5d22ec3e39d6c19062a8",
+    "gpt_neox.layers.31.attention.query_key_value.bias": "572b3963dbe604f4df47ad658a951925df3abaa579497c132a2a3a786b6eca35",
+    "gpt_neox.layers.31.attention.query_key_value.weight": "1eea7ea732d4800591134995f481ae2f1622722bbba2914cecf246871db7a37c",
+    "gpt_neox.layers.31.input_layernorm.bias": "ff2862908376ad732aa8b95520383de45fb82e06b4305c0fa701586c184ed8a9",
+    "gpt_neox.layers.31.input_layernorm.weight": "201a415c590c0c64bad9dc067edb0752711b667b60f69c01d7d70107d8bf7ff7",
+    "gpt_neox.layers.31.mlp.dense_4h_to_h.bias": "44579376fc3917b9f0d9819ec024db0a14bc6606ade1c92969535e006e7dfee4",
+    "gpt_neox.layers.31.mlp.dense_4h_to_h.weight": "0865145621d218f16cec8c1b3d2d41c3cc35c1a2cd633ca2e5fe0747624ed259",
+    "gpt_neox.layers.31.mlp.dense_h_to_4h.bias": "aa665fb2ddd8528be4b856afbf83f7ca5e5da28ecdfd6b8114917fe3ef5297a0",
+    "gpt_neox.layers.31.mlp.dense_h_to_4h.weight": "2262a3b97339ab8e1c71eb03b37ea0c239bf57734cff0be24042381a0e1b8ce3",
+    "gpt_neox.layers.31.post_attention_layernorm.bias": "af23eaa9add0a9616b50214facedc1c72977339785c7ea45893596e6f30a420a",
+    "gpt_neox.layers.31.post_attention_layernorm.weight": "7fa77bb61162a28dc5db961e0f09c59494d53b78c788993a80a029721c657a86",
+    "gpt_neox.layers.4.attention.dense.bias": "605b171967fb8c783185063d79d8c6508ba2ea698b14003b6f2aea3479bc0728",
+    "gpt_neox.layers.4.attention.dense.weight": "ffd19ce49edeb4f901f5f12cdf8c4194fe01ad32e7fbfecf08e95f32de557445",
+    "gpt_neox.layers.4.attention.query_key_value.bias": "bfdfa2c11a0d58d73b7acdfa3887ce29bd9e0218d04fa985e9ed3ec7741b85dd",
+    "gpt_neox.layers.4.attention.query_key_value.weight": "73e402ff9d7b21a638bcf156ea3c7e081a56f7e25eaabcd8bfe443d4ef32049e",
+    "gpt_neox.layers.4.input_layernorm.bias": "62a9e7dbc8057b8efd9ffa5b4b8c066226d9bbf23db4d25252059c0467a34c9e",
+    "gpt_neox.layers.4.input_layernorm.weight": "d438150428d785d804867569e4159cbd4f21f9582d5cb9647756dd858f533942",
+    "gpt_neox.layers.4.mlp.dense_4h_to_h.bias": "80c171ffe2e474bead1c7b1a3a6f53d216ae6146db13231193ced365d8b8cd26",
+    "gpt_neox.layers.4.mlp.dense_4h_to_h.weight": "2b3d0b509b8483aa824ffea2ff8c14c73e816ea74ddfc1aa7f50d483abd0d94d",
+    "gpt_neox.layers.4.mlp.dense_h_to_4h.bias": "cde290989fc0ecddfae518aafda273995e51b84aad3945f7ce17ec2a91ee849d",
+    "gpt_neox.layers.4.mlp.dense_h_to_4h.weight": "e426ad67b3794adb2fa00132f71f6c82153ebb243bdc1a46ff9dbf2fe26ccc3c",
+    "gpt_neox.layers.4.post_attention_layernorm.bias": "083e43e41907581a8dd3c415ec6a229bd5eb35d10dc181321f641274c628e8aa",
+    "gpt_neox.layers.4.post_attention_layernorm.weight": "34ac96ebfa04cd0e020689dbbce3c2dc0394af29945bae6480760dcf367f6282",
+    "gpt_neox.layers.5.attention.dense.bias": "70a3bb0fe2fab234acd3bd5fe97cd795839c239932dfb2c4e700895789022ac7",
+    "gpt_neox.layers.5.attention.dense.weight": "0e166cf6ecb5bca0e0df93679c4784e4e23bf2d5dc1c49e4f0275f0800fe7bf7",
+    "gpt_neox.layers.5.attention.query_key_value.bias": "46b805fce67f88f4b5edcf6558765f3100a355c677c79b07142f4ea2d6d79871",
+    "gpt_neox.layers.5.attention.query_key_value.weight": "a2789297d78f0fb2250b567b356a884cbce59ee6f1842d780763927ccfcee2db",
+    "gpt_neox.layers.5.input_layernorm.bias": "539c593cadc561da7c5d22cf7105eb83b25b9527de5fe52c5808491437a3032c",
+    "gpt_neox.layers.5.input_layernorm.weight": "80c8f9cac00c60b5c924ec90d0e71b0929fef23500ebf5661f40d5ac6d61e5c8",
+    "gpt_neox.layers.5.mlp.dense_4h_to_h.bias": "24ff08ac2ffa2755910c59b073cfdda3fb5303eaeefadea4fcf94c7cc0a386c2",
+    "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": "d512ff170ee8f8e5abd8e9a57f0c8a4d6558088154e6196977c08679f1b68fc2",
+    "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": "8b3c8d17f28c5fbad3d30724da010af2c41299b54767bbd2d2d0f4dbf0b574da",
+    "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": "e066fd39cabce8f6532e803b5da703d5d5bbdb5bae769b3d10a300a5f46d965e",
+    "gpt_neox.layers.5.post_attention_layernorm.bias": "169b1894b085f027a1977863bd76f61406805ebf9f2f4b919a11265e13b83fbd",
+    "gpt_neox.layers.5.post_attention_layernorm.weight": "0c1e5d47b5f29e92541ff1e6c27c85b1a02d9ebc42b01c3b35f5674c078167b2",
+    "gpt_neox.layers.6.attention.dense.bias": "c1d1a216bb194377adba1f7389fae0c45abf62e7936d8e4017fa167ce8c64ac2",
+    "gpt_neox.layers.6.attention.dense.weight": "71a5f130df3cfd41cdbdec0c36edd14cef1d6102d6d59f30ee3e55ecbb2928ea",
+    "gpt_neox.layers.6.attention.query_key_value.bias": "ea2eda15257698e165527eb4d541667a3ae97651787d5692470f6a9df15d9cff",
+    "gpt_neox.layers.6.attention.query_key_value.weight": "0fdd128b1b120e120d2b3e04d56053d91df4b6b9454ab8a2529d68e4cdef1139",
+    "gpt_neox.layers.6.input_layernorm.bias": "f4d6419eaf15d959d274981959cc55d1c11a6e48218bf4e4657f0d669425d756",
+    "gpt_neox.layers.6.input_layernorm.weight": "8fc57d0f2a99e55714e7cd31667789df3b7a4be45de3bb0d541a581c2dcc064b",
+    "gpt_neox.layers.6.mlp.dense_4h_to_h.bias": "83b34511fcf5cd7c900a9b8d31331c90beff5a8a89da024d076c30c07f505ba9",
+    "gpt_neox.layers.6.mlp.dense_4h_to_h.weight": "d42869236a76d1eefdcba1d9c173ae69cbf6b974fb1994eddda2d609fbe130f4",
+    "gpt_neox.layers.6.mlp.dense_h_to_4h.bias": "7aebf1186408a8b04d1efd4a5642296003660e7869295582490330c4fbd9ab01",
+    "gpt_neox.layers.6.mlp.dense_h_to_4h.weight": "62448c747b4ee39508eb81d5ea1d9f4c64eac2f55ef1103e64a00433990b5bbb",
+    "gpt_neox.layers.6.post_attention_layernorm.bias": "d9b007e9374ba0598f6f89c1ae039d5973ca71991ac5c6ce8213505460c0c9cf",
+    "gpt_neox.layers.6.post_attention_layernorm.weight": "27a396fa222527235f62c74a96c4e13fd0e4adfc143067ec5ef72918fbb073a7",
+    "gpt_neox.layers.7.attention.dense.bias": "de6d30176a4dca1ec9371340a5e6a31e7b8b8f6435c63890ca08ba78713e8926",
+    "gpt_neox.layers.7.attention.dense.weight": "d29f057d3dd4f86f53e0ebc351b53ed4874e2278a44f08f27e1c295667b0e929",
+    "gpt_neox.layers.7.attention.query_key_value.bias": "5eb4d1e1c1359670cf563406c06816f5f141e8c00f81c9b743784f2d7b67a395",
+    "gpt_neox.layers.7.attention.query_key_value.weight": "e782df2df97c30c10b1b51e955dac3a94840d5a07fed1168612dc683c46b44aa",
+    "gpt_neox.layers.7.input_layernorm.bias": "961949c36b4467c4afbeddfe2a08de5405b132954f3c1ac5738b139359363995",
+    "gpt_neox.layers.7.input_layernorm.weight": "4e9e7b2642f213d1aee42f7a3238e36299428789b2690233de6b566d7540969d",
+    "gpt_neox.layers.7.mlp.dense_4h_to_h.bias": "241baea650fe7cab8c946b40a13824f66a0353ad78542c64f58cdfc34fda934e",
+    "gpt_neox.layers.7.mlp.dense_4h_to_h.weight": "d0bafb99c1f392870e2682a899427121e81300472188e95690ec64861e3f3756",
+    "gpt_neox.layers.7.mlp.dense_h_to_4h.bias": "40f55547359e0b8e08d327b9a5cb3bb77e4a53db7df230523b26f641504af3dd",
+    "gpt_neox.layers.7.mlp.dense_h_to_4h.weight": "6404c9eb86c964df408eb51118abf4c8f0ca0ba008919f1295e4968743ada733",
+    "gpt_neox.layers.7.post_attention_layernorm.bias": "47e4809c205b235287ea7b23d96203a7ac792d0fea96bb155ec8c4a8a9eb6854",
+    "gpt_neox.layers.7.post_attention_layernorm.weight": "16cdb40ecbc02f340b5571bec216813de077db9431328c43726f97f864b4085c",
+    "gpt_neox.layers.8.attention.dense.bias": "88b124ace80d1ea2f5d0f595109b66ef28ed711ca3e48345dca1423ce5209590",
+    "gpt_neox.layers.8.attention.dense.weight": "f2c6555407403d2f4f140b29a38cff14af1b4c9da0617f99d82c110883a7cc39",
+    "gpt_neox.layers.8.attention.query_key_value.bias": "d388183e640e06f3787a1f5dff1d597badb018daea0752e8accce0c6996f3820",
+    "gpt_neox.layers.8.attention.query_key_value.weight": "8f0a1bfb3966aa42a5881cf3b8d3f6530cf411cad762d529a06ef825b4e8cba1",
+    "gpt_neox.layers.8.input_layernorm.bias": "c6a2bf12c5651b97a9470689f2e8875cb2bd57a1b56bc0fce378d32de4bbc9c7",
+    "gpt_neox.layers.8.input_layernorm.weight": "64ae2a419e238c5aca65c6e44ac867256958031a8d4ea0977de8fc9ad87d74fa",
+    "gpt_neox.layers.8.mlp.dense_4h_to_h.bias": "329ff685e579420495e381cfdd755da445ea96a78254c78b51c937c90257fc5a",
+    "gpt_neox.layers.8.mlp.dense_4h_to_h.weight": "5c8a3dcc1399b2c36e908dc762fb33b8fd5f4d9b9f9b42bc456c9349550780be",
+    "gpt_neox.layers.8.mlp.dense_h_to_4h.bias": "28bad84645385c39c4b40b2fe4787070e0ea16ddbbd0cd6be9792b2a1e34e619",
+    "gpt_neox.layers.8.mlp.dense_h_to_4h.weight": "bdfc6e578c17e64e167148250eb8769486e9266ba66945e7c108414e3f0c5fb0",
+    "gpt_neox.layers.8.post_attention_layernorm.bias": "3f00a84a69cc4ff0cc188d431696ed7531ef8b0686fa8a53e3f6b7da9bb501f3",
+    "gpt_neox.layers.8.post_attention_layernorm.weight": "d09f6e43023ba358a05a9692aa36fb2b232fcafc4701c9822ec5bb8c2fa274f5",
+    "gpt_neox.layers.9.attention.dense.bias": "34c613cc2a2bcf91f46c4f245168969377eaa235f038b59034bc40bf3b0739f3",
+    "gpt_neox.layers.9.attention.dense.weight": "03ef717f6fb86f4847f71ab926947e2d3bf97ffd52b802770962679f3a4d493d",
+    "gpt_neox.layers.9.attention.query_key_value.bias": "af6782b1276d11750e2576e80ef4f3e286f6aadf8fcb07ac6385f87db4a795e7",
+    "gpt_neox.layers.9.attention.query_key_value.weight": "c228f697ea7f3e4909a921b2051dc933657c9fdec6285bab031cb944487525b2",
+    "gpt_neox.layers.9.input_layernorm.bias": "adbab8fc155c6d3d4cf3048c5027f75570c349d46067b22567f95e9a72ab382e",
+    "gpt_neox.layers.9.input_layernorm.weight": "1a3cf56691e855d1b55ff6ea2ab80601d75355d34bab0ddaaabb33f244ebedb9",
+    "gpt_neox.layers.9.mlp.dense_4h_to_h.bias": "79ec6359a574625f6972d91b4772ee0af8d762ca17f75da9ca804374ce56939c",
+    "gpt_neox.layers.9.mlp.dense_4h_to_h.weight": "dabe2587dd0f0a6398b74b040ab867c6465dbceee8790365aa46edf84b1cb43f",
+    "gpt_neox.layers.9.mlp.dense_h_to_4h.bias": "4948161122a9bcac41d999461fb10db1a1cc12ec641c27f5ad53d428a922d56a",
+    "gpt_neox.layers.9.mlp.dense_h_to_4h.weight": "51c09fb6348710f42c43a13f6db72e7594b381ba1ca383da5a7656a72c9da1f1",
+    "gpt_neox.layers.9.post_attention_layernorm.bias": "c8f792fdade9a82cc12cd99d9f312cd4f573915595167c270c84d1470e19b2b4",
+    "gpt_neox.layers.9.post_attention_layernorm.weight": "a8f3d4774e4c09c4ee41e49c353c1f3e02bb59f346b5dfc5fdfe34a98285c07c"
+  },
+  "export_buffers": {
+    "gpt_neox.layers.0.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.0.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.0.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.1.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.1.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.1.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.10.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.10.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.10.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.11.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.11.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.11.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.12.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.12.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.12.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.13.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.13.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.13.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.14.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.14.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.14.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.15.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.15.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.15.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.16.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.16.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.16.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.17.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.17.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.17.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.18.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.18.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.18.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.19.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.19.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.19.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.2.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.2.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.2.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.20.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.20.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.20.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.21.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.21.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.21.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.22.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.22.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.22.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.23.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.23.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.23.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.24.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.24.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.24.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.25.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.25.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.25.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.26.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.26.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.26.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.27.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.27.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.27.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.28.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.28.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.28.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.29.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.29.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.29.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.3.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.3.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.3.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.30.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.30.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.30.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.31.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.31.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.31.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.4.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.4.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.4.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.5.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.5.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.5.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.6.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.6.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.6.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.7.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.7.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.7.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.8.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.8.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.8.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.9.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.9.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.9.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    }
+  },
+  "original": {
+    "embed_out.weight": "5c2e6b3600e02896699d377d965830330a0d5046e9f060c401444d8612de780a",
+    "gpt_neox.embed_in.weight": "b12bcb008d9dcb3cda27a299331ca5f247ce5c2afa931927d0af367a4b06b0f8",
+    "gpt_neox.final_layer_norm.bias": "46a84da14c8db305c490c18910db611c4287fe360af06e42151b737e8b0c7d04",
+    "gpt_neox.final_layer_norm.weight": "54f88acf4adb46e1f88231cdfda6ee4ebf067d2482b2fef8d607fc4ed00523ea",
+    "gpt_neox.layers.0.attention.dense.bias": "8b202e099e33dcf2a8c6648ccd87cee8bd133ed3c20160b001b8029c1bf885b2",
+    "gpt_neox.layers.0.attention.dense.weight": "dc2cf2833ae46777c18f4fed88a3f02a8a3e3b23d17a4b4aefd91a4276875eaa",
+    "gpt_neox.layers.0.attention.query_key_value.bias": "65d9f552bea256aa2a25378eaba457c605bbf27617b1a895c5d90ae42d006b36",
+    "gpt_neox.layers.0.attention.query_key_value.weight": "9add68c4c1aba8808bb2b865a5f74a01a1b9b8dcfa7387ddd19a9527f3643d72",
+    "gpt_neox.layers.0.input_layernorm.bias": "0a7831475634d5bdec5095ad00bf38841aea167d53d6541d05eed7c39b536da1",
+    "gpt_neox.layers.0.input_layernorm.weight": "ee3b5566f9533b54a35f342a547c4a13228d3d8ca41602cb9efed48a4eed351b",
+    "gpt_neox.layers.0.mlp.dense_4h_to_h.bias": "dc8b35eab57a5446adb4845ed9e00a1b355c66602effbcef477bd809993a17bf",
+    "gpt_neox.layers.0.mlp.dense_4h_to_h.weight": "de22e6fca272df93c836aacf96fdd4437b9da6b5e3008dcf31910ede18bbe89e",
+    "gpt_neox.layers.0.mlp.dense_h_to_4h.bias": "f57118a2d763a5098e8865a26a3a5310a71e64d4aeb37f0d425f55d14c26b44a",
+    "gpt_neox.layers.0.mlp.dense_h_to_4h.weight": "6254ce4e19b81e0847001510e7cfa67a311fb58b13ea7b6104a6f441558fffde",
+    "gpt_neox.layers.0.post_attention_layernorm.bias": "8900b25e565905dc06ca21d9d8a269bd0b1eba9220f44e999c1fcc3ed3eedd69",
+    "gpt_neox.layers.0.post_attention_layernorm.weight": "3d164fedfecca8b0c512ed918b063b8e33c9fe43759b74a7f1ffae6b44e5d2cf",
+    "gpt_neox.layers.1.attention.dense.bias": "5a61f203496f8661ba00f733db16ff74379ae762b8eafd1b8fafa95d63dd5f34",
+    "gpt_neox.layers.1.attention.dense.weight": "1de5b0a1e45d6594ae4b5f387db7e87a82390eec79699f9653e13873409d3617",
+    "gpt_neox.layers.1.attention.query_key_value.bias": "7a9ad73c08d81c28767b701759aabe7132c0b33719aca5610e0f055e77c21f5c",
+    "gpt_neox.layers.1.attention.query_key_value.weight": "2571432ca84d593f61e6b17f41aa758b15e7b14020a30e4a4e89c1841bbeee33",
+    "gpt_neox.layers.1.input_layernorm.bias": "dc1bc3b0299d4fa321c17b0f48b5354095545372f627f7670f726545d7c4d6ca",
+    "gpt_neox.layers.1.input_layernorm.weight": "2f6c3c3f73a2439dd0cafdb1e691134fce70c9bff1a09a72a0548aa67945b225",
+    "gpt_neox.layers.1.mlp.dense_4h_to_h.bias": "c13ec0ba7d4a461a33cc18bdf30bcc775b3a1db9b3e8236db3aeb69cb1f3a48d",
+    "gpt_neox.layers.1.mlp.dense_4h_to_h.weight": "294a7a5dfc7c0bce22680b8933a527b933888f12e3340194ee7cdacc59659ace",
+    "gpt_neox.layers.1.mlp.dense_h_to_4h.bias": "9d7a75acd40be12e41991478d8c7351ed4d10f0cb6fce9496bff8a62f5d146af",
+    "gpt_neox.layers.1.mlp.dense_h_to_4h.weight": "366809009e86d4c5e3eb3da76749a96a4b717bbe387cb77f345e7c2bf1f872e7",
+    "gpt_neox.layers.1.post_attention_layernorm.bias": "0d8044bea6e8d1e807ea47d53c8c3b884315510f210ca4484cbf5ca25f449d3b",
+    "gpt_neox.layers.1.post_attention_layernorm.weight": "0945e5a2169b26d304ee7c85b45cbd62ac9685efb863bbd5592121e5478bc60c",
+    "gpt_neox.layers.10.attention.dense.bias": "f9412d430a5c529a1116dbf34dc811fe466f4804493860a1f7cdd07d142587b5",
+    "gpt_neox.layers.10.attention.dense.weight": "de0ff8474a31ae182e31f17e7578c047692a6cfaf0eb0f99bf9305753cc134e5",
+    "gpt_neox.layers.10.attention.query_key_value.bias": "db592ba2209a9d586a864be122bc834c645c0381497864fed9f1a2072380bb68",
+    "gpt_neox.layers.10.attention.query_key_value.weight": "2fa6081cd453b37500acb48329155111307629812cae2ce73f0a3c499a8f46a0",
+    "gpt_neox.layers.10.input_layernorm.bias": "9bc4d0f67974ed329bcc4ea83a5ee10032779b5034db995caffdd489bdbc22cd",
+    "gpt_neox.layers.10.input_layernorm.weight": "b6ef80b4aa5697d9a7d7975d827455441e8e4bdfcf43aabe3d1bd4bc925826e2",
+    "gpt_neox.layers.10.mlp.dense_4h_to_h.bias": "4b9eea297b5db4b491d0e137f0c817699d99104b7617559dc1a06c9a157029c2",
+    "gpt_neox.layers.10.mlp.dense_4h_to_h.weight": "b7389a14da472bd7af206d3e9875b78d53d39e876a0a82a12bf4d3339c62626c",
+    "gpt_neox.layers.10.mlp.dense_h_to_4h.bias": "d7e6aff9c2d654830d9fca81fd530762c7a3094aa58c258fecf4bf95f76b8194",
+    "gpt_neox.layers.10.mlp.dense_h_to_4h.weight": "c09b957e76d0fd4a1f040a1e24a8ed21fe85ac1c46480b95df3022f7bbb6197e",
+    "gpt_neox.layers.10.post_attention_layernorm.bias": "61eacf17b46ab0f612afeceefd669e6a0157da71033faf67a9482dce746c4a6c",
+    "gpt_neox.layers.10.post_attention_layernorm.weight": "73b6319391cd83245b8f332828e648de9a7c1770c1f4f35ff3481dc1cce1f419",
+    "gpt_neox.layers.11.attention.dense.bias": "e37c36b45092fd76ceb788a5e75b8cc05a0501f3a57a8aa4ba7834621cb29a17",
+    "gpt_neox.layers.11.attention.dense.weight": "2f52a004f06553f843caa3c9ee646a4c7a70dc60a96cc5269571f20a61aabc31",
+    "gpt_neox.layers.11.attention.query_key_value.bias": "e884584f49cc1be62c69b0398070a1f96f2b8f3438c0941eb2ed243160776b99",
+    "gpt_neox.layers.11.attention.query_key_value.weight": "57238116350d3405c451cf28e5b51482b9be0917f53f70e78a8bc9070d742b1d",
+    "gpt_neox.layers.11.input_layernorm.bias": "b4ba18be31b6b1180cb8dbf5bf0f00cde6f102a6a4220012b06466242e5a01ec",
+    "gpt_neox.layers.11.input_layernorm.weight": "8e2064e70f7516ec3dd968dc33a497b6ca61f9dea8cd4ba0069e6d7ee68d11e5",
+    "gpt_neox.layers.11.mlp.dense_4h_to_h.bias": "a33fdf29d88ead986054ac9bc19cbe29b8f8da3af38fa6e787647f4e958fb890",
+    "gpt_neox.layers.11.mlp.dense_4h_to_h.weight": "fb20cc83589a4b394d3330a76f3aea313568936be3f93e15e59d093783f6864b",
+    "gpt_neox.layers.11.mlp.dense_h_to_4h.bias": "ae2421ed26f6dfad4bf8169578526e0e554f83e2002201635e23c5d713efe4bb",
+    "gpt_neox.layers.11.mlp.dense_h_to_4h.weight": "1929dfc7b12f6d7e4af6e7c58f476c7a0831ed3af67abc41382b44aeb9adbc7e",
+    "gpt_neox.layers.11.post_attention_layernorm.bias": "a986fdebdd08d1523c40f13843baf790a5666206a443c7ac67df3189668df51e",
+    "gpt_neox.layers.11.post_attention_layernorm.weight": "33ba63f1669e2eab823301e99a488c96ff9f1fc60d2975c8c84aeaeb7b7bfc68",
+    "gpt_neox.layers.12.attention.dense.bias": "81f72b8b114122b23291530ca91aa77a12915b5769d2d8bb25518ecacbd840e7",
+    "gpt_neox.layers.12.attention.dense.weight": "a91eca1f0b963d706569b6e0138f36c86fbc77d2754fd2efca090b9c30dd81a5",
+    "gpt_neox.layers.12.attention.query_key_value.bias": "54f30f8f4cabc8faf2e071b7f90a25f848f000668b92ca66bcfbc80c1c0f0f13",
+    "gpt_neox.layers.12.attention.query_key_value.weight": "12b1becd4adf736c134994e46c20720efa2390170f4a8f9f4ad80fe6ac11d860",
+    "gpt_neox.layers.12.input_layernorm.bias": "2e5a0fdbd28c9f7e2e8b48adf3e9fa58029cccaa4fa87c0c72106b17f0029e8c",
+    "gpt_neox.layers.12.input_layernorm.weight": "c4fde1e6e1c3e1268caba823ef17363c21ed92c08fb66f9bd218589f191f4655",
+    "gpt_neox.layers.12.mlp.dense_4h_to_h.bias": "0bd93c4e9d440f7ee412389026313582342ac114a6e8228a5f8b443523b98438",
+    "gpt_neox.layers.12.mlp.dense_4h_to_h.weight": "fba60d5505dff3cf07f1ef4c8b4ec405239b8d191ceecbada6cab517db1352bb",
+    "gpt_neox.layers.12.mlp.dense_h_to_4h.bias": "c78d277b74bbc015709b3cabbaa0c713bc246440fb0ac7edc8ca2a9ee35d933d",
+    "gpt_neox.layers.12.mlp.dense_h_to_4h.weight": "bbf8274c1b4e732abf545430e3c800986aa6d9c0c7638ed827376c18402a772b",
+    "gpt_neox.layers.12.post_attention_layernorm.bias": "fa2b3f6dd398f92fc3faaf684e89e649e5ad7ccdad3f7eb61f50968100cd9961",
+    "gpt_neox.layers.12.post_attention_layernorm.weight": "37cb4d656d1beebdbcb8f7bfa3dd4f39a18191e06f31f1c200ad692ce954902f",
+    "gpt_neox.layers.13.attention.dense.bias": "df8c83873f168e87e8b9c357f1152e2edcf8c13cbe7b65f9dbb3778ae920f0c4",
+    "gpt_neox.layers.13.attention.dense.weight": "9dabfcc95063084f5bc1ebf726621c107ecee0f902e353375f94623dee5e8a8d",
+    "gpt_neox.layers.13.attention.query_key_value.bias": "77bf13436d5ef5b3319c113d1d77d348af05f0082cfe4f245e47cd9b6fee1995",
+    "gpt_neox.layers.13.attention.query_key_value.weight": "9e5ad13b5d4553faea8013223c36cdadc74664933a755fbad6c76eeb66b48fad",
+    "gpt_neox.layers.13.input_layernorm.bias": "663e63f9a5a27e7279ba144164df34cfa584bf896188e98892dc98af52237de6",
+    "gpt_neox.layers.13.input_layernorm.weight": "d84b2f94a99878adf4a37629e45b1bf52581f672563964e4ae22b4b6ce1fa828",
+    "gpt_neox.layers.13.mlp.dense_4h_to_h.bias": "e44deea806c35304d73045ad4f685d8352289d6c6a4a8f33345be88718e57fa9",
+    "gpt_neox.layers.13.mlp.dense_4h_to_h.weight": "9e52353ea7e8b3ee821a9706040f12ab4f35ebad9f502defa59e61b38ab4d4da",
+    "gpt_neox.layers.13.mlp.dense_h_to_4h.bias": "11e35f391ace2a00d310dc1c2e0c68ff3fab517a2bbf2a296a27845ff0e5ebe8",
+    "gpt_neox.layers.13.mlp.dense_h_to_4h.weight": "2affe969dc8b53faf1473750dafd3b8916507af82790df7130622b2bde087298",
+    "gpt_neox.layers.13.post_attention_layernorm.bias": "5b4e3f832900c3e30ab306f57538a29b3788cef2d03f388bcf60a81184c1f485",
+    "gpt_neox.layers.13.post_attention_layernorm.weight": "9cfe8463c187de1ce24124220f179b25f8a6bb0d5f4c0dce6681c47df11fd4b1",
+    "gpt_neox.layers.14.attention.dense.bias": "8c67a6271095c28df2f1be721af14a09190b278f0565ca2dcea6873386d149c6",
+    "gpt_neox.layers.14.attention.dense.weight": "52a2e36a9fb04088316cb3ece50cef3d9e6b076141723115e8922c6c3970c902",
+    "gpt_neox.layers.14.attention.query_key_value.bias": "b081ddbded0488705de1297f130e2c7c19ad2b671c9bdbe09a9f7096958d40b7",
+    "gpt_neox.layers.14.attention.query_key_value.weight": "133b3fa38b6f028c87f16c72b1511aac384012d401bef03feb2832961ed89119",
+    "gpt_neox.layers.14.input_layernorm.bias": "f7533066a1ce9cdc1657b8f241d8a0b4332e8bd69ac2c642ca7c26b079a9ea74",
+    "gpt_neox.layers.14.input_layernorm.weight": "8d06636945fb45cf44ad266e0e34ed6435bfff9a8d95db002f7756bac51b453f",
+    "gpt_neox.layers.14.mlp.dense_4h_to_h.bias": "d72962b32741045790866a1efd7051c723fde284faf96ec8c0d18f77fa1bd274",
+    "gpt_neox.layers.14.mlp.dense_4h_to_h.weight": "caf8fde9c238d93e9ddbccbf96f11834f3b87fbee094a74d0e7db05c7e2a832b",
+    "gpt_neox.layers.14.mlp.dense_h_to_4h.bias": "bb5f31e064ef13f721501b7ef08fa564e966ff1c14f4057ffe357c75fffc2084",
+    "gpt_neox.layers.14.mlp.dense_h_to_4h.weight": "79b965f56b5210429ce2f54e1babb692d6774e9b442157a9b3b3b282e6293e8c",
+    "gpt_neox.layers.14.post_attention_layernorm.bias": "fae2a4a443e464f62e08288690161a2cd3820114f09eb6e3c8268f97a134043a",
+    "gpt_neox.layers.14.post_attention_layernorm.weight": "cf4e6aecdc47823281e04369887044251800f212eb0c4ef6ff06477326e9ec63",
+    "gpt_neox.layers.15.attention.dense.bias": "ce7604c320682cca24449dadf247226f32f851c4aaabf79340c5e9275f7338bf",
+    "gpt_neox.layers.15.attention.dense.weight": "68c4ab0ca0291318483ae97856ae5806d99a68fc97ef8fc1445680b71ec706e2",
+    "gpt_neox.layers.15.attention.query_key_value.bias": "95b10cdb12e08cfa98cf10abf023a1ea203298b3c945dca67a983317de77d9cd",
+    "gpt_neox.layers.15.attention.query_key_value.weight": "50b6f6eada74636e679ce3341289abc9485c87f25588a394d0a4b100c114d2fb",
+    "gpt_neox.layers.15.input_layernorm.bias": "7cea44467412284bbeeb05126a7aa6e2e23cdb45056806644a56f2092a926eb2",
+    "gpt_neox.layers.15.input_layernorm.weight": "a6ab2d79d177670458bcfad2fd520b938a7b6e160b60cb070a621bca9316ab23",
+    "gpt_neox.layers.15.mlp.dense_4h_to_h.bias": "0f4a2804e50b501b8a54aeb3de959635cbf2d639d947e39186642489bde570ad",
+    "gpt_neox.layers.15.mlp.dense_4h_to_h.weight": "e1d6f7c6c324b5f664b30661db64eca5b3e1f20503f7ef19c28ffdc99a4280e5",
+    "gpt_neox.layers.15.mlp.dense_h_to_4h.bias": "49824fb74783e2a4fe52693c615af3328d123bbaa8592d33226d4570240fec56",
+    "gpt_neox.layers.15.mlp.dense_h_to_4h.weight": "b26fa61f29bc4c14888d0ecf5bc0d11c0effb9f5d3a785bf774cf45853a143d7",
+    "gpt_neox.layers.15.post_attention_layernorm.bias": "b674d3ee054e3cfab2d477a2f3ff720e209e8df5682c2f870119e9b41cf2e174",
+    "gpt_neox.layers.15.post_attention_layernorm.weight": "dac1875c12a779ae5333b8f1a8aef1693d63f2405719de05cf697ae295988076",
+    "gpt_neox.layers.16.attention.dense.bias": "d9e02e7533d0f3f2fcdef8127be8988e552f617c3f36316a47b0c473ef838018",
+    "gpt_neox.layers.16.attention.dense.weight": "339c73da18c31e38c489f169f1ad74f45b8e2f3968d165ba1e08b55550ab7e55",
+    "gpt_neox.layers.16.attention.query_key_value.bias": "c7d65951cb1429c002a435be16ff70268986568d67034d2fb1ca6a2d70b3daba",
+    "gpt_neox.layers.16.attention.query_key_value.weight": "d3e18387ac682975252f59ae1237d6c1b7cf4d8c618d591d4b957c2905e57e94",
+    "gpt_neox.layers.16.input_layernorm.bias": "326fb0e686da089fe070858453aab020e9d659486f4086e2e3b06e39316ef2d7",
+    "gpt_neox.layers.16.input_layernorm.weight": "538b2dfce243de2c75843ab985f955630fe66bc3b1493de4530d37716438611b",
+    "gpt_neox.layers.16.mlp.dense_4h_to_h.bias": "213a78f4766a412cfc8d59d0c4b7b3267ee4a6c9e519be0a9bb52f624769b5ef",
+    "gpt_neox.layers.16.mlp.dense_4h_to_h.weight": "747a580c44c810065c4dbd15faf658468152d46d40a010a8db315bc1dd8d6f24",
+    "gpt_neox.layers.16.mlp.dense_h_to_4h.bias": "52e7e64b2e6fe6cdb1e2375fd8a2b3ceece7ed50d3e778fccfab5a98dd7ffe15",
+    "gpt_neox.layers.16.mlp.dense_h_to_4h.weight": "6e0935939ac5c2cfcdd43d0d58ae427dcdd69f9e5c176ed1c9c72b0b22b1260b",
+    "gpt_neox.layers.16.post_attention_layernorm.bias": "5148d43d3831595105e1749b888e1b83b9e67b84999e08ec6347d0a3028b332c",
+    "gpt_neox.layers.16.post_attention_layernorm.weight": "70a7df2518e193235ca171d6b01098d70198a0e7e5d3508e622c29e5ad07c3b1",
+    "gpt_neox.layers.17.attention.dense.bias": "fa515a3f16947c5c87961d4dd9002152775576ff8e43fad024424391c6df313a",
+    "gpt_neox.layers.17.attention.dense.weight": "d0e3624fd5d73b9f4026c9790df69ea74153bc7c9a1a66c69f678f42a1e64267",
+    "gpt_neox.layers.17.attention.query_key_value.bias": "6a87d253aceb15b691797d86dee7ae38168fb36f555f4a0ee7c6556c995fe82a",
+    "gpt_neox.layers.17.attention.query_key_value.weight": "01bdfb1c8800d20cb1c915409faa91dd87a7731bc66050e8eb6404f0e6393d6c",
+    "gpt_neox.layers.17.input_layernorm.bias": "513439acddccd0569e55191180a85b5f97c0b454de5a124ba991e2027874c01f",
+    "gpt_neox.layers.17.input_layernorm.weight": "f88269fe84f3d453dee6887eda26af215d5279f03a1d23cd6d73e2912a2cd951",
+    "gpt_neox.layers.17.mlp.dense_4h_to_h.bias": "51da7e2d52cc4c08a9eec4a6d19d2ca890fbfa0f2d78cb442b7e500e92b34007",
+    "gpt_neox.layers.17.mlp.dense_4h_to_h.weight": "7f48aa77f668680ddc231480b0671f24045d6668ab86a0c644f4759fcbb4afc8",
+    "gpt_neox.layers.17.mlp.dense_h_to_4h.bias": "0ad34909593175c2ba221fb1540f496264757c4a7d7c41534d697ff6a353e468",
+    "gpt_neox.layers.17.mlp.dense_h_to_4h.weight": "724b831a01b8db93f27174d57c454098d81acfaa1f06502ceb7dae5384e01ee4",
+    "gpt_neox.layers.17.post_attention_layernorm.bias": "6483c883c3b05cb67b150441fccda190943366672afad057a4094fb53c7f00eb",
+    "gpt_neox.layers.17.post_attention_layernorm.weight": "cbdc710c8d628ef68cb50082fb04683d84124aec49fa6fdc9a5c1f8ebda4f239",
+    "gpt_neox.layers.18.attention.dense.bias": "9222f3f2363507f8780aa7e5d4e5b15077eecb0d0928fa1744f2ab7bfdb5e0ab",
+    "gpt_neox.layers.18.attention.dense.weight": "db36d247a7c7431bfce65b860aaa47a22aceb7f465d80dbb841e8c935379ebcd",
+    "gpt_neox.layers.18.attention.query_key_value.bias": "e49ac1714e9c800ecbb921f476fd069a3ddb4be0cca082c96b76cb0fd3b1ce63",
+    "gpt_neox.layers.18.attention.query_key_value.weight": "fe0fce417637e39f2088e287cb4013c0a5f9a7bfed8a4790dd26f4dd65345086",
+    "gpt_neox.layers.18.input_layernorm.bias": "fa7f2165db49163eeb660d44a8d792bca63a6c1e076288d43f81a4bbf7137809",
+    "gpt_neox.layers.18.input_layernorm.weight": "6664aa39110e453230db124fd828cf828772890f774d66105e847c013c6413a9",
+    "gpt_neox.layers.18.mlp.dense_4h_to_h.bias": "e6aa2f6b153ae200ce29ab2fd74f3134d55beadcf1ff7b76cdd5b1352224e9e3",
+    "gpt_neox.layers.18.mlp.dense_4h_to_h.weight": "4569cd51e09d79088dde0ca0ccc05cea404f1870a5e90bbb96016250285310e0",
+    "gpt_neox.layers.18.mlp.dense_h_to_4h.bias": "a09b9024f50f90321dd8044e40395e257c198b488cf1593adda7ee128db0a07b",
+    "gpt_neox.layers.18.mlp.dense_h_to_4h.weight": "ba3d73bd507f5484adbbbd1e9aae2207a751a71afef58d2f6cd2872141355848",
+    "gpt_neox.layers.18.post_attention_layernorm.bias": "fa38b83916aa9729ee0a603e06fbaed47436f7fe65e1f9ac390c1ce642f6bd63",
+    "gpt_neox.layers.18.post_attention_layernorm.weight": "b1deeb925668d4efe137537d8c9e5a73b113ef639f5dd3d58cab90ed77702976",
+    "gpt_neox.layers.19.attention.dense.bias": "b7727f38354bb1c61970bb2e28666fa6171c4ca45f36dc3368faac904d521ad9",
+    "gpt_neox.layers.19.attention.dense.weight": "8fa9c423796b6417061967328523d987c1c642274c1b40cc2a0ef24cc20a7e08",
+    "gpt_neox.layers.19.attention.query_key_value.bias": "44d41cfc821a4f18e211601b124259516a336cd28ea311d68c3a74ec683c93d7",
+    "gpt_neox.layers.19.attention.query_key_value.weight": "a0831e850e6b22913873e3fc53ffefe36b9a1ad39e4a099c4c398eb5d03b0350",
+    "gpt_neox.layers.19.input_layernorm.bias": "92106c491ca482dbd64c7196ead3712f6c6f4f6d639364cf3ac1e765fba00fea",
+    "gpt_neox.layers.19.input_layernorm.weight": "4ec03295fe96c6847c2301185bbf6bbeb8223501ae74ef8cbddd97adaf14c9e7",
+    "gpt_neox.layers.19.mlp.dense_4h_to_h.bias": "65f6bd93ece2ac459de6fa852c07885f5f98e93250e81ceae33966db32180ab4",
+    "gpt_neox.layers.19.mlp.dense_4h_to_h.weight": "b63c6336ceb95eb4548d8a0660fce6bd48a47d7c80c35cc1895f5b6bd51909ae",
+    "gpt_neox.layers.19.mlp.dense_h_to_4h.bias": "ea5c39b82b12bb12b1b528ec721d6975ceed7a53c1fd2280596927e6e668400b",
+    "gpt_neox.layers.19.mlp.dense_h_to_4h.weight": "f067577ffb7382433c8aeec6cbd56c9f709dcd1dbce9ea7af9228ac30883d97e",
+    "gpt_neox.layers.19.post_attention_layernorm.bias": "0e0e95102d5a2d45934fb8f3951674542a16205f5d0409628250aec67d9361ca",
+    "gpt_neox.layers.19.post_attention_layernorm.weight": "29161ce0925f574e9c200c12ea4ad7e66f54effeae7d0979331df906483b3b52",
+    "gpt_neox.layers.2.attention.dense.bias": "e167375042f7b5747cbf85cac2812e50208112408823ba8cbcf5c40ae5bad274",
+    "gpt_neox.layers.2.attention.dense.weight": "d97d5a2d0819daa7e44bc7fe02cb510d63e18381a4b340b3050b5929ffb6c5ba",
+    "gpt_neox.layers.2.attention.query_key_value.bias": "8f5c4f7eab272cecbeb98a6a4bccf078a9aac3415a280494fa0cdbde39449b68",
+    "gpt_neox.layers.2.attention.query_key_value.weight": "a6ef7581bed54c7bb75d4aac4a985456ee83137e50e4608d9fd3dfde7195bd86",
+    "gpt_neox.layers.2.input_layernorm.bias": "270e2ed2840f14d1a0f8423780049527a0ac69de5378a4209a250633f794c730",
+    "gpt_neox.layers.2.input_layernorm.weight": "abb3b9d9adf7b6e7fecc5fa19821d6595d165aa5ccdb7469b856d43eb4c324a8",
+    "gpt_neox.layers.2.mlp.dense_4h_to_h.bias": "9636bc0412819eeaeb61f7c0a04410c2d5bd45de269f06b0071fe0a0462667f5",
+    "gpt_neox.layers.2.mlp.dense_4h_to_h.weight": "473c6005b57709535062b7a5584f726b981b7abd9abcab2b8f168964f4e29dc0",
+    "gpt_neox.layers.2.mlp.dense_h_to_4h.bias": "dc2afb0aabcc701949440b5e216cd50a9582dac9547a62ba04b0f5e612b111e7",
+    "gpt_neox.layers.2.mlp.dense_h_to_4h.weight": "0b96ba3ada4aa4efa49f74747f46bc174c8768bd69f87017f1ff312412460964",
+    "gpt_neox.layers.2.post_attention_layernorm.bias": "ac1c42469d7a896df4d7b5dbd80bff9223e64b4052cec590e6662cf6d687f220",
+    "gpt_neox.layers.2.post_attention_layernorm.weight": "a3117eb71e0988dc69e75756126432aca34b5bac9c24c87549ce36885d1a77ef",
+    "gpt_neox.layers.20.attention.dense.bias": "9eace5a9fadb2aea73227e00a42a47bdcf192970af59c1c70aa2334eb39b022a",
+    "gpt_neox.layers.20.attention.dense.weight": "661cb58cb8e093e8a5c07ca2671957f3de16cc2b888748ce75c1e19eaffb6471",
+    "gpt_neox.layers.20.attention.query_key_value.bias": "51567fa9a44eceb94a47b9bd2d5fedc4a82823297e6c4ee3b9541bfe76087fb6",
+    "gpt_neox.layers.20.attention.query_key_value.weight": "00b276e30f47e07c01528a6c5189259cda3009b7bf5c8b171731ff2345cfde6e",
+    "gpt_neox.layers.20.input_layernorm.bias": "1e7c6a20feccd0322dd86ff4a990a13476f05195c24d3dbbe9cdbdfce7856c34",
+    "gpt_neox.layers.20.input_layernorm.weight": "f4dcdde1cb698b9dd5ae3d3e0fd3e6853fc41d6a99492c2e9c801d0ab43ad3b1",
+    "gpt_neox.layers.20.mlp.dense_4h_to_h.bias": "f7a9744e67e38ec8fa6bd960f9ee1270c657bee6d6db5723fca63bd0e93f2589",
+    "gpt_neox.layers.20.mlp.dense_4h_to_h.weight": "601f4a0c4641601dc0c435c7f56a86bbc492c1dbdfad1e3dc1b6d68c897df237",
+    "gpt_neox.layers.20.mlp.dense_h_to_4h.bias": "5354b9ecf4a16477a121320826fdbbbcea43eb6f318e576a52c1144e7ef5afef",
+    "gpt_neox.layers.20.mlp.dense_h_to_4h.weight": "3ca5fea4fb144db3cbb936120dca2a6e4c958481f492e4395fa2d1b2a808c750",
+    "gpt_neox.layers.20.post_attention_layernorm.bias": "8fc7356ebdec455dc22839de024ccabf76c39d517f658e42ad2cd76e67b74ac5",
+    "gpt_neox.layers.20.post_attention_layernorm.weight": "2a454ce6ad75585e3146f731da2cf449aef460a7fc1f8e9872a3178a6f7aa47c",
+    "gpt_neox.layers.21.attention.dense.bias": "92940add922c882e7a60406ebe4f65d7894570307764004521944d1d3e351302",
+    "gpt_neox.layers.21.attention.dense.weight": "82dfb3aebfb6c7358479d3540bd45fad5a2cb2e0ef02e166ab2fc51ddfc71b8d",
+    "gpt_neox.layers.21.attention.query_key_value.bias": "7bfc81cc9605cdbb70dfdbc3559904ac82d781cc96b358d94b0e8c61e2e3a121",
+    "gpt_neox.layers.21.attention.query_key_value.weight": "ec9d172602247de7c494e1c1299657b8a811f8b7a02591f868edcad04dd3540e",
+    "gpt_neox.layers.21.input_layernorm.bias": "7f8f375f251a2cb959d3e29b2e4d99200e44ac47008f9480cbdaad28147a28e3",
+    "gpt_neox.layers.21.input_layernorm.weight": "9c50603e3f831cae42ef18a8bae58f1b626bfdc8141ce3affa6d80773f058524",
+    "gpt_neox.layers.21.mlp.dense_4h_to_h.bias": "703d7486db522953ec471935d69c9d17205e9fff7f2e267c69593600f39b4a54",
+    "gpt_neox.layers.21.mlp.dense_4h_to_h.weight": "90aad110694fcdfdba53ee3be0a002d9a20bf5dc72d95040d8741d308717374a",
+    "gpt_neox.layers.21.mlp.dense_h_to_4h.bias": "35169646828d15eae2169ed33727fc0c5f7a6aa7a6267a412e37bdbdec498121",
+    "gpt_neox.layers.21.mlp.dense_h_to_4h.weight": "fe09e80058f63efdaa244ed3ea7210bebb40125089ba59e6e36265ed131508ff",
+    "gpt_neox.layers.21.post_attention_layernorm.bias": "2463cc18a0e53a2bfaadf9c4aa6f0ea12dab058194214bf7df8e9610ec50bfc2",
+    "gpt_neox.layers.21.post_attention_layernorm.weight": "768baef643ac2e61ede5c7bbe039ba3a62bb50b2188460150f286a6e71b56c47",
+    "gpt_neox.layers.22.attention.dense.bias": "df3f6e98c19d972cf6bfd31a5b5edc201fe521aee4325616f840ba30b5c93783",
+    "gpt_neox.layers.22.attention.dense.weight": "71a27e8c8de756659d8dea888a494605e910a9b77fd54aa52f2842203775e051",
+    "gpt_neox.layers.22.attention.query_key_value.bias": "dc949412e00aec6ad4698683844c6e3e6a7b38e9d6a4513f99561d4f34379abc",
+    "gpt_neox.layers.22.attention.query_key_value.weight": "bcc80a4c630ed6ea9cccacd6d0c7f7c849f80d30c15576758b28982990438e76",
+    "gpt_neox.layers.22.input_layernorm.bias": "56147a5c36b79888b017e044cb1f94fd4707c0e241d31ee6eb1273e02a2d8ac0",
+    "gpt_neox.layers.22.input_layernorm.weight": "5826afc4a53cf1db6e9c21e0e37251f1d823e85d5d81f83ef50a76b857a87564",
+    "gpt_neox.layers.22.mlp.dense_4h_to_h.bias": "9339f3c0c41644971475cadf639214269dbe76437788124f6ed479b44b69d4cb",
+    "gpt_neox.layers.22.mlp.dense_4h_to_h.weight": "f5e8c8db9a99fea8d818f2af3730aa2fd215c7b460453d4cf9621c4591ec5638",
+    "gpt_neox.layers.22.mlp.dense_h_to_4h.bias": "41f5887d77a4f67ed6d40aa11e5e9f5c02014335af4e982d4925d94837d30f40",
+    "gpt_neox.layers.22.mlp.dense_h_to_4h.weight": "18d290ab9491eea2562e7dc2e1fcfa99646e9d12f39268ed473fe2715dc2c021",
+    "gpt_neox.layers.22.post_attention_layernorm.bias": "57c46f12efca26c8df31acc971cc21fe55f95a6f1f3843212c611999d62ed14c",
+    "gpt_neox.layers.22.post_attention_layernorm.weight": "770f615b53ac7dc63a98f8636e330ddce97cd2bce83f0ea7d8d413a36e7ee1a5",
+    "gpt_neox.layers.23.attention.dense.bias": "b3b7f8bbfdf19fca01cc40faa468e884d6738044332f0a46bd39021738ee79a9",
+    "gpt_neox.layers.23.attention.dense.weight": "d185e646bd5b093cbf28fd66cf802ef7e5c71fe3624f2150b96ed7e4bb6107e1",
+    "gpt_neox.layers.23.attention.query_key_value.bias": "b6d07fefe0d21b9b259bee0d0910416823119cfaa3338943c544e2b72289c6aa",
+    "gpt_neox.layers.23.attention.query_key_value.weight": "bf24bb22b3fefd3fa2a7e4863c9995f093530f3a05e5233c2fff7b36f7743f71",
+    "gpt_neox.layers.23.input_layernorm.bias": "41f34ef418c1f14be4a051a68ceeaa854a572a902ee5618f71f9c5daf6af7842",
+    "gpt_neox.layers.23.input_layernorm.weight": "21cefd1c0e29be5dea57a742bddfd708d2d07db80ddf3aff1b7de41e125dda9e",
+    "gpt_neox.layers.23.mlp.dense_4h_to_h.bias": "e0b29608550ff1f55b8fe0d82009b6735608bd5f987166e0cb57a194d2c33dfe",
+    "gpt_neox.layers.23.mlp.dense_4h_to_h.weight": "3996c9b62431cb5edf1a0e6e12cbed916608a65ad5b84befa92dfd3798c56e6f",
+    "gpt_neox.layers.23.mlp.dense_h_to_4h.bias": "76e615b390d4c6333f691ee958221870dadddc630efe9f764fbc3dede20e0f50",
+    "gpt_neox.layers.23.mlp.dense_h_to_4h.weight": "6b8c831944f83fd86f62a530dfcd4b8c70c7a2daedb9366686aadf7089707ad6",
+    "gpt_neox.layers.23.post_attention_layernorm.bias": "56f58a607bccff2ce4b96a7f84a4170386e6d642515f669330259c2ca68b54da",
+    "gpt_neox.layers.23.post_attention_layernorm.weight": "743ed738c6660b81df2404ccd57c4351e9456c0b39c4890929b10701ca5cdac0",
+    "gpt_neox.layers.24.attention.dense.bias": "837f409ab0e700d71a488ca211557042d34db2b424ad003dec5c0896e032750d",
+    "gpt_neox.layers.24.attention.dense.weight": "06af01532ecd4c39216b1d9808b720e17f584c10e16bce46ae475dfde4c4a9e6",
+    "gpt_neox.layers.24.attention.query_key_value.bias": "63293604aa3b23eb05ce55ce62a75998c5e14fd5535f7b6a88c39736940f5d13",
+    "gpt_neox.layers.24.attention.query_key_value.weight": "37b3ca7ad326271e6eec408b679476c6fb5979ec6761ecf7a4c58a47f3f7557d",
+    "gpt_neox.layers.24.input_layernorm.bias": "22d17f41c1d7fcdd90b24cb16d96278e9c1568e142a294c27b58d5fa7ff19b15",
+    "gpt_neox.layers.24.input_layernorm.weight": "683d3810c134809084542de5fb993504e04d8f0cd11dd7971760c5009d4f4c16",
+    "gpt_neox.layers.24.mlp.dense_4h_to_h.bias": "a9851d54b82978073c439ac9a92f62e83e39159264ac2d5a661060b45e632666",
+    "gpt_neox.layers.24.mlp.dense_4h_to_h.weight": "1bfe3226a6adc4f7d93cd57cbd00f03023e8a3695a77fc199431cf8e89ea3267",
+    "gpt_neox.layers.24.mlp.dense_h_to_4h.bias": "39842e73825b8db77ce2ac047f4ddaed4095ae4bcfe8a66c9da3b808376548bb",
+    "gpt_neox.layers.24.mlp.dense_h_to_4h.weight": "99cea8160f21fa5e29803bc0959ca76d6863a387c97ee8f4fa1ff9fdca6cc812",
+    "gpt_neox.layers.24.post_attention_layernorm.bias": "4f2544797a6fa0da0edcd19828c41cfa89279d14066e5e06b903c80b6c5302c6",
+    "gpt_neox.layers.24.post_attention_layernorm.weight": "8639c747783f2bbfd5b2c2914b97ca7514111c15e67a728d38fe0b27dfe56be9",
+    "gpt_neox.layers.25.attention.dense.bias": "f4a21a64c10d33edbfe45770e65684b9b0b2a1c94ae1f226e9d3f01e53fdfb83",
+    "gpt_neox.layers.25.attention.dense.weight": "29528865aff7ca67c86f2abe7c1218745677975e701d6da817564f61903adc6a",
+    "gpt_neox.layers.25.attention.query_key_value.bias": "a34460b42059b1d4e67e4d67f2ac99797a26639d241b656aefca740452ed6f50",
+    "gpt_neox.layers.25.attention.query_key_value.weight": "085dab603813f9da319232e399301b819f2663f222463bd0a21341c7464c99d3",
+    "gpt_neox.layers.25.input_layernorm.bias": "f743c21099d56c81cdccb84b2fad80f01ae8242a1b44647cce32e1f893df7c45",
+    "gpt_neox.layers.25.input_layernorm.weight": "348cbf4984312813f5fdbf764295e54e18ab9ebc9ee623c2df6ed0d51ead6c55",
+    "gpt_neox.layers.25.mlp.dense_4h_to_h.bias": "268e75a0fbaa90eacbcb64803ae4e1428c1c7d582e951bffa59eb3e863a4fe9a",
+    "gpt_neox.layers.25.mlp.dense_4h_to_h.weight": "1583fe0de3d4dcc059b9fdf5631ee11e502639fcbbc7a15466e8bb2f20ab2333",
+    "gpt_neox.layers.25.mlp.dense_h_to_4h.bias": "05e91cb6c3ad0954df2f7b019db8a4e5095acadc8f0bd6282660670eb553a225",
+    "gpt_neox.layers.25.mlp.dense_h_to_4h.weight": "ef53e21d988537173c5f968a54993c051f34ba062afa77932d56a13a86014426",
+    "gpt_neox.layers.25.post_attention_layernorm.bias": "ad28f2aa9e5efec1657c4825a1c6e6a233722b551aa49080be7b776e8e3875fd",
+    "gpt_neox.layers.25.post_attention_layernorm.weight": "fd2f80a1ee1f835481b0b58bb3468209eb692809867499d451d81f2bbc185730",
+    "gpt_neox.layers.26.attention.dense.bias": "5f43a540eb588fccec51bb5c7f53067d8548488cd0da51f795c5395bb86c3676",
+    "gpt_neox.layers.26.attention.dense.weight": "1bc189153b3be3857e7337eca6b82267384f54679c2547fe41905d7f65e5dbbf",
+    "gpt_neox.layers.26.attention.query_key_value.bias": "1413516f78600ca01bdd2a860eb7c85b8544a5874c9df36cd773f36921bb1179",
+    "gpt_neox.layers.26.attention.query_key_value.weight": "9e22b17fd181117ffb6eed4bd1a67115a9e532ce9f77801fce7e82cdec592e7f",
+    "gpt_neox.layers.26.input_layernorm.bias": "14f2c422b6fdcf7e50ed9a54f230469c8dd4c9846b2c68651daf8aa5e7d0b20e",
+    "gpt_neox.layers.26.input_layernorm.weight": "9bd98fef0e610cc147542a41b82f567be24603591a53d353a6b818d2f0a6c812",
+    "gpt_neox.layers.26.mlp.dense_4h_to_h.bias": "7a905c2104efe7aa052635b0d4434149e70c4958f99fa626c5df1efa912dab0b",
+    "gpt_neox.layers.26.mlp.dense_4h_to_h.weight": "6c000ec21de84ea458be5572a4e717a08838817482ae7517ebecc64e1ac7164e",
+    "gpt_neox.layers.26.mlp.dense_h_to_4h.bias": "c097ddaa4cf372a1b7d13282aa7093fa7c20fafe235708e3a0e7af942fef3b13",
+    "gpt_neox.layers.26.mlp.dense_h_to_4h.weight": "02257241ea7595fa34994024a29473ecb1c86b10cc7a419721c024c1019e27fe",
+    "gpt_neox.layers.26.post_attention_layernorm.bias": "7bb263b27ad334ee800c4aa0fd95e6a4108d99fca64da479627a0410f5390a2e",
+    "gpt_neox.layers.26.post_attention_layernorm.weight": "cc914d4f8e42715531749db8b7807ccc537e7246948fa94a236617f763b701ec",
+    "gpt_neox.layers.27.attention.dense.bias": "2f986c33324cfc17e6e67090c4c3ecda692f6cf1b37b6bf06e1aa70e509c9fd9",
+    "gpt_neox.layers.27.attention.dense.weight": "fca9e92077d860169a21af7d1b6d7271e6e86619ccbb4186483466df9c10c8a1",
+    "gpt_neox.layers.27.attention.query_key_value.bias": "2fb3f2915e77854c23ab888118b532fce8480cb837fdf53c8fb5e3490f22a4b8",
+    "gpt_neox.layers.27.attention.query_key_value.weight": "a4197de9fcbece4fbd7860995948e38497d8747eb9ce72e7929b63ac77c7df76",
+    "gpt_neox.layers.27.input_layernorm.bias": "4b3501fb451f41f24357268fda3a832958413fd589c9951dfeb5dd01009b614d",
+    "gpt_neox.layers.27.input_layernorm.weight": "2c8b36980c02cf9ffea66c56bb4ea4f0d86272bc61864c751b492badf24bd5aa",
+    "gpt_neox.layers.27.mlp.dense_4h_to_h.bias": "44867361097d9bd9772d50721e384c1003a52d11213a885ad401502db31af032",
+    "gpt_neox.layers.27.mlp.dense_4h_to_h.weight": "834b143362d2736ebd5636482fb33917cdaa391dcd065dd0bf75ac37174b3591",
+    "gpt_neox.layers.27.mlp.dense_h_to_4h.bias": "3fc2f06c6ffcbdf37cf791e4b2f7d80a5a1a9c25aa7d5c821f58194b8d128fc2",
+    "gpt_neox.layers.27.mlp.dense_h_to_4h.weight": "db61edee37f1a34da4eabc8df02f7d05fa18f456fe204c88d64f2f473f8ffe5a",
+    "gpt_neox.layers.27.post_attention_layernorm.bias": "7b2b9ec370eb1ad3e59517dbce0178624a4e0ce59049e604dbce98c1f92f6d92",
+    "gpt_neox.layers.27.post_attention_layernorm.weight": "738921582fb04354159b678cb93b7b4709bc617e23504e4b12ccedb4e5fa54c7",
+    "gpt_neox.layers.28.attention.dense.bias": "a3f5e6aba49edb7dd152a73a53baf4a2c9f5dd42ba92d49af30e4fc8fe13bd78",
+    "gpt_neox.layers.28.attention.dense.weight": "af4cb12829f0cb2ba3ae01664971faddffd7bb598c0c77af63ed3ae99e8b0e0a",
+    "gpt_neox.layers.28.attention.query_key_value.bias": "6cdc42ea4b0b43d1febef3709c00c975ac8458c9454610bc71edfb34cf2d9b02",
+    "gpt_neox.layers.28.attention.query_key_value.weight": "58343781f44b2bf3786e9f73064f1e9c1e9c1faf58ec4f881c3df3da7d63549a",
+    "gpt_neox.layers.28.input_layernorm.bias": "c8d8f5e2b1a0bb34909e1d0425b0178fbc844ecadc318d8ab7713d57d2291b41",
+    "gpt_neox.layers.28.input_layernorm.weight": "c4eb7c428154e65765cb75a5c44623c3fd28a57f77c62484aae9cc1dab994e4d",
+    "gpt_neox.layers.28.mlp.dense_4h_to_h.bias": "16ec9b7993ceaf1a30bc570c10ac5a3605ef37c4dc81224b66a1ab0ffc7c8dfc",
+    "gpt_neox.layers.28.mlp.dense_4h_to_h.weight": "7f00611d1019c9d399b696f1fbd1f029990588561078cd44b728e2341d194bc3",
+    "gpt_neox.layers.28.mlp.dense_h_to_4h.bias": "85683e7634f710035c78ff42adb5ca51a7414fd74bb3680e70a2748b35c602e2",
+    "gpt_neox.layers.28.mlp.dense_h_to_4h.weight": "c044aa7d74b5daa54b5f9c2b9a5791dbdc91a4592a36b9b9856ddf9e7f85e8bc",
+    "gpt_neox.layers.28.post_attention_layernorm.bias": "0f18d21c6435f8f1af7f60eb70e6d87c8aed0eda130aca853b5f3e53ec632ea5",
+    "gpt_neox.layers.28.post_attention_layernorm.weight": "6539efd9c172807ddf3d52b69ee6e4b59809adc9160e65502da58d9628e7ac0a",
+    "gpt_neox.layers.29.attention.dense.bias": "6cb64a22a7ce42c2f6b4f20c27edb303f2b738bef6f20f186369373fd3817616",
+    "gpt_neox.layers.29.attention.dense.weight": "1db108382a46e42734a9288d4b3e2d8c2ded948dad63d0bbd6bd8876dfbc3f28",
+    "gpt_neox.layers.29.attention.query_key_value.bias": "acb1e40ef7b90f888788049136dd21ed048e82cea60b9999569433848697d0a2",
+    "gpt_neox.layers.29.attention.query_key_value.weight": "301d48625fb0cde0b4ffd685f0ff7dcda55ac0b8995048f589f7e31933844d06",
+    "gpt_neox.layers.29.input_layernorm.bias": "b7981c3df983b64ac6b4b751b4000148175a130c5da702f59f8075c61a9a873a",
+    "gpt_neox.layers.29.input_layernorm.weight": "e20a4f905caeb38c3f92d2e70d5845733d76dd4d3b44627b1a91cebfb6bb17de",
+    "gpt_neox.layers.29.mlp.dense_4h_to_h.bias": "424c34f65c8a86313104c2024ffbd643632912ba20b12529805d593964e94cce",
+    "gpt_neox.layers.29.mlp.dense_4h_to_h.weight": "d4f15c9345fcd616c1b48995ae5ef900fd7b633966faf32eac5f069aa8a0575e",
+    "gpt_neox.layers.29.mlp.dense_h_to_4h.bias": "6e6b7d3e28f80e713de714f31f62505aca703ebb6bf01db55db7168ae05605e6",
+    "gpt_neox.layers.29.mlp.dense_h_to_4h.weight": "3863a78373b739c511ff4c2ae1c9f6484be6c8d3057befbb5d20c10f0316e10b",
+    "gpt_neox.layers.29.post_attention_layernorm.bias": "e0f2c8cd618c90e0c72af600210fc0c11cae02c90b9905cbcc6c491ba6710d30",
+    "gpt_neox.layers.29.post_attention_layernorm.weight": "9d86a35e72cb699ac79982edebff398fc1688fba1025a98881fbac5c43a18e05",
+    "gpt_neox.layers.3.attention.dense.bias": "fe697f76e6542746ee1c7dff6bfe867e63e37c54cb9d1da35cc2cd62072f07ea",
+    "gpt_neox.layers.3.attention.dense.weight": "b6d1901ccc40af76154826b312119abc40f68c27f21331c33d4f2a87efb96fe0",
+    "gpt_neox.layers.3.attention.query_key_value.bias": "f984d6feeb92c0486e139f3458cf219baf5fe456b91d974f6e30a8cc1c7bf19b",
+    "gpt_neox.layers.3.attention.query_key_value.weight": "a381ca36c08101378538da9260e396a6419fa0e81c7297ff32c43bda79176c81",
+    "gpt_neox.layers.3.input_layernorm.bias": "41ae07f17ca98b3a7c783e7b914e8011756816695590cf8cf229c0534953f735",
+    "gpt_neox.layers.3.input_layernorm.weight": "798adf01cae7638a620515c79554184b92135517969c4cc2dbac056ba7b71a1b",
+    "gpt_neox.layers.3.mlp.dense_4h_to_h.bias": "9b81acfbc8d5d28787bebe94c67b1e045cf192b48fb3c11fb9c27259ce7886b4",
+    "gpt_neox.layers.3.mlp.dense_4h_to_h.weight": "1ee39df7523e9eab15004356661609bec24ac887b51556c893d3b867130e54d6",
+    "gpt_neox.layers.3.mlp.dense_h_to_4h.bias": "b2bd84eacf623a14c2ce16571f6c48d99b64d185d834df30997386b621d6ca8b",
+    "gpt_neox.layers.3.mlp.dense_h_to_4h.weight": "b030c6b78e8354287ab447f6f777156a03192056d390319fdeb2e5a4e28450a2",
+    "gpt_neox.layers.3.post_attention_layernorm.bias": "272e65ff2475376d0dcb47a87cba7fab08fcc786eb80284d6a96c32062944a4e",
+    "gpt_neox.layers.3.post_attention_layernorm.weight": "86261ccfe734d629cc0013354feba4c8f095471153a62270ef107bcf7c171019",
+    "gpt_neox.layers.30.attention.dense.bias": "97e431a97f3932d79e62a665fe49268bceef83d7a0c3b107f7301e196e5b5baf",
+    "gpt_neox.layers.30.attention.dense.weight": "4d233db942bad9743727b7f43f28be3a61d12bd8b9e58639bd0205db7a396b4f",
+    "gpt_neox.layers.30.attention.query_key_value.bias": "fc0d1f3dc1748774e60bd5c6a4846f692f85e0298081372b6227660528aecf3b",
+    "gpt_neox.layers.30.attention.query_key_value.weight": "0b83594284b176cd7c00aeec24b3c29736f807e978be41c563097e72795ef751",
+    "gpt_neox.layers.30.input_layernorm.bias": "e7869044f4be729054a2f7cb99c51431b9fbab5861b7a14f4a2f27901bc73d63",
+    "gpt_neox.layers.30.input_layernorm.weight": "dda4b260431bcb7bdaa353b02a28c99d2855de26752eed98139258e25f68afb1",
+    "gpt_neox.layers.30.mlp.dense_4h_to_h.bias": "ea9cd93a439876c7e560d661c0231d41636a1d647dc55a32e280709519e55bc9",
+    "gpt_neox.layers.30.mlp.dense_4h_to_h.weight": "072554b8386292554e547a53aa3b6ea0c5179e23e2acc555b8e8a21d5566eed3",
+    "gpt_neox.layers.30.mlp.dense_h_to_4h.bias": "0cb1c200d692507989a9c4eaf2b3fbf0f761a2de5a5a28b6b1d5baa6f378cbda",
+    "gpt_neox.layers.30.mlp.dense_h_to_4h.weight": "4df0305a6c0d61e1f97ebf1632bf4fb6ba16fc3d7b158e49049e8792cc373af7",
+    "gpt_neox.layers.30.post_attention_layernorm.bias": "887abdf90bf83900c4666989ee88b61d815f1b4d24a0454e60ccfb7be78baa76",
+    "gpt_neox.layers.30.post_attention_layernorm.weight": "ebd685844f6552ec0220e437d46c3a414ac996d909c3ddc54b35b2601e392712",
+    "gpt_neox.layers.31.attention.dense.bias": "a30dbf85f0aea20357a1d4b3955177d38a0c4a4673902e9510887bd33d7e1be9",
+    "gpt_neox.layers.31.attention.dense.weight": "25e53176990b90a63771685df72b0698f895179938c350110de667f94bcbe834",
+    "gpt_neox.layers.31.attention.query_key_value.bias": "ed82774b498e647329d7f347904ac3a256e08c2d8a50ce8da6472c26c9ee07a2",
+    "gpt_neox.layers.31.attention.query_key_value.weight": "2d3a49871082cd4b1ca2351921f145584c985fbcbb02c94ef10a07f6e646ed33",
+    "gpt_neox.layers.31.input_layernorm.bias": "e7d48417c9d1c6ad82cfc0b413366094eeb5b0b78b4874d87e7c9d9065bd7021",
+    "gpt_neox.layers.31.input_layernorm.weight": "309a6dc813073cf954600ce38c5cfdb3798b241584269d0353814c3184340817",
+    "gpt_neox.layers.31.mlp.dense_4h_to_h.bias": "a30dbf85f0aea20357a1d4b3955177d38a0c4a4673902e9510887bd33d7e1be9",
+    "gpt_neox.layers.31.mlp.dense_4h_to_h.weight": "7b6fc04c69a4d53595a53110a8441f2b2c6a2803a31d84ce88bf6fb780b2a97a",
+    "gpt_neox.layers.31.mlp.dense_h_to_4h.bias": "8b0f887a96540233a50b458bf63283875e0fa9cb9ce5502c6f39989d7b835b50",
+    "gpt_neox.layers.31.mlp.dense_h_to_4h.weight": "ca64563919b9026b3967551c465c08e34e736d7d3bfaffac5f1893e8deef85c9",
+    "gpt_neox.layers.31.post_attention_layernorm.bias": "334cf1e9e5467f4612964566c3eff925f7dc1e7b74b8b8ca86cb9182c4b8e019",
+    "gpt_neox.layers.31.post_attention_layernorm.weight": "7cdab5fb5174ba29d7b5796a2317ed3af0389bcc5c671153ea6bf17a54927162",
+    "gpt_neox.layers.4.attention.dense.bias": "ad053683fa5d6311542a7a7dd52342b1d93b774882639d85ca3535df7a246298",
+    "gpt_neox.layers.4.attention.dense.weight": "55fddeaa9f666860678d33a495af4f26f3b75bbd45f0c4f6f415802691028530",
+    "gpt_neox.layers.4.attention.query_key_value.bias": "82b8f1326fdf9bb33d9612da15be82ffa46eb9a5084a4592335fe7c8140157e7",
+    "gpt_neox.layers.4.attention.query_key_value.weight": "154125d5942394f8dcc639ec101e58a1fe1cbc29b346a381d37a7e09808881d6",
+    "gpt_neox.layers.4.input_layernorm.bias": "6cb7dc149ffd042eaafedc1a35e351cd5e1fb00a80dde6cd0bd3f3f8958a3177",
+    "gpt_neox.layers.4.input_layernorm.weight": "41ae2f2fa139761daf46bea5cb8ee29d70ee4db63cbe1d46f838c1155ef6e7e5",
+    "gpt_neox.layers.4.mlp.dense_4h_to_h.bias": "2f4cad5456490159d5c8407c349c69ded84377334671a91a68b69b3fc3063a88",
+    "gpt_neox.layers.4.mlp.dense_4h_to_h.weight": "28646b72b73d7432e97824dd158d4dd0c90c1beea517259a0fffd08f4dbacd5b",
+    "gpt_neox.layers.4.mlp.dense_h_to_4h.bias": "3f7eddbfd9e56be2fa3d3fd14ef670fbf6f1e43d19ae117992d5933973c23767",
+    "gpt_neox.layers.4.mlp.dense_h_to_4h.weight": "202eabff04c70092f79ec2542bd28eae479eb978ae68388932d39de4b5dcec82",
+    "gpt_neox.layers.4.post_attention_layernorm.bias": "c669cca173e92ac523b6e0d69a7ad7229d458af3a4539ed898c0d54240556a0c",
+    "gpt_neox.layers.4.post_attention_layernorm.weight": "f7b2b842d1f2cb2b058b812c884391179fceadccfbc931f3427e30b2245be850",
+    "gpt_neox.layers.5.attention.dense.bias": "5cd91852c25898fbbb0e40c9efa90a60e2a6b9225eaf619d210aee4f4f6ef714",
+    "gpt_neox.layers.5.attention.dense.weight": "31e08816f9fc32ff7724cd8ffbde1726131bb53ecec23b2f8fe64fdab72f0a4a",
+    "gpt_neox.layers.5.attention.query_key_value.bias": "733f584b57ca5d7fae73f3a2ce680785661496761c3d693dc137838e516c7095",
+    "gpt_neox.layers.5.attention.query_key_value.weight": "4b4746996d3f17fc4357f4a4e1ed5d207ea93a9f2addc2b9a08a77b6d5cbb3bf",
+    "gpt_neox.layers.5.input_layernorm.bias": "259df2ee7c18c66053a516ac68777f3686eebf06a0e290d1ec504ddffa872a11",
+    "gpt_neox.layers.5.input_layernorm.weight": "138fa89f9c51883dc46e8fec9859c96403caac7e7d88d79010072dd8358f1053",
+    "gpt_neox.layers.5.mlp.dense_4h_to_h.bias": "c3f6a8abbf24cfdfb5a77df1e090374edf32d76afabed5a2485f837bd1f99f1e",
+    "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": "7990cb22914fcf6dfc8d82e5b45504c1e5a4f8a25a84ba6bc2bcf25c5dba33da",
+    "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": "0f2d342c00042f3f2ee3eff7c1777908dc5807e6c1def3eb59a961e564c49c96",
+    "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": "d62cdc8ca63b316ffd07a5cd985bf125e1494f7c62eeb7a45e99aebc872dace3",
+    "gpt_neox.layers.5.post_attention_layernorm.bias": "ed658167cfdb68281f1982e080d466d55b90868fcd67d856da76834cf0d7729c",
+    "gpt_neox.layers.5.post_attention_layernorm.weight": "cd9a98d77f39412ecd9b44eed37f902630ad5028813ef38bd71614665765bc3e",
+    "gpt_neox.layers.6.attention.dense.bias": "4beeb9408cc76c7f6792321b6aa9c76f3b64b01f3781fb40a8b4beef8d002e5a",
+    "gpt_neox.layers.6.attention.dense.weight": "e82b8dce11126822a77d17f57afc3afe4b26bb763efe48e3449383ab8af91d51",
+    "gpt_neox.layers.6.attention.query_key_value.bias": "095e5aa2a64d34f09996782e719995c98562ae40e8e64afb6627c9a500a250bc",
+    "gpt_neox.layers.6.attention.query_key_value.weight": "60c6c80e66cc100b61d30871c78277704d593b84b7d30bf1189b027e335f3273",
+    "gpt_neox.layers.6.input_layernorm.bias": "c1f9dc2b4f2284ffced33cce33726f7be84a5cfeb7f9870b552f1cb4835664c7",
+    "gpt_neox.layers.6.input_layernorm.weight": "00657bf5ccd5faed2d9055fc9e610606a96f69b676145ef1bacbdb35ff95fd53",
+    "gpt_neox.layers.6.mlp.dense_4h_to_h.bias": "e57f3f36b98c822129dd5ef967ade148c135db4d22e5021c988f338bfc05501f",
+    "gpt_neox.layers.6.mlp.dense_4h_to_h.weight": "c7b84680c54e6a2e096ffd7a270d9cfb87642c89a311ea2a99294bd718b506d1",
+    "gpt_neox.layers.6.mlp.dense_h_to_4h.bias": "dcd82dbcf69f318008f302b4a41fe2a8b1c50b4d80d023ab533736ecd438f317",
+    "gpt_neox.layers.6.mlp.dense_h_to_4h.weight": "36e97f242ef1cd340d55603f1d60327dbf01f1e774e4267d39503edd96d9c459",
+    "gpt_neox.layers.6.post_attention_layernorm.bias": "4fcdf78e38e0bfcbd67fdda41244b75c8b04fc74975205cd03d9ed0065f18b02",
+    "gpt_neox.layers.6.post_attention_layernorm.weight": "b4bb0321fefe39678abc6bdf030c14a7c3b49b5774e8c6f8366db4e39b3cc52f",
+    "gpt_neox.layers.7.attention.dense.bias": "b4f93b33e4752bf4ee20e5343a419ae30dd9f5a5c6acfde75b91d4b5b92a5d49",
+    "gpt_neox.layers.7.attention.dense.weight": "d5d7fd32827270d4f66b07b4c69642021f1931ae9653bb2ec5c882266b1cd466",
+    "gpt_neox.layers.7.attention.query_key_value.bias": "8ea2ba79adc5c6ab2da747972f2fe3027774c80c8331e34425d3f68693155573",
+    "gpt_neox.layers.7.attention.query_key_value.weight": "c272146d43134ea2bc9214e209da1ec558f22271c3ccd1b7f626d44d318f8c9c",
+    "gpt_neox.layers.7.input_layernorm.bias": "ad3ed8d9ab15c9fd956e69f846425af39e334c51e0763f71c60da0143ac69853",
+    "gpt_neox.layers.7.input_layernorm.weight": "21728ae5d65e64ea2bc088f8ea6576144af4c6dba837ca280707654aa50953c1",
+    "gpt_neox.layers.7.mlp.dense_4h_to_h.bias": "adaee79d760281080fcb2a6b66b0320ea8cd1c2352b4d3b965b8f738a28ef8f7",
+    "gpt_neox.layers.7.mlp.dense_4h_to_h.weight": "61d2a5c344e859affa4fc639b35e683c902c236119d8ee9d63971e710f87bf4d",
+    "gpt_neox.layers.7.mlp.dense_h_to_4h.bias": "593ac204f28595aa78d551b6238856ad6906e9e7f9bfdc6509901f91222c48f0",
+    "gpt_neox.layers.7.mlp.dense_h_to_4h.weight": "4fd9e53a86de2473f40d0a87063c298ba0eaa54cc1abf4d352d865d5417f5749",
+    "gpt_neox.layers.7.post_attention_layernorm.bias": "5688ffe148ecc5f382bd7aa5dcac3bda25a164133addc991adfcce27e7dc6acb",
+    "gpt_neox.layers.7.post_attention_layernorm.weight": "62aa713ecb790b48135063e705bb922901d3e7d4a93db0dd6e942efd341e70de",
+    "gpt_neox.layers.8.attention.dense.bias": "510c2747426f3709c6a45d2d5afb03198358d551ebf39170872bfc1d770191c0",
+    "gpt_neox.layers.8.attention.dense.weight": "86a69e16f362c6770153a63b669578f6d8cd099b2e0cb385791a763fe7a14043",
+    "gpt_neox.layers.8.attention.query_key_value.bias": "7a28bbaf5922fbaffc98f2d651e27c81d544a07cd7d32b0d934e8eb40a69a5ac",
+    "gpt_neox.layers.8.attention.query_key_value.weight": "6edac90b9183346140b4043b5c5a5fc20d90a97f17d15bd6151a876551e3f951",
+    "gpt_neox.layers.8.input_layernorm.bias": "38fd55f9aabe4dc00c6e1237e83046f5885b218803914bb1f78a469d036892f9",
+    "gpt_neox.layers.8.input_layernorm.weight": "62b9ec7afcf88b21d39bc6553daad6c5bae1e51976226ee8cf39b54d89e24634",
+    "gpt_neox.layers.8.mlp.dense_4h_to_h.bias": "2622fc49bb50049ff210e2671cd6d8f8752480d622c5a0402092dfb6bfc154ed",
+    "gpt_neox.layers.8.mlp.dense_4h_to_h.weight": "6557bd023086bb5ae16082d808b954ddbe302cd5f1910335450cc479443b4ec2",
+    "gpt_neox.layers.8.mlp.dense_h_to_4h.bias": "35dd2356b82a3b4e627fdcc45df15c2864bc0f2f4581e9042eaffb9509db3d80",
+    "gpt_neox.layers.8.mlp.dense_h_to_4h.weight": "b9430b73e6eb4dc349355214165ffcdca81716843c77eef65019a62f720cdf4b",
+    "gpt_neox.layers.8.post_attention_layernorm.bias": "eabf9fae4b2b111c0d4fb0d86670a716b6b448439aba2fba2ade3df3773da027",
+    "gpt_neox.layers.8.post_attention_layernorm.weight": "5400ee735426ec3e785aa5fea191f45397e1fee806411ca52b6fa8ebcf9a10cf",
+    "gpt_neox.layers.9.attention.dense.bias": "2ef700b619d4f32d7433bdbb2a4a901f708dd944551a32ce8292210775fe3595",
+    "gpt_neox.layers.9.attention.dense.weight": "fae22a4ebef76e6128a1158178f1ca3d891763cacaa4a24521961ada9465b1c6",
+    "gpt_neox.layers.9.attention.query_key_value.bias": "da6e4e38c050ae32d687399dbcbc5a42fae3d4e90a3eac63bc3828966a772f82",
+    "gpt_neox.layers.9.attention.query_key_value.weight": "37be936bf51cc1e063bb347b68556a0bfc792ef265b78e4b117b839b965bd8fa",
+    "gpt_neox.layers.9.input_layernorm.bias": "aea4a663d28a114a58fc840a959159d21a4775e875ed50ccfaa93bde183e917e",
+    "gpt_neox.layers.9.input_layernorm.weight": "a9132f3408235b93512e881a1ef9fa527376d6e2ac3f8fbede9fcee9191bca3e",
+    "gpt_neox.layers.9.mlp.dense_4h_to_h.bias": "826d392e76b03b682f3abd8781e2de918408213d1b378fb9e6337d8be23a52e9",
+    "gpt_neox.layers.9.mlp.dense_4h_to_h.weight": "797cf576a0a676f7276465782053bbcf3146ced7fb270950ae24af16e0f9226b",
+    "gpt_neox.layers.9.mlp.dense_h_to_4h.bias": "532be4555f18ddbb736f2cdddf4e0e3055243215d1b4a54acd1eafb4dbdb6ba6",
+    "gpt_neox.layers.9.mlp.dense_h_to_4h.weight": "069fb1461c77a4b1ca2e3c3a492c1045205c8b8014202375656ee78dc79175af",
+    "gpt_neox.layers.9.post_attention_layernorm.bias": "1f500969a4ce453712ab9d0fd978cd7b6eecfd2623c3549c3b1b74a99a0db579",
+    "gpt_neox.layers.9.post_attention_layernorm.weight": "74ee8a6acc9ae4fdf9188b826af7283493a9a730733493f3f28ace448b81c101"
+  },
+  "original_buffers": {
+    "gpt_neox.layers.0.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.0.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.0.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.1.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.1.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.1.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.10.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.10.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.10.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.11.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.11.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.11.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.12.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.12.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.12.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.13.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.13.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.13.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.14.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.14.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.14.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.15.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.15.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.15.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.16.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.16.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.16.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.17.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.17.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.17.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.18.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.18.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.18.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.19.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.19.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.19.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.2.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.2.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.2.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.20.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.20.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.20.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.21.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.21.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.21.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.22.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.22.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.22.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.23.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.23.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.23.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.24.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.24.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.24.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.25.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.25.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.25.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.26.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.26.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.26.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.27.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.27.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.27.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.28.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.28.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.28.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.29.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.29.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.29.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.3.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.3.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.3.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.30.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.30.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.30.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.31.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.31.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.31.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.4.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.4.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.4.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.5.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.5.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.5.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.6.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.6.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.6.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.7.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.7.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.7.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.8.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.8.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.8.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    },
+    "gpt_neox.layers.9.attention.bias": {
+      "dtype": "U8",
+      "shape": [
+        1,
+        1,
+        2048,
+        2048
+      ]
+    },
+    "gpt_neox.layers.9.attention.masked_bias": {
+      "dtype": "F16",
+      "shape": []
+    },
+    "gpt_neox.layers.9.attention.rotary_emb.inv_freq": {
+      "dtype": "F16",
+      "shape": [
+        10
+      ]
+    }
+  }
+}

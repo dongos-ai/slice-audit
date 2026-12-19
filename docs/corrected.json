@@ -1,0 +1,90 @@
+{
+  "100000": {
+    "different_parameters": 388,
+    "export_parameters_sha256": "699dcbdcc2a8901bdc176a04d38893c8258c7f8a8be05d2e54088952bedf4287",
+    "export_sha256": "ab496f1c3fd79e3c749a9d5414136a2c8e4224f94eecb261970315cdb0f813fe",
+    "file_sha256": "e4e6579625975d15f58500bed64882b63af152cbf1c576a7bb87dfb95eb43e85",
+    "parameters": 2775208960,
+    "parameters_sha256": "3468690164f919501bebc205e9209b7b3d994e67d0fc12157aee7cd0595c500e",
+    "revision": "668bcb3f3a13a908d6c5e21566fa2bdc2d9c8c65",
+    "source_sha256": "ced5e41d87bf847058ee594e51f5d55f0b81bcae713cf167737382caee911ac2",
+    "tensors": 388
+  },
+  "120000": {
+    "different_parameters": 388,
+    "export_parameters_sha256": "699dcbdcc2a8901bdc176a04d38893c8258c7f8a8be05d2e54088952bedf4287",
+    "export_sha256": "ab496f1c3fd79e3c749a9d5414136a2c8e4224f94eecb261970315cdb0f813fe",
+    "file_sha256": "1a79efe328fc8a501e48217ebcf791b902e323b41a644c62d26b8ad5a2fa5e3c",
+    "parameters": 2775208960,
+    "parameters_sha256": "9df3a691fbbad47e7f09e88612b76f55be76d119e9d88817a6aff9e22b50d012",
+    "revision": "6da387d5fb726c1f7d32994a02dd2620579e5a00",
+    "source_sha256": "bc60e747ca62be6b75ea48ce9e7183656d1d305d32eed563d93e85776957192f",
+    "tensors": 388
+  },
+  "138000": {
+    "different_parameters": 0,
+    "export_parameters_sha256": "9ea5bec0b189f6ba4c55e67d584b4b9a0af6eb1d6d0026bc7fa1dad9b67a38ef",
+    "export_sha256": "bfae5805e9d51b810f9e5f42cb31f747d0cc62a1ec7f78c56569580d0abd6d08",
+    "file_sha256": "d89d954583c3b106a5f32cd5737de73bd70f409f41a8d9c21c6f891648ea8a0f",
+    "parameters": 2775208960,
+    "parameters_sha256": "9ea5bec0b189f6ba4c55e67d584b4b9a0af6eb1d6d0026bc7fa1dad9b67a38ef",
+    "revision": "2785278d6c255defd33bcb64cb99bd53a49d8765",
+    "source_sha256": "2345c89ebc7667c7aa14777f8c31f71a036eeb6152cf41cada2b52675bf3018e",
+    "tensors": 388
+  },
+  "139000": {
+    "different_parameters": 0,
+    "export_parameters_sha256": "06de4c10ac8f41df9755fe8b7b042dec8277295043be8862822db4fe606ab40c",
+    "export_sha256": "1003bd93d80afd7170930d0ab80912ac927938f56d8835c734e6f4723afdd51d",
+    "file_sha256": "468b2d7003785b1a755a7904c426630f5590810b83afaaa04322ce48ea76db72",
+    "parameters": 2775208960,
+    "parameters_sha256": "06de4c10ac8f41df9755fe8b7b042dec8277295043be8862822db4fe606ab40c",
+    "revision": "6e0fa755aea540e9bfa7f912b2717d280328ec0f",
+    "source_sha256": "1d5f585301d6bec5ae148477ac4293b921b57bcbbaa19942d3caa3a9dfe258eb",
+    "tensors": 388
+  },
+  "140000": {
+    "different_parameters": 388,
+    "export_parameters_sha256": "699dcbdcc2a8901bdc176a04d38893c8258c7f8a8be05d2e54088952bedf4287",
+    "export_sha256": "ab496f1c3fd79e3c749a9d5414136a2c8e4224f94eecb261970315cdb0f813fe",
+    "file_sha256": "c648ff1ef617de070528201a7dfcc3f5000f4a6c5e797b159d12f7cd46a700fd",
+    "parameters": 2775208960,
+    "parameters_sha256": "64ce713cf69c185021e3dbc3e2ebf5fd37f281dd0ced2e75032ee75d92324e34",
+    "revision": "d814d45ed5af3c344405cb7909f6a03dd19787f8",
+    "source_sha256": "2d90a9aea3a9b20fbfdc3d734a97fb60bfa837d276d4d889ea534bf8064339b3",
+    "tensors": 388
+  },
+  "141000": {
+    "different_parameters": 0,
+    "export_parameters_sha256": "83e8f31fca62a0b8cee3f5174b6b429c33f17d1693b3ea3667a0af09b440bc6a",
+    "export_sha256": "6da48b69f4ebf299b1676bfe7e3c427fb51c2a884e71e5af62cd88dc00d5560b",
+    "file_sha256": "ba69d152feddfe5fb549c585ecae87afc9e654d16029644f420ba1bf44b31358",
+    "parameters": 2775208960,
+    "parameters_sha256": "83e8f31fca62a0b8cee3f5174b6b429c33f17d1693b3ea3667a0af09b440bc6a",
+    "revision": "1dc9025e04009244259f2b588c695684c77aade3",
+    "source_sha256": "82ecf5a84fb037a4a75c2ed3b6e97d4e50cfa227dc9acfe59d0991b4d02f7eb3",
+    "tensors": 388
+  },
+  "142000": {
+    "different_parameters": 0,
+    "export_parameters_sha256": "1bd255531000f47f6b1e145fe8532d39db98bcc7c6064d0a8d07a52e0b2ec17c",
+    "export_sha256": "31ac655fd963a5983d2a1332145904887259c7619d7c7e54035d64b0b64ae1fc",
+    "file_sha256": "1b0f49d2d48974e3c9b7b0a19d27b3bd55224f814d427afe36b989be307232ff",
+    "parameters": 2775208960,
+    "parameters_sha256": "1bd255531000f47f6b1e145fe8532d39db98bcc7c6064d0a8d07a52e0b2ec17c",
+    "revision": "c040f766b2a7d1e38c9f0f54b07ec669a5bd9f9d",
+    "source_sha256": "4b27debac368a8322bdb18c486a79ccfc442f56b9a8ac5b6dc06b34a9830eb6e",
+    "tensors": 388
+  },
+  "143000": {
+    "different_parameters": 0,
+    "export_parameters_sha256": "1be7bc66a39ed012496a039ea2ebdc419cd6bdbf3a10a195b233de3d2d4a0d22",
+    "export_sha256": "462f2b960062159c3779eb1cfe5829783ea72da66b020bcbabf86bc6dd33063c",
+    "file_sha256": "275d7131ac80a92254db7d06f4eca28243c767fdf04b04ea6704a4d9eada2aa8",
+    "parameters": 2775208960,
+    "parameters_sha256": "1be7bc66a39ed012496a039ea2ebdc419cd6bdbf3a10a195b233de3d2d4a0d22",
+    "revision": "dbe7ae300a54abcdc475a33907b3dff81d25709f",
+    "source_sha256": "a294bfcf6ff2c091091d04489a3f1c233b4106d74201e152a01f492d24e6fbaf",
+    "tensors": 388
+  }
+}
