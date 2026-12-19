@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 545" width="1080" height="545" role="img" aria-labelledby="title desc">
+<title id="title">Mean number of examples scored in each kind of update</title>
+<desc id="desc">Uniform auditing costs less for the two lightest general updates. Focused screening costs less on average for all other groups, especially long general updates.</desc>
+<rect width="1080" height="545" rx="15" fill="#fafaff"/>
+<g font-family="Segoe UI,Arial,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="31" y="42" font-size="29" fill="#201f35" font-weight="650" text-anchor="start">Focused auditing used 42% fewer model calls on average</text>
+<text x="31" y="74" font-size="18" fill="#57576e" font-weight="400" text-anchor="start">It cost more for small general updates. Every candidate in those two groups passed the full check.</text>
+<text x="31" y="116" font-size="16" fill="#57576e" font-weight="600" text-anchor="start">Training mix</text>
+<text x="248" y="116" font-size="16" fill="#57576e" font-weight="600" text-anchor="middle">Blocked</text>
+<text x="295" y="116" font-size="16" fill="#57576e" font-weight="600" text-anchor="start">Mean calls per audit</text>
+<text x="854" y="116" font-size="16" fill="#59657e" font-weight="600" text-anchor="end">Uniform</text>
+<text x="968" y="116" font-size="16" fill="#5c43c2" font-weight="600" text-anchor="end">Focused</text>
+<text x="1048" y="116" font-size="16" fill="#57576e" font-weight="600" text-anchor="end">Saved</text>
+<path d="M31 130 L1048 130" stroke="#d7d8e6" stroke-width="1" stroke-linecap="round"/>
+<path d="M295.0 139 L295.0 450" stroke="#e1e2ef" stroke-width="1" stroke-linecap="round"/>
+<text x="295.0" y="474" font-size="14" fill="#57576e" font-weight="400" text-anchor="middle">0</text>
+<path d="M399.0 139 L399.0 450" stroke="#e1e2ef" stroke-width="1" stroke-linecap="round"/>
+<text x="399.0" y="474" font-size="14" fill="#57576e" font-weight="400" text-anchor="middle">2,000</text>
+<path d="M503.0 139 L503.0 450" stroke="#e1e2ef" stroke-width="1" stroke-linecap="round"/>
+<text x="503.0" y="474" font-size="14" fill="#57576e" font-weight="400" text-anchor="middle">4,000</text>
+<path d="M607.0 139 L607.0 450" stroke="#e1e2ef" stroke-width="1" stroke-linecap="round"/>
+<text x="607.0" y="474" font-size="14" fill="#57576e" font-weight="400" text-anchor="middle">6,000</text>
+<path d="M711.0 139 L711.0 450" stroke="#e1e2ef" stroke-width="1" stroke-linecap="round"/>
+<text x="711.0" y="474" font-size="14" fill="#57576e" font-weight="400" text-anchor="middle">8,000</text>
+<text x="31" y="162" font-size="17" fill="#201f35" font-weight="400" text-anchor="start">General · 12 steps</text>
+<text x="248" y="162" font-size="16" fill="#57576e" font-weight="500" text-anchor="middle">0/8</text>
+<path d="M377.4785 156 L401.574 156" stroke="#d99599" stroke-width="5" stroke-linecap="round"/>
+<circle cx="377.4785" cy="156" r="6" fill="white" stroke="#59657e" stroke-width="2.5"/>
+<circle cx="401.574" cy="156" r="6.5" fill="#5c43c2"/>
+<text x="854" y="162" font-size="17" fill="#59657e" font-weight="500" text-anchor="end">1,586</text>
+<text x="968" y="162" font-size="17" fill="#5c43c2" font-weight="650" text-anchor="end">2,050</text>
+<text x="1048" y="162" font-size="16" fill="#a31a37" font-weight="600" text-anchor="end">−29%</text>
+<text x="31" y="202" font-size="17" fill="#201f35" font-weight="400" text-anchor="start">General · 32 steps</text>
+<text x="248" y="202" font-size="16" fill="#57576e" font-weight="500" text-anchor="middle">0/8</text>
+<path d="M471.8065 196 L489.3695 196" stroke="#d99599" stroke-width="5" stroke-linecap="round"/>
+<circle cx="471.8065" cy="196" r="6" fill="white" stroke="#59657e" stroke-width="2.5"/>
+<circle cx="489.3695" cy="196" r="6.5" fill="#5c43c2"/>
+<text x="854" y="202" font-size="17" fill="#59657e" font-weight="500" text-anchor="end">3,400</text>
+<text x="968" y="202" font-size="17" fill="#5c43c2" font-weight="650" text-anchor="end">3,738</text>
+<text x="1048" y="202" font-size="16" fill="#a31a37" font-weight="600" text-anchor="end">−10%</text>
+<text x="31" y="242" font-size="17" fill="#201f35" font-weight="400" text-anchor="start">General · 100 steps</text>
+<text x="248" y="242" font-size="16" fill="#57576e" font-weight="500" text-anchor="middle">8/8</text>
+<path d="M749.9452578124999 236 L364.056 236" stroke="#c4bbef" stroke-width="5" stroke-linecap="round"/>
+<circle cx="749.9452578124999" cy="236" r="6" fill="white" stroke="#59657e" stroke-width="2.5"/>
+<circle cx="364.056" cy="236" r="6.5" fill="#5c43c2"/>
+<text x="854" y="242" font-size="17" fill="#59657e" font-weight="500" text-anchor="end">8,749</text>
+<text x="968" y="242" font-size="17" fill="#5c43c2" font-weight="650" text-anchor="end">1,328</text>
+<text x="1048" y="242" font-size="16" fill="#047164" font-weight="600" text-anchor="end">85%</text>
+<text x="31" y="282" font-size="17" fill="#201f35" font-weight="400" text-anchor="start">One locale · 50%</text>
+<text x="248" y="282" font-size="16" fill="#57576e" font-weight="500" text-anchor="middle">3/8</text>
+<path d="M689.86905859375 276 L641.8797109375 276" stroke="#c4bbef" stroke-width="5" stroke-linecap="round"/>
+<circle cx="689.86905859375" cy="276" r="6" fill="white" stroke="#59657e" stroke-width="2.5"/>
+<circle cx="641.8797109375" cy="276" r="6.5" fill="#5c43c2"/>
+<text x="854" y="282" font-size="17" fill="#59657e" font-weight="500" text-anchor="end">7,594</text>
+<text x="968" y="282" font-size="17" fill="#5c43c2" font-weight="650" text-anchor="end">6,671</text>
+<text x="1048" y="282" font-size="16" fill="#047164" font-weight="600" text-anchor="end">12%</text>
+<text x="31" y="322" font-size="17" fill="#201f35" font-weight="400" text-anchor="start">One locale · 90%</text>
+<text x="248" y="322" font-size="16" fill="#57576e" font-weight="500" text-anchor="middle">8/8</text>
+<path d="M520.8165 316 L357.4 316" stroke="#c4bbef" stroke-width="5" stroke-linecap="round"/>
+<circle cx="520.8165" cy="316" r="6" fill="white" stroke="#59657e" stroke-width="2.5"/>
+<circle cx="357.4" cy="316" r="6.5" fill="#5c43c2"/>
+<text x="854" y="322" font-size="17" fill="#59657e" font-weight="500" text-anchor="end">4,343</text>
+<text x="968" y="322" font-size="17" fill="#5c43c2" font-weight="650" text-anchor="end">1,200</text>
+<text x="1048" y="322" font-size="16" fill="#047164" font-weight="600" text-anchor="end">72%</text>
+<text x="31" y="362" font-size="17" fill="#201f35" font-weight="400" text-anchor="start">One locale · 98%</text>
+<text x="248" y="362" font-size="16" fill="#57576e" font-weight="500" text-anchor="middle">8/8</text>
+<path d="M368.3135 356 L354.904 356" stroke="#c4bbef" stroke-width="5" stroke-linecap="round"/>
+<circle cx="368.3135" cy="356" r="6" fill="white" stroke="#59657e" stroke-width="2.5"/>
+<circle cx="354.904" cy="356" r="6.5" fill="#5c43c2"/>
+<text x="854" y="362" font-size="17" fill="#59657e" font-weight="500" text-anchor="end">1,410</text>
+<text x="968" y="362" font-size="17" fill="#5c43c2" font-weight="650" text-anchor="end">1,152</text>
+<text x="1048" y="362" font-size="16" fill="#047164" font-weight="600" text-anchor="end">18%</text>
+<text x="31" y="402" font-size="17" fill="#201f35" font-weight="400" text-anchor="start">One domain · 25%</text>
+<text x="248" y="402" font-size="16" fill="#57576e" font-weight="500" text-anchor="middle">7/8</text>
+<path d="M564.0863906249999 396 L421.698 396" stroke="#c4bbef" stroke-width="5" stroke-linecap="round"/>
+<circle cx="564.0863906249999" cy="396" r="6" fill="white" stroke="#59657e" stroke-width="2.5"/>
+<circle cx="421.698" cy="396" r="6.5" fill="#5c43c2"/>
+<text x="854" y="402" font-size="17" fill="#59657e" font-weight="500" text-anchor="end">5,175</text>
+<text x="968" y="402" font-size="17" fill="#5c43c2" font-weight="650" text-anchor="end">2,436</text>
+<text x="1048" y="402" font-size="16" fill="#047164" font-weight="600" text-anchor="end">53%</text>
+<text x="31" y="442" font-size="17" fill="#201f35" font-weight="400" text-anchor="start">One domain · 70%</text>
+<text x="248" y="442" font-size="16" fill="#57576e" font-weight="500" text-anchor="middle">8/8</text>
+<path d="M386.90999999999997 436 L355.736 436" stroke="#c4bbef" stroke-width="5" stroke-linecap="round"/>
+<circle cx="386.90999999999997" cy="436" r="6" fill="white" stroke="#59657e" stroke-width="2.5"/>
+<circle cx="355.736" cy="436" r="6.5" fill="#5c43c2"/>
+<text x="854" y="442" font-size="17" fill="#59657e" font-weight="500" text-anchor="end">1,768</text>
+<text x="968" y="442" font-size="17" fill="#5c43c2" font-weight="650" text-anchor="end">1,168</text>
+<text x="1048" y="442" font-size="16" fill="#047164" font-weight="600" text-anchor="end">34%</text>
+<path d="M31 489 L1048 489" stroke="#d7d8e6" stroke-width="1" stroke-linecap="round"/>
+<text x="31" y="520" font-size="16" fill="#57576e" font-weight="500" text-anchor="start">MASSIVE 1.1    /    64 updates × 128 random orders    /    17,204 eligible examples    /    1 false release for focused, 0 for uniform</text>
+</g></svg>

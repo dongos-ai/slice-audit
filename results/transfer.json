@@ -1,0 +1,41 @@
+{
+  "unique_before": 22439,
+  "duplicate_keys": 57,
+  "missing_tokens": 0,
+  "discarded_keys": 57,
+  "retained": 22382,
+  "counts": {
+    "arc_challenge": 1168,
+    "arc_easy": 2366,
+    "boolq": 3270,
+    "commonsense_qa": 1221,
+    "gsm8k": 1319,
+    "hellaswag": 9995,
+    "piqa": 1776,
+    "winogrande": 1267
+  },
+  "per_ten": {
+    "eligible": 185311,
+    "tokens_eligible": 62462920,
+    "focused_items": 16281.78125,
+    "uniform_gate_items": 23641.3125,
+    "focused_tokens": 6847907.2109375,
+    "uniform_gate_tokens": 9993605.8828125,
+    "focused_errors": 0,
+    "uniform_gate_errors": 0
+  },
+  "control_per_ten": {
+    "eligible": 185311,
+    "tokens_eligible": 63603193,
+    "focused_items": 20352.0,
+    "uniform_gate_items": 10240.0,
+    "focused_tokens": 8976167.0703125,
+    "uniform_gate_tokens": 4506201.5546875,
+    "focused_errors": 0,
+    "uniform_gate_errors": 0
+  },
+  "blocked": 9,
+  "higher_and_blocked": 7,
+  "upfront_tokens": 45408799,
+  "break_even_migrations": 144.3520303008997
+}

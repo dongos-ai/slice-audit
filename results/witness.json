@@ -1,0 +1,15 @@
+{
+  "eligible": 17204,
+  "mean_calls": 7537.875,
+  "calls_ship": 17204.0,
+  "calls_block": 2474.6666666666665,
+  "saved_fraction": 0.561853348058591,
+  "candidate_20": {
+    "candidate": 20,
+    "truth": "block",
+    "calls": 4352,
+    "rounds": 34,
+    "group": 7
+  },
+  "census_agreements": 64
+}

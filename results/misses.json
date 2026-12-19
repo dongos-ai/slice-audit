@@ -1,0 +1,703 @@
+[
+  {
+    "candidate": 20,
+    "repeat": 3,
+    "seed": 920003,
+    "locale": "ko-KR",
+    "eligible": 1994,
+    "failures": 104,
+    "first_block": 100,
+    "seen_in_probe": 128,
+    "probe_failures": 42,
+    "remaining_population": 1866,
+    "remaining_bad": 58,
+    "sampled": 512,
+    "hits": 7,
+    "one_sided_tail": 0.003703249918487912,
+    "limit": 0.004166666666666667,
+    "calls": 5888,
+    "rounds": 9,
+    "checks": [
+      {
+        "phase": "screen",
+        "round": 1,
+        "group": 0,
+        "added": 128,
+        "hits": 27,
+        "seen": 128,
+        "failures": 27,
+        "limit": 123
+      },
+      {
+        "phase": "screen",
+        "round": 1,
+        "group": 1,
+        "added": 128,
+        "hits": 41,
+        "seen": 128,
+        "failures": 41,
+        "limit": 105
+      },
+      {
+        "phase": "screen",
+        "round": 1,
+        "group": 2,
+        "added": 128,
+        "hits": 38,
+        "seen": 128,
+        "failures": 38,
+        "limit": 112
+      },
+      {
+        "phase": "screen",
+        "round": 1,
+        "group": 3,
+        "added": 128,
+        "hits": 37,
+        "seen": 128,
+        "failures": 37,
+        "limit": 113
+      },
+      {
+        "phase": "screen",
+        "round": 1,
+        "group": 4,
+        "added": 128,
+        "hits": 36,
+        "seen": 128,
+        "failures": 36,
+        "limit": 111
+      },
+      {
+        "phase": "screen",
+        "round": 1,
+        "group": 5,
+        "added": 128,
+        "hits": 46,
+        "seen": 128,
+        "failures": 46,
+        "limit": 91
+      },
+      {
+        "phase": "screen",
+        "round": 1,
+        "group": 6,
+        "added": 128,
+        "hits": 44,
+        "seen": 128,
+        "failures": 44,
+        "limit": 109
+      },
+      {
+        "phase": "screen",
+        "round": 1,
+        "group": 7,
+        "added": 128,
+        "hits": 42,
+        "seen": 128,
+        "failures": 42,
+        "limit": 100
+      },
+      {
+        "phase": "pursue",
+        "round": 2,
+        "group": 5,
+        "added": 128,
+        "hits": 21,
+        "seen": 256,
+        "failures": 67,
+        "limit": 91
+      },
+      {
+        "phase": "pursue",
+        "round": 3,
+        "group": 5,
+        "added": 128,
+        "hits": 5,
+        "seen": 384,
+        "failures": 72,
+        "limit": 91
+      },
+      {
+        "phase": "pursue",
+        "round": 4,
+        "group": 5,
+        "added": 128,
+        "hits": 1,
+        "seen": 512,
+        "failures": 73,
+        "limit": 91
+      },
+      {
+        "phase": "pursue",
+        "round": 5,
+        "group": 5,
+        "added": 128,
+        "hits": 0,
+        "seen": 640,
+        "failures": 73,
+        "limit": 91
+      },
+      {
+        "phase": "check",
+        "round": 5,
+        "group": 0,
+        "n": 2329,
+        "bad": 96,
+        "m": 0,
+        "x": 0,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 5,
+        "group": 1,
+        "n": 1960,
+        "bad": 64,
+        "m": 0,
+        "x": 0,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 5,
+        "group": 2,
+        "n": 2107,
+        "bad": 74,
+        "m": 0,
+        "x": 0,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 5,
+        "group": 3,
+        "n": 2125,
+        "bad": 76,
+        "m": 0,
+        "x": 0,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 5,
+        "group": 4,
+        "n": 2072,
+        "bad": 75,
+        "m": 0,
+        "x": 0,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 5,
+        "group": 5,
+        "n": 1173,
+        "bad": 18,
+        "m": 0,
+        "x": 0,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 5,
+        "group": 6,
+        "n": 2036,
+        "bad": 65,
+        "m": 0,
+        "x": 0,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 5,
+        "group": 7,
+        "n": 1866,
+        "bad": 58,
+        "m": 0,
+        "x": 0,
+        "action": "more"
+      },
+      {
+        "phase": "random",
+        "round": 6,
+        "group": 0,
+        "added": 128,
+        "hits": 1,
+        "seen": 256,
+        "failures": 28,
+        "limit": 123
+      },
+      {
+        "phase": "random",
+        "round": 6,
+        "group": 1,
+        "added": 128,
+        "hits": 2,
+        "seen": 256,
+        "failures": 43,
+        "limit": 105
+      },
+      {
+        "phase": "random",
+        "round": 6,
+        "group": 2,
+        "added": 128,
+        "hits": 3,
+        "seen": 256,
+        "failures": 41,
+        "limit": 112
+      },
+      {
+        "phase": "random",
+        "round": 6,
+        "group": 3,
+        "added": 128,
+        "hits": 2,
+        "seen": 256,
+        "failures": 39,
+        "limit": 113
+      },
+      {
+        "phase": "random",
+        "round": 6,
+        "group": 4,
+        "added": 128,
+        "hits": 2,
+        "seen": 256,
+        "failures": 38,
+        "limit": 111
+      },
+      {
+        "phase": "random",
+        "round": 6,
+        "group": 5,
+        "added": 128,
+        "hits": 0,
+        "seen": 768,
+        "failures": 73,
+        "limit": 91
+      },
+      {
+        "phase": "random",
+        "round": 6,
+        "group": 6,
+        "added": 128,
+        "hits": 2,
+        "seen": 256,
+        "failures": 46,
+        "limit": 109
+      },
+      {
+        "phase": "random",
+        "round": 6,
+        "group": 7,
+        "added": 128,
+        "hits": 3,
+        "seen": 256,
+        "failures": 45,
+        "limit": 100
+      },
+      {
+        "phase": "check",
+        "round": 6,
+        "group": 0,
+        "n": 2329,
+        "bad": 96,
+        "m": 128,
+        "x": 1,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 6,
+        "group": 1,
+        "n": 1960,
+        "bad": 64,
+        "m": 128,
+        "x": 2,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 6,
+        "group": 2,
+        "n": 2107,
+        "bad": 74,
+        "m": 128,
+        "x": 3,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 6,
+        "group": 3,
+        "n": 2125,
+        "bad": 76,
+        "m": 128,
+        "x": 2,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 6,
+        "group": 4,
+        "n": 2072,
+        "bad": 75,
+        "m": 128,
+        "x": 2,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 6,
+        "group": 5,
+        "n": 1173,
+        "bad": 18,
+        "m": 128,
+        "x": 0,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 6,
+        "group": 6,
+        "n": 2036,
+        "bad": 65,
+        "m": 128,
+        "x": 2,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 6,
+        "group": 7,
+        "n": 1866,
+        "bad": 58,
+        "m": 128,
+        "x": 3,
+        "action": "more"
+      },
+      {
+        "phase": "random",
+        "round": 7,
+        "group": 0,
+        "added": 128,
+        "hits": 1,
+        "seen": 384,
+        "failures": 29,
+        "limit": 123
+      },
+      {
+        "phase": "random",
+        "round": 7,
+        "group": 1,
+        "added": 128,
+        "hits": 1,
+        "seen": 384,
+        "failures": 44,
+        "limit": 105
+      },
+      {
+        "phase": "random",
+        "round": 7,
+        "group": 2,
+        "added": 128,
+        "hits": 1,
+        "seen": 384,
+        "failures": 42,
+        "limit": 112
+      },
+      {
+        "phase": "random",
+        "round": 7,
+        "group": 3,
+        "added": 128,
+        "hits": 3,
+        "seen": 384,
+        "failures": 42,
+        "limit": 113
+      },
+      {
+        "phase": "random",
+        "round": 7,
+        "group": 4,
+        "added": 128,
+        "hits": 0,
+        "seen": 384,
+        "failures": 38,
+        "limit": 111
+      },
+      {
+        "phase": "random",
+        "round": 7,
+        "group": 5,
+        "added": 128,
+        "hits": 0,
+        "seen": 896,
+        "failures": 73,
+        "limit": 91
+      },
+      {
+        "phase": "random",
+        "round": 7,
+        "group": 6,
+        "added": 128,
+        "hits": 2,
+        "seen": 384,
+        "failures": 48,
+        "limit": 109
+      },
+      {
+        "phase": "random",
+        "round": 7,
+        "group": 7,
+        "added": 128,
+        "hits": 1,
+        "seen": 384,
+        "failures": 46,
+        "limit": 100
+      },
+      {
+        "phase": "check",
+        "round": 7,
+        "group": 0,
+        "n": 2329,
+        "bad": 96,
+        "m": 256,
+        "x": 2,
+        "action": "ship"
+      },
+      {
+        "phase": "check",
+        "round": 7,
+        "group": 1,
+        "n": 1960,
+        "bad": 64,
+        "m": 256,
+        "x": 3,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 7,
+        "group": 2,
+        "n": 2107,
+        "bad": 74,
+        "m": 256,
+        "x": 4,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 7,
+        "group": 3,
+        "n": 2125,
+        "bad": 76,
+        "m": 256,
+        "x": 5,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 7,
+        "group": 4,
+        "n": 2072,
+        "bad": 75,
+        "m": 256,
+        "x": 2,
+        "action": "ship"
+      },
+      {
+        "phase": "check",
+        "round": 7,
+        "group": 5,
+        "n": 1173,
+        "bad": 18,
+        "m": 256,
+        "x": 0,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 7,
+        "group": 6,
+        "n": 2036,
+        "bad": 65,
+        "m": 256,
+        "x": 4,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 7,
+        "group": 7,
+        "n": 1866,
+        "bad": 58,
+        "m": 256,
+        "x": 4,
+        "action": "more"
+      },
+      {
+        "phase": "random",
+        "round": 8,
+        "group": 1,
+        "added": 256,
+        "hits": 3,
+        "seen": 640,
+        "failures": 47,
+        "limit": 105
+      },
+      {
+        "phase": "random",
+        "round": 8,
+        "group": 2,
+        "added": 256,
+        "hits": 3,
+        "seen": 640,
+        "failures": 45,
+        "limit": 112
+      },
+      {
+        "phase": "random",
+        "round": 8,
+        "group": 3,
+        "added": 256,
+        "hits": 4,
+        "seen": 640,
+        "failures": 46,
+        "limit": 113
+      },
+      {
+        "phase": "random",
+        "round": 8,
+        "group": 5,
+        "added": 256,
+        "hits": 0,
+        "seen": 1152,
+        "failures": 73,
+        "limit": 91
+      },
+      {
+        "phase": "random",
+        "round": 8,
+        "group": 6,
+        "added": 256,
+        "hits": 5,
+        "seen": 640,
+        "failures": 53,
+        "limit": 109
+      },
+      {
+        "phase": "random",
+        "round": 8,
+        "group": 7,
+        "added": 256,
+        "hits": 3,
+        "seen": 640,
+        "failures": 49,
+        "limit": 100
+      },
+      {
+        "phase": "check",
+        "round": 8,
+        "group": 1,
+        "n": 1960,
+        "bad": 64,
+        "m": 512,
+        "x": 6,
+        "action": "ship"
+      },
+      {
+        "phase": "check",
+        "round": 8,
+        "group": 2,
+        "n": 2107,
+        "bad": 74,
+        "m": 512,
+        "x": 7,
+        "action": "ship"
+      },
+      {
+        "phase": "check",
+        "round": 8,
+        "group": 3,
+        "n": 2125,
+        "bad": 76,
+        "m": 512,
+        "x": 9,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 8,
+        "group": 5,
+        "n": 1173,
+        "bad": 18,
+        "m": 512,
+        "x": 0,
+        "action": "ship"
+      },
+      {
+        "phase": "check",
+        "round": 8,
+        "group": 6,
+        "n": 2036,
+        "bad": 65,
+        "m": 512,
+        "x": 9,
+        "action": "more"
+      },
+      {
+        "phase": "check",
+        "round": 8,
+        "group": 7,
+        "n": 1866,
+        "bad": 58,
+        "m": 512,
+        "x": 7,
+        "action": "ship"
+      },
+      {
+        "phase": "random",
+        "round": 9,
+        "group": 3,
+        "added": 384,
+        "hits": 6,
+        "seen": 1024,
+        "failures": 52,
+        "limit": 113
+      },
+      {
+        "phase": "random",
+        "round": 9,
+        "group": 6,
+        "added": 384,
+        "hits": 4,
+        "seen": 1024,
+        "failures": 57,
+        "limit": 109
+      },
+      {
+        "phase": "check",
+        "round": 9,
+        "group": 3,
+        "n": 2125,
+        "bad": 76,
+        "m": 896,
+        "x": 15,
+        "action": "ship"
+      },
+      {
+        "phase": "check",
+        "round": 9,
+        "group": 6,
+        "n": 2036,
+        "bad": 65,
+        "m": 896,
+        "x": 13,
+        "action": "ship"
+      }
+    ]
+  }
+]

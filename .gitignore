@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+cache/
+*.pt
+*.safetensors
+.ruff_cache/
+rerun/
+*.tar.gz
+.DS_Store

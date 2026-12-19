@@ -1,0 +1,151 @@
+{
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "panel": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56
+  ],
+  "repetitions": 3,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "initial_prefix_cache_s": 2.2569191530000126,
+  "initial_prefix_cache_bytes": 1104842928,
+  "methods": [
+    {
+      "scope": "end_to_end",
+      "batch": 128,
+      "method": "full",
+      "runs": 24,
+      "p50_ms": 2085.9008384999997,
+      "p95_ms": 2456.4002332499995,
+      "mean_ms": 2119.941036375,
+      "throughput": 8115.320051268046,
+      "peak_allocated_bytes": 592571904
+    },
+    {
+      "scope": "end_to_end",
+      "batch": 128,
+      "method": "focused",
+      "runs": 24,
+      "p50_ms": 191.352441,
+      "p95_ms": 821.5876823499999,
+      "mean_ms": 293.7867504583333,
+      "throughput": 7679.039291188049,
+      "peak_allocated_bytes": 592449024
+    },
+    {
+      "scope": "end_to_end",
+      "batch": 128,
+      "method": "uniform_gate",
+      "runs": 24,
+      "p50_ms": 579.102626,
+      "p95_ms": 1482.9347357499998,
+      "mean_ms": 635.0226887499999,
+      "throughput": 8012.312142760427,
+      "peak_allocated_bytes": 592459264
+    },
+    {
+      "scope": "end_to_end",
+      "batch": 32,
+      "method": "full",
+      "runs": 24,
+      "p50_ms": 5376.48084,
+      "p95_ms": 6516.307174199999,
+      "mean_ms": 5518.273616708334,
+      "throughput": 3117.6417109708736,
+      "peak_allocated_bytes": 528161280
+    },
+    {
+      "scope": "end_to_end",
+      "batch": 32,
+      "method": "uniform_gate",
+      "runs": 24,
+      "p50_ms": 1300.4576805,
+      "p95_ms": 4931.610518799999,
+      "mean_ms": 1766.7491601666668,
+      "throughput": 2879.8655263093615,
+      "peak_allocated_bytes": 527935488
+    },
+    {
+      "scope": "end_to_end",
+      "batch": 32,
+      "method": "focused",
+      "runs": 24,
+      "p50_ms": 460.36665,
+      "p95_ms": 1997.9212860999999,
+      "mean_ms": 729.4995013333333,
+      "throughput": 3092.5312435123324,
+      "peak_allocated_bytes": 527915008
+    },
+    {
+      "scope": "prefix_cache",
+      "batch": 128,
+      "method": "uniform_gate",
+      "runs": 24,
+      "p50_ms": 57.99923,
+      "p95_ms": 152.51984224999998,
+      "mean_ms": 74.88790575,
+      "throughput": 67941.54475337295,
+      "peak_allocated_bytes": 1678396416
+    },
+    {
+      "scope": "prefix_cache",
+      "batch": 128,
+      "method": "focused",
+      "runs": 24,
+      "p50_ms": 21.3570395,
+      "p95_ms": 100.38647679999995,
+      "mean_ms": 34.918581625,
+      "throughput": 64607.43521108011,
+      "peak_allocated_bytes": 1678386176
+    },
+    {
+      "scope": "prefix_cache",
+      "batch": 128,
+      "method": "full",
+      "runs": 24,
+      "p50_ms": 239.5672045,
+      "p95_ms": 305.4717518,
+      "mean_ms": 248.65933666666663,
+      "throughput": 69187.02603579428,
+      "peak_allocated_bytes": 1678509056
+    },
+    {
+      "scope": "prefix_cache",
+      "batch": 32,
+      "method": "full",
+      "runs": 24,
+      "p50_ms": 695.352806,
+      "p95_ms": 925.67552225,
+      "mean_ms": 725.7974612499999,
+      "throughput": 23703.582498580974,
+      "peak_allocated_bytes": 1627720704
+    },
+    {
+      "scope": "prefix_cache",
+      "batch": 32,
+      "method": "focused",
+      "runs": 24,
+      "p50_ms": 72.443917,
+      "p95_ms": 221.53352584999993,
+      "mean_ms": 90.58353783333332,
+      "throughput": 24905.18756455356,
+      "peak_allocated_bytes": 1627474944
+    },
+    {
+      "scope": "prefix_cache",
+      "batch": 32,
+      "method": "uniform_gate",
+      "runs": 24,
+      "p50_ms": 162.8336595,
+      "p95_ms": 569.9851762499998,
+      "mean_ms": 216.36680016666665,
+      "throughput": 23515.622526564748,
+      "peak_allocated_bytes": 1627495424
+    }
+  ]
+}

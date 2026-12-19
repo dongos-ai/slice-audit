@@ -1,0 +1,125 @@
+{
+  "rows": 22358,
+  "eligible": 17204,
+  "reference_accuracy": 0.7694784864478039,
+  "repeats": 128,
+  "updates": 64,
+  "blocked": 42,
+  "higher_accuracy_but_blocked": 15,
+  "lower_accuracy_but_clear": 0,
+  "policies": {
+    "focused": {
+      "mean_calls": 2467.829833984375,
+      "fraction": 0.14344511938993112,
+      "calls_ship": 3854.213068181818,
+      "calls_block": 1741.6290922619048,
+      "misses": 1,
+      "false_blocks": 0,
+      "miss_rate": 0.00018601190476190475,
+      "false_block_rate": 0.0
+    },
+    "uniform_gate": {
+      "mean_calls": 4252.9464111328125,
+      "fraction": 0.2472068362667294,
+      "calls_ship": 3717.254971590909,
+      "calls_block": 4533.546688988095,
+      "misses": 0,
+      "false_blocks": 0,
+      "miss_rate": 0.0,
+      "false_block_rate": 0.0
+    },
+    "random_probe": {
+      "mean_calls": 4969.2939453125,
+      "fraction": 0.2888452653634329,
+      "calls_ship": 4558.3203125,
+      "calls_block": 5184.565848214285,
+      "misses": 0,
+      "false_blocks": 0,
+      "miss_rate": 0.0,
+      "false_block_rate": 0.0
+    },
+    "screen_only": {
+      "mean_calls": 4114.912353515625,
+      "fraction": 0.23918346625875522,
+      "calls_ship": 3749.0163352272725,
+      "calls_block": 4306.572172619048,
+      "misses": 1,
+      "false_blocks": 0,
+      "miss_rate": 0.00018601190476190475,
+      "false_block_rate": 0.0
+    },
+    "uniform_25": {
+      "mean_calls": 4301.0,
+      "fraction": 0.25,
+      "calls_ship": 4301.0,
+      "calls_block": 4301.0,
+      "misses": 233,
+      "false_blocks": 337,
+      "miss_rate": 0.04334077380952381,
+      "false_block_rate": 0.11967329545454546
+    },
+    "stratified_25": {
+      "mean_calls": 4301.0,
+      "fraction": 0.25,
+      "calls_ship": 4301.0,
+      "calls_block": 4301.0,
+      "misses": 211,
+      "false_blocks": 358,
+      "miss_rate": 0.039248511904761904,
+      "false_block_rate": 0.12713068181818182
+    },
+    "margin_25": {
+      "mean_calls": 4301.0,
+      "fraction": 0.25,
+      "calls_ship": 4301.0,
+      "calls_block": 4301.0,
+      "misses": 209,
+      "false_blocks": 251,
+      "miss_rate": 0.038876488095238096,
+      "false_block_rate": 0.08913352272727272
+    },
+    "dev_disagreement_25": {
+      "mean_calls": 4301.0,
+      "fraction": 0.25,
+      "calls_ship": 4301.0,
+      "calls_block": 4301.0,
+      "misses": 242,
+      "false_blocks": 237,
+      "miss_rate": 0.04501488095238095,
+      "false_block_rate": 0.08416193181818182
+    }
+  },
+  "advantages": {
+    "uniform_gate": {
+      "mean": 0.10376171687679828,
+      "lo": 0.09040457205117178,
+      "hi": 0.11727625800964028,
+      "loo_low": 0.05696337522471934,
+      "loo_high": 0.1224325540338418,
+      "positive": 45
+    },
+    "random_probe": {
+      "mean": 0.14540014597350182,
+      "lo": 0.13220895937059512,
+      "hi": 0.158680481368568,
+      "loo_low": 0.10235994873492878,
+      "loo_high": 0.16175920791364967,
+      "positive": 64
+    },
+    "screen_only": {
+      "mean": 0.09573834686882411,
+      "lo": 0.08392174726750955,
+      "hi": 0.10759148578869965,
+      "loo_low": 0.059135453990143486,
+      "loo_high": 0.11186588796832962,
+      "positive": 44
+    }
+  },
+  "supported": true,
+  "best_update": 45,
+  "worst_update": 8,
+  "best": 0.5112183213206231,
+  "worst": -0.04754708207393629,
+  "new_regimes_gain": 0.0970047163813648,
+  "development_regimes_gain": 0.1060140503752761
+}

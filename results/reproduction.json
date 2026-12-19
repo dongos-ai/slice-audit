@@ -1,0 +1,110 @@
+{
+  "run_utc": "2026-12-19T17:27:20+00:00",
+  "platform": "Ubuntu 24.04 under WSL2, CPython 3.12.3",
+  "command": "bash reproduce.sh",
+  "setup": "Fresh isolated environment from pinned requirements, verified public input cache, no fitted artifacts.",
+  "full_wall_clock": "6:51.30",
+  "peak_process_rss_kib": 1972248,
+  "tests": 16,
+  "exit": 0,
+  "comparison": "SHA-256 of text normalized to LF after decompressing gzip. Timings excluded.",
+  "matched_files": {
+    "updates.csv": "50663f813e68662678e39e0b94d91cb2839c364f703b4e0fabbf1a8a55df9a4e",
+    "locales.csv": "a010b14f953d797a3ec23115117f059f7cbbc393a2895485ff3dab0172c87386",
+    "summary.json": "2b1aab47f2dbdf350f2ddc471183735a763537936c70a8a97b06007b54954e9f",
+    "examples.json": "3b6731c730d07848955e0f03cade8c1ae0f218dbd44f5858660eb6ba4acb3ff7",
+    "trials.csv.gz": "e27e6a6116c293a5c25e6ac101765844538350c97fbde561c0af0f2b1e4b2dd0",
+    "risk_checks.csv": "d7684a3d012d056db6fca298ebbce1c8894bc8ec1ae4210bbfab14e2c00e05fd",
+    "misses.json": "9f19f200d823527c86a41ba8a468498b1844021b822e0814de438c66768298e5",
+    "witness.csv": "6e184789ec0d1c5edc540d35b436387be214fdfc7719b891aee9bbdb8b95ecfc",
+    "witness.json": "b5d026bfe8d788572305ee0a192913737968329cef828398ce9c9cee4fcf55e9",
+    "figure.svg": "396db96fcd5bb731c04ff9fa5485113511c9d1de7c22f27c368a7308bac00845",
+    "parents.csv": "7cc89be02467c227f9687f25b04bc3884cbbd60496458c6d146d32245fe5a4d9",
+    "parents_updates.csv": "b071591017bc93b2bc7e547933df3b6066c45573e7606a92a2a24159555b5bb1",
+    "pilot.csv": "b48c1f9041e6a2899a1d83032b20f7efbb0d1df772f629570496acf617781ed5",
+    "labels.json": "40090f77ad9fb3b010886a0b3200fc3ec3a93cc780522d86484ccded31a55676",
+    "losses.csv": "fc0115f7042fe3bc2fcf7018bef4cd742cbc26cb2561d4681ee6786362f1bfba",
+    "transfer.csv": "d2697ac6117bbcc846ce747cdc8e9d0466e9a95335b4c95c6bc215aeb103d615",
+    "transfer.json": "531b5c52b4791bbb967d9ce8f3172c1eea584e0b470cd056f1566d72871e9f65",
+    "parents_training.csv": "ba891d06af227b5018aadf77c42dd8cc4751c82d78bc0343580bdae5658476f1"
+  },
+  "matched_arrays": {
+    "panel.npz/language": {
+      "shape": [
+        22358
+      ],
+      "dtype": "|u1",
+      "sha256_c_order": "825f1252a6cdb341a040b4d23a998540f4860090fa6b997c41d9b870b9c8d1c0"
+    },
+    "panel.npz/uid": {
+      "shape": [
+        22358
+      ],
+      "dtype": "<i4",
+      "sha256_c_order": "bcfac19449a781bf0c04144dd3f97ad966a278da75db57a4c6dbd45c6cc4664a"
+    },
+    "panel.npz/truth": {
+      "shape": [
+        22358
+      ],
+      "dtype": "|u1",
+      "sha256_c_order": "c8c6f7b0c630011eae81753bd683762b2f4656997ec4ade51d92fb291f373b32"
+    },
+    "panel.npz/reference": {
+      "shape": [
+        22358
+      ],
+      "dtype": "|u1",
+      "sha256_c_order": "9ec88856b97e2c164b7c132bc1dfe7acce7dd6c1431aa5e4aa45988e94e2ef16"
+    },
+    "panel.npz/risk": {
+      "shape": [
+        22358
+      ],
+      "dtype": "<f4",
+      "sha256_c_order": "953c2cc94a2ef6d2d299b5c15baeeea935b9224bd1bc9d2af2e91040daa2ec53"
+    },
+    "panel.npz/dev_risk": {
+      "shape": [
+        22358
+      ],
+      "dtype": "<f8",
+      "sha256_c_order": "8d1717936150c42849d12fbc42257bbb6b31403011f8d4fb0f509f4c7184d7e6"
+    },
+    "panel.npz/candidates": {
+      "shape": [
+        64,
+        22358
+      ],
+      "dtype": "|u1",
+      "sha256_c_order": "24b17b701fbca9b360c98838097bf9a9c720e433d47d5e30cd05b287bc50249b"
+    },
+    "parents.npz/reference": {
+      "shape": [
+        4,
+        22358
+      ],
+      "dtype": "|u1",
+      "sha256_c_order": "d373da90c8db6fbaa3a4455fa6efdc9cc449fa84b3ad7fd48159f0201210ef5c"
+    },
+    "parents.npz/risk": {
+      "shape": [
+        4,
+        22358
+      ],
+      "dtype": "<f4",
+      "sha256_c_order": "2b408f7bc3377d7cd1c3d94246584a568c784e5b52f0773a4309a4d323bba77d"
+    },
+    "parents.npz/candidates": {
+      "shape": [
+        4,
+        64,
+        22358
+      ],
+      "dtype": "|u1",
+      "sha256_c_order": "63ab03a6d88283770597105675c82dd47a7cc736f972843b9a5233de8bebba6d"
+    }
+  },
+  "viewer_sha256": "65681a6eb78769038b92e983e9d618d6eb6d71bd1d7dbcc1196c3283f668f0c6",
+  "timing_scope": "Independent retraining and replay, GPU latency measurement excluded."
+}

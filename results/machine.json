@@ -1,0 +1,32 @@
+{
+  "python": "3.12.3",
+  "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "numpy": "2.2.6",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.1",
+  "cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "memory_peak_bytes": 6411791872,
+  "max_split_logit_input_difference": 0.0,
+  "max_tokens": 32,
+  "split_rows": {
+    "train": 92112,
+    "dev": 15346,
+    "test": 22358
+  },
+  "filtered_rows": {
+    "train": 0,
+    "dev": 918,
+    "test": 1434
+  },
+  "fit": 69088,
+  "updates": 23024,
+  "timings": {
+    "input_s": 6.285914079000001,
+    "cache_train_s": 11.705295951,
+    "train_reference_s": 6.663333384999994,
+    "cache_and_score_reference_s": 3.098612261999996,
+    "dev_risk_fit_s": 0.6370268470000013,
+    "total_s": 70.82967906900001
+  }
+}

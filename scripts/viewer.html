@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slice Audit · Model update lab</title>
+<style>
+:root{--ink:#1c1b2f;--secondary:#585b70;--paper:#f8f8fc;--line:#dadae7;--accent:#5442bb;--soft:#eae6ff;--red:#b32b46;--green:#016854;--mono:'Cascadia Code',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1176px;width:92%;margin:auto}button,select,input{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}button{border:none;background:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #146fcb;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,4.6vw,68px);letter-spacing:-.055em;font-weight:650;line-height:1.06}h2{font-size:25px;font-weight:650;letter-spacing:-.035em;line-height:1.2}h3{font-size:17px}p{color:var(--secondary)}
+header,nav,.row,.identity,.case,.tools,.mini{display:flex;align-items:center;gap:15px}header{padding:21px 0;justify-content:space-between;border-bottom:1px solid var(--line)}nav{gap:25px}nav a{text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}.identity{font-weight:690;font-size:20px;letter-spacing:-.7px;gap:10px}
+.kicker{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:1.2px;color:var(--accent)}.intro{display:grid;grid-template-columns:1.65fr 1fr;align-items:end;gap:42px;padding:40px 0 32px}.intro .kicker{margin-bottom:15px}.intro p{font-size:17px;max-width:420px;margin-bottom:4px}.intro em{color:var(--accent);font-style:normal}
+.case,.tools{justify-content:space-between}.case{flex-wrap:wrap;margin-bottom:15px}.tools{gap:9px;flex-wrap:wrap}.mini{gap:8px}
+.btn,select,.seg button{border:1px solid #c9c9db;border-radius:7px;background:white;font-size:14px;padding:9px 13px;font-weight:550}.btn:hover,select:hover,.seg button:hover{border-color:var(--accent)}select{padding:9px;width:260px;max-width:100%}
+.btn.purple{background:var(--accent);color:white;border-color:var(--accent)}.btn.light{background:var(--soft);color:#3f3299;border-color:transparent}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:13px;background:white;overflow:hidden}
+.metric{padding:18px 23px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric small{display:block;font-size:13.5px;font-weight:600;color:var(--secondary)}.metric b{display:block;font-weight:650;font-size:clamp(25px,2.45vw,36px);letter-spacing:-1.2px;line-height:1.3;margin:4px 0}.metric span,.caption{font-size:13px;color:var(--secondary)}.negative{color:var(--red)}.positive{color:var(--green)}
+.panels{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin:18px 0 30px}.card{border:1px solid var(--line);border-radius:13px;padding:25px;background:white;min-width:0}.card .caption{margin-top:6px}#bars{display:flex;flex-direction:column;gap:7px;margin:22px 0 12px}.barrow{display:grid;grid-template-columns:83px 1fr 59px;gap:8px;align-items:center;border-radius:5px;font-size:14px;padding:4px}.barrow .value{text-align:right;font:600 14px var(--mono)}
+.track{position:relative;height:10px;background:#f0eff7;border-radius:2px}.fill{display:block;height:100%;border-radius:2px;background:#9386de}.fail .fill{background:#d14b66}.fail .value{color:var(--red)}
+.threshold{position:absolute;width:1px;top:-10px;bottom:-10px;background:#302849;z-index:2}.axis{margin:0 71px 0 94px;position:relative;height:24px;font:12px var(--mono);color:var(--secondary)}.axis span{position:absolute}.cut{transform:translateX(-50%);color:var(--ink);font-weight:700}.failnote{border-top:1px solid var(--line);padding:14px 0 0;font-size:14px;line-height:1.55;color:var(--secondary)}
+.audit{background:#201f35;color:white;border-color:#201f35}.audit h2{font-weight:600}.audit .caption,.audit p{color:#d3d1e5}.seg{display:flex;gap:4px;margin:17px 0 14px;background:#151427;padding:4px;border-radius:8px}.seg button{flex:1;background:none;border:1px solid transparent;line-height:1.3;padding:8px 6px;color:#cecbe4}.seg button[aria-pressed=true]{background:#eae6ff;color:#271f5d}.seg button:disabled{opacity:.5}
+.marker{font:600 13px var(--mono);color:#d1caff}.row{justify-content:space-between;flex-wrap:wrap}.steps{padding:3px 0 12px;display:flex;align-items:center;gap:12px}.steps input{width:100%;min-width:40px;accent-color:#c4baff}.steps button{font-size:21px;border:1px solid #626078;line-height:1.3;border-radius:5px;min-width:32px}
+.current{font-size:17px;font-weight:600;margin:0 0 6px}.audit .detail{font-size:14px;min-height:64px}.verdict{margin-top:13px;border-top:1px solid #494761;padding-top:16px}.label{display:inline-block;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:4px;background:#e5e0ff;color:#33238f}.label.bad{color:#79162d;background:#ffd4d9}.label.ok{color:#054b42;background:#9df1d8}#requests{font:14px var(--mono);color:#f3f2ff}#explain{font-size:14px;margin-top:10px}
+.stats{border-top:1px solid var(--line);padding:32px 0}.stats h2{font-size:32px;margin-bottom:13px}.narrative{max-width:800px}.comparison{display:grid;grid-template-columns:repeat(3,1fr);gap:23px;margin-top:24px}.comparison article{padding:17px 0;border-top:3px solid var(--accent)}.comparison b{display:block;font-size:33px;letter-spacing:-1px;font-weight:650}.comparison p{margin-top:6px;font-size:15px}
+.request{padding:24px;background:#ecebf7;display:grid;grid-template-columns:1fr 1fr;gap:25px;border-radius:11px;margin:22px 0 12px}.request b{display:block;font-size:18px;margin:5px 0}.request p{font-size:15px}.request h3{font:14px var(--mono);color:#494081}
+footer{border-top:1px solid var(--line);padding:19px 0 37px;font-size:13px;color:var(--secondary)}.sub{margin-top:10px;font-size:14px}.highlight{border-left:4px solid #6251ba;padding:7px 0 7px 16px;margin-top:22px}
+@media(max-width:970px){.intro{grid-template-columns:1.3fr 1fr;gap:20px}.panels{grid-template-columns:1fr 1fr;gap:12px}.card{padding:19px}.metric{padding:14px}.barrow{grid-template-columns:64px 1fr 53px;gap:6px;font-size:13px}.axis{margin:0 62px 0 74px}.barrow .value{font-size:12px}.audit .detail{min-height:0}.seg button{font-size:13px}}
+@media(max-width:790px){.intro,.panels{grid-template-columns:1fr}.intro p{max-width:640px}.intro{padding:28px 0 23px;gap:15px}.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(2){border-right:0}.metric:nth-child(1),.metric:nth-child(2){border-bottom:1px solid var(--line)}.comparison,.request{grid-template-columns:1fr}.comparison{gap:4px}.card{padding:22px}.case{gap:10px}.tools{gap:8px}.metric b{font-size:28px}.metric small,.metric span{font-size:12px}.row{gap:8px}.request{gap:20px}}
+@media(max-width:540px){header{padding:14px 0}.kicker{font-size:10.5px}.identity{font-size:18px}nav{gap:11px}nav a{font-size:12px}nav a:nth-child(3){display:none}.intro p{font-size:15px}.mini{width:100%;flex-wrap:wrap;gap:7px}.mini label{display:none}select{width:100%}.btn{padding:8px 10px;font-size:13px}.metric{padding:10px 12px}.metric b{font-size:24px}.metric span{line-height:1.3;display:block}.card{padding:19px 15px}.stats h2{font-size:26px}.stats{padding:22px 0}.request{padding:18px}.comparison article{padding:12px 0}.panels{margin:13px 0 22px}.axis span:first-child{display:none}#requests{font-size:12px}.caption{font-size:12px}.tools{gap:7px}.seg button{font-size:12px}.barrow{grid-template-columns:60px 1fr 50px}.axis{margin-left:70px}}
+</style>
+</head>
+<body>
+<header><div class="identity"><svg width="33" height="33" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#5744c6"/><path d="M8 10h18M8 17h12M8 24h7" stroke="white" stroke-width="3"/><circle cx="24" cy="23" r="4" fill="#dcddff"/></svg>Slice Audit</div><nav><a href="#audit">Replay</a><a href="#summary">Results</a><a href="#example">Examples</a></nav></header>
+<main><section class="intro"><div><div class="kicker">Model evaluation &nbsp; / &nbsp; 64 updates · 8 locales</div><h1><span id="headline">Accuracy went up.</span><br><em>Should we ship?</em></h1></div><p>A new model can fix more errors than it introduces and still fail one language. Here, the release rule blocks an update if it breaks more than 5% of previously correct requests in any locale.</p></section>
+<div class="case" id="audit"><div class="mini"><label for="pick" class="kicker">Update</label><select id="pick" aria-label="Choose an update"></select></div><div class="tools"><button class="btn purple" id="miss">The missed regression</button><button id="quick" class="btn">Fast block</button><button id="slow" class="btn">Costly pass</button></div></div>
+<div class="metrics" aria-live="polite">
+<div class="metric"><small>Accuracy change</small><b id="net"></b><span id="accuracy"></span></div>
+<div class="metric"><small>Errors fixed</small><b id="gained"></b><span>Wrong → correct</span></div>
+<div class="metric"><small>New errors</small><b id="lost"></b><span>Correct → wrong</span></div>
+<div class="metric"><small>Full-suite decision</small><b id="truth"></b><span id="full"></span></div>
+</div>
+<div class="panels">
+<section class="card"><h2>What the full suite found</h2><p class="caption">Share of previously correct requests lost in each language</p>
+<div id="bars"></div><div class="axis"><span>0%</span><span class="cut" id="threshold">5% limit</span><span style="right:0" id="max"></span></div>
+<p class="failnote" id="failnote"></p></section>
+<section class="card audit"><h2>What the audit saw</h2><p class="caption">Recorded checks on this update. Move through the batches.</p>
+<div class="seg"><button id="run0">Repeat 0</button><button id="run3">Repeat 3 · miss</button></div>
+<div class="row"><span id="round" class="marker"></span><span class="caption" id="portion"></span></div>
+<div class="steps"><button id="prev" aria-label="Previous batch">‹</button><input aria-label="Batch number" id="step" type="range" min="1"><button id="next" aria-label="Next batch">›</button></div>
+<div id="phase" class="current"></div><p class="detail" id="detail"></p>
+<div class="verdict" aria-live="polite"><div class="row"><span class="label" id="decision"></span><span id="requests"></span></div><p id="explain"></p></div>
+</section></div>
+<section class="stats" id="summary"><h2>How much testing did the screen save?</h2><p class="narrative">The audit starts with 128 low-confidence requests per locale. It can look deeper in one language to find enough actual failures to block. It then counts those failures and samples randomly from what remains. Each of 64 updates was audited 128 times.</p>
+<div class="comparison"><article><h3>Full eligible suite</h3><b>17,204</b><p>The reference answered these requests correctly. Scoring all of them gives the exact decision for the fixed suite.</p></article><article><h3>Uniform sequential audit</h3><b>4,253</b><p>Mean requests per update using random samples and the same stopping rules. No decision errors were observed in this experiment.</p></article><article><h3>Focused audit</h3><b>2,468</b><p>Mean requests per update, 42% fewer than uniform auditing. It used more requests on average for updates that passed.</p></article></div>
+<p class="highlight">One false release in 5,376 audits of failing updates. No false blocks in 2,816 audits of passing updates. The repeated draws use the same 64 model updates, so they are not 8,192 independent releases.</p></section>
+<section class="stats" id="example"><h2>Two Korean failures on update 20</h2><p class="narrative">This Hindi-focused update repaired 667 predictions and broke 564 across all languages. Both Korean examples below reversed the direction of a request.</p>
+<div class="request"><div><h3>ko-KR / 964</h3><b lang="ko">더 어두운 조명 원해</b><p>I want dimmer lights.</p><p class="sub">Dim the lights → <strong class="negative">Brighten the lights</strong></p></div>
+<div><h3>ko-KR / 1715</h3><b lang="ko">오십 퍼센트로 볼륨 낮춰줘</b><p>Lower the volume to 50%.</p><p class="sub">Volume down → <strong class="negative">Volume up</strong></p></div></div>
+<p class="caption">Examples from <a href="https://github.com/alexa/massive">Amazon MASSIVE 1.1</a>, adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. English glosses added. No audio or production user data.</p>
+</section>
+</main>
+<footer>Slice Audit · MiniLM intent classification on MASSIVE 1.1 · A controlled experiment on a fixed suite. Passing does not guarantee production safety.</footer>
+<script>
+const D=__PANEL__,langs=['English','German','Spanish','French','Hindi','Arabic','Japanese','Korean'];
+const $=id=>document.getElementById(id),N=x=>x.toLocaleString('en-US'),pct=x=>(100*x).toFixed(2)+'%',sum=a=>a.reduce((s,t)=>s+t,0);
+let row,path,iteration=3;
+D.rows.forEach(r=>$('pick').add(new Option('#'+String(r.id).padStart(2,'0')+'   ·   '+r.regime+'   /   '+r.focus,r.id)));
+function load(n,it){
+ row=D.rows[n];iteration=n===20?it:0;path=iteration===3?D.miss:row.path;
+ $('headline').textContent=row.net>0?'Accuracy went up.':row.net<0?'Accuracy fell.':'Accuracy held.';
+ $('pick').value=n;$('net').textContent=(row.net>0?'+':row.net<0?'−':'')+(100*Math.abs(row.net)).toFixed(2)+' pp';
+ $('net').className=row.net<0?'negative':row.net>0?'positive':'';$('accuracy').textContent=pct(D.base)+' → '+pct(D.base+row.net);
+ $('gained').textContent=N(row.gain);$('lost').textContent=N(row.loss);$('truth').textContent=row.truth==='block'?'Block':'Pass';$('truth').className=row.truth==='block'?'negative':'positive';
+ const rates=row.fail.map((v,i)=>v/D.sizes[i]),fail=rates.filter(x=>x>.05).length,worst=rates.indexOf(Math.max(...rates));
+ $('full').textContent=fail?fail+' of 8 over limit':'All 8 within limit';
+ const scale=Math.max(.08,Math.ceil(Math.max(...rates)*50)/50),pos=5/scale+'%';
+ $('threshold').style.left=pos;$('max').textContent=(scale*100).toFixed(0)+'%';$('bars').replaceChildren();
+ rates.forEach((r,i)=>{
+   const node=document.createElement('div');node.className='barrow'+(r>.05?' fail':'');
+   node.title=N(row.fail[i])+' losses out of '+N(D.sizes[i]);
+   node.innerHTML='<span>'+langs[i]+'</span><div class="track"><i class="threshold" style="left:'+pos+'"></i><i class="fill" style="width:'+100*r/scale+'%"></i></div><b class="value">'+pct(r)+'</b>';$('bars').append(node);
+ });
+ $('failnote').innerHTML='<b>'+langs[worst]+'</b> lost <b>'+row.fail[worst]+'</b> of its '+N(D.sizes[worst])+' previously correct predictions. The first blocking count for this language is '+(Math.floor(D.sizes[worst]/20)+1)+'.';
+ $('run3').hidden=n!==20;$('run3').setAttribute('aria-pressed',iteration===3);$('run0').setAttribute('aria-pressed',iteration===0);
+ $('step').max=path.steps.length;$('step').value=path.steps.length;replay();
+}
+function replay(){
+ const t=+$('step').value,stop=t===path.steps.length;
+ const frames=path.steps.slice(0,t),[kind,adds,hits,actions]=frames.at(-1);
+ const calls=sum(frames.map(f=>sum(f[1]))),newHits=sum(hits),idx=adds.findIndex(c=>c>0);
+ $('prev').disabled=t===1;$('next').disabled=stop;$('round').textContent='Batch '+t+' / '+path.steps.length;
+ $('portion').textContent=(100*calls/D.total).toFixed(1)+'% of eligible rows';$('requests').textContent=N(calls)+' of '+N(D.total)+' scored';
+ $('phase').textContent={screen:'Inspect low-confidence examples',pursue:'Check more '+langs[idx]+' examples',random:'Draw from the untested rows'}[kind];
+ $('detail').textContent=N(sum(adds))+' new checks found '+newHits+' more failures. '+(kind==='screen'?'These examples were targeted. The audit counts them without projecting a rate.':kind==='pursue'?'This language was closest to reaching its blocking count after the initial screen.':'Each unresolved language now gets a uniform sample without replacement.');
+ const error=stop&&path.decision!==row.truth,block=path.decision==='block';
+ $('decision').textContent=!stop?'Checking':error?'False release':block?'Block':'Pass';
+ $('decision').className='label'+(!stop?'':error||block?' bad':' ok');
+ let outcome='No decision yet. Advance one batch to continue.';
+ if(stop&&error)outcome='The random check found 7 failures in 512 Korean draws after counting 42 in the screen. That was enough to clear the language statistically. The full suite shows 104 failures.';
+ else if(stop&&block){
+   const counts=langs.map((_,g)=>sum(frames.map(f=>f[2][g]))),g=counts.findIndex((x,i)=>x*20>D.sizes[i]);
+   outcome=g>=0?'The audit directly observed '+counts[g]+' failures in '+langs[g]+'. Even perfect results on every remaining request cannot change the block.':'A random sample crossed the statistical blocking boundary. The full suite agrees.';
+ }else if(stop)outcome='All eight languages cleared the audit. The full suite agrees with this decision.';
+ $('explain').textContent=outcome;
+}
+$('step').oninput=replay;$('prev').onclick=()=>{$('step').stepDown();replay()};$('next').onclick=()=>{$('step').stepUp();replay()};
+$('run0').onclick=()=>load(row.id,0);$('run3').onclick=()=>load(20,3);
+$('pick').onchange=()=>load(+$('pick').value,0);$('miss').onclick=()=>load(20,3);$('quick').onclick=()=>load(45,0);$('slow').onclick=()=>load(8,0);load(20,3);
+</script></body></html>

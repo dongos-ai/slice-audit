@@ -1,0 +1,7 @@
+# Two pre-specified follow-ups after the primary result
+
+Recorded locally on 2026-12-19 before fitting the additional parents. These are robustness analyses motivated by the measured miss on update 20 and the fact that the main candidates share a reference.
+
+**Reference sensitivity.** Train four additional reference classifiers with seeds 80032–80035, changing classifier initialization, example order and dropout while retaining the same pretrained encoder and partition. Reuse the 64 update configurations for each with independent seeds offset by 2,000 times the parent index. No retuning of the screen or risk boundaries. Compare focused and uniform for 32 fresh audit permutations per update, with a separate seed range per panel. Report each parent's difference in eligible fraction separately. Shared data and pretraining mean these remain conditional on this one task. Do not pool the new runs with the original confidence interval.
+
+**A zero statistical error alternative.** On the original 64 candidates, rank each group's reference-correct items in the same low-margin order. Interleave one item per group in rounds and submit batches of 128. Block only on a deterministic count of failures in a locale. Otherwise complete the full reference-correct population before clearing. Verify agreement on every decision. Compare average queries overall and on good and bad updates separately, including the one the statistical gate missed. No timing claim will be made for this variant.
