@@ -1,0 +1,17 @@
+{
+  "traces/dclm-baseline-top-10p.tar.gz": {
+    "sha256": "4c5f1f69e6ea93dddb362b5e3e0fbb6c4000a001ce5a026c133c57911f66953d",
+    "size": 4635051501,
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/models/dclm-baseline-top-10p.tar.gz"
+  },
+  "traces/dolma1.7-no-reddit.tar.gz": {
+    "sha256": "23ce98f88d27d29fb5a927a9383789b5009ecbab26c1703076a5258994d8f806",
+    "size": 4904813774,
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/models/dolma1.7-no-reddit.tar.gz"
+  },
+  "traces/falcon-with-cc.tar.gz": {
+    "sha256": "b1617cc78651e22606c793f940733214923fe5ac159a34b95ac8765c964ba6c3",
+    "size": 4889532627,
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/models/falcon-with-cc.tar.gz"
+  }
+}
