@@ -1,0 +1,17 @@
+{
+  "traces/dolma1.7-no-code.tar.gz": {
+    "sha256": "13195cb304870dd9f7d8afe369562ff2f82aa515db19312c73a33ffe08a381a2",
+    "size": 4888566199,
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/models/dolma1.7-no-code.tar.gz"
+  },
+  "traces/falcon.tar.gz": {
+    "sha256": "633750cd279d5027bf50d0e0b51e4cd56c8395707c8416ca4b89d9fe1c4f4b22",
+    "size": 4870160904,
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/models/falcon.tar.gz"
+  },
+  "traces/fineweb-pro.tar.gz": {
+    "sha256": "da824026431e243b7b5ed27233cab8ab17e0702ae9fb588e669b43c1c38c0c71",
+    "size": 4945554599,
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/models/fineweb-pro.tar.gz"
+  }
+}
