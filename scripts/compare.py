@@ -60,8 +60,8 @@ def verify(a, b, profile="full"):
                 if set(x.files) != set(y.files):
                     raise AssertionError(f"{name} schema changed")
                 for k in x.files:
-                    l, r = x[k], y[k]
-                    if l.dtype != r.dtype or not np.array_equal(l, r):
+                    original, rerun = x[k], y[k]
+                    if original.dtype != rerun.dtype or not np.array_equal(original, rerun):
                         raise AssertionError(f"changed predictions, labels or risks: {name} {k}")
                 print(name, "identical arrays", len(x.files))
 
