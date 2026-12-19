@@ -1,0 +1,42 @@
+{
+  "upstream/step100000/pytorch_model.bin": {
+    "sha256": "ced5e41d87bf847058ee594e51f5d55f0b81bcae713cf167737382caee911ac2",
+    "size": 5684793945,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/668bcb3f3a13a908d6c5e21566fa2bdc2d9c8c65/pytorch_model.bin"
+  },
+  "upstream/step120000/pytorch_model.bin": {
+    "sha256": "bc60e747ca62be6b75ea48ce9e7183656d1d305d32eed563d93e85776957192f",
+    "size": 5684793945,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/6da387d5fb726c1f7d32994a02dd2620579e5a00/pytorch_model.bin"
+  },
+  "upstream/step138000/pytorch_model.bin": {
+    "sha256": "2345c89ebc7667c7aa14777f8c31f71a036eeb6152cf41cada2b52675bf3018e",
+    "size": 5550545787,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/2785278d6c255defd33bcb64cb99bd53a49d8765/pytorch_model.bin"
+  },
+  "upstream/step139000/pytorch_model.bin": {
+    "sha256": "1d5f585301d6bec5ae148477ac4293b921b57bcbbaa19942d3caa3a9dfe258eb",
+    "size": 5550545787,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/6e0fa755aea540e9bfa7f912b2717d280328ec0f/pytorch_model.bin"
+  },
+  "upstream/step140000/pytorch_model.bin": {
+    "sha256": "2d90a9aea3a9b20fbfdc3d734a97fb60bfa837d276d4d889ea534bf8064339b3",
+    "size": 5684793945,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/d814d45ed5af3c344405cb7909f6a03dd19787f8/pytorch_model.bin"
+  },
+  "upstream/step141000/pytorch_model.bin": {
+    "sha256": "82ecf5a84fb037a4a75c2ed3b6e97d4e50cfa227dc9acfe59d0991b4d02f7eb3",
+    "size": 5550545787,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/1dc9025e04009244259f2b588c695684c77aade3/pytorch_model.bin"
+  },
+  "upstream/step142000/pytorch_model.bin": {
+    "sha256": "4b27debac368a8322bdb18c486a79ccfc442f56b9a8ac5b6dc06b34a9830eb6e",
+    "size": 5550545787,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/c040f766b2a7d1e38c9f0f54b07ec669a5bd9f9d/pytorch_model.bin"
+  },
+  "upstream/step143000/pytorch_model.bin": {
+    "sha256": "a294bfcf6ff2c091091d04489a3f1c233b4106d74201e152a01f492d24e6fbaf",
+    "size": 5550545787,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/dbe7ae300a54abcdc475a33907b3dff81d25709f/pytorch_model.bin"
+  }
+}
