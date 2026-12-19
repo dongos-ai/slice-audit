@@ -37,7 +37,7 @@ def full(sets, wrong):
     return BLOCK if any(int(wrong[idx].sum()) > len(idx) // 20 for idx in sets) else SHIP
 
 
-def audit(sets, risk, ask, seed, *, prefix=128, extra=512, trigger=0.30, focus=True, detail=False):
+def audit(sets, risk, ask, seed, *, prefix=128, extra=512, trigger=0.30, focus=True, detail=False, targets=None):
     """ask(indices) supplies candidate error bits. Prices all calls, including the probe.
 
     There is no access to unseen candidate outputs. Each stratum must be a disjoint
@@ -50,7 +50,10 @@ def audit(sets, risk, ask, seed, *, prefix=128, extra=512, trigger=0.30, focus=T
     if prefix and (np.ndim(risk) != 1 or not np.isfinite(risk).all()):
         raise ValueError("risk must be finite")
     groups = len(sets)
-    target = [len(rows) // 20 + 1 for rows in sets]
+    target = [len(rows) // 20 + 1 for rows in sets] if targets is None else list(targets)
+    if len(target)!=groups or any(not isinstance(k,(int,np.integer)) or not 1<=k<=len(s)
+                                  for s,k in zip(sets,target)):
+        raise ValueError("invalid failure count")
     order = [idx[np.argsort(-risk[idx], kind="stable")] if prefix else idx for idx in sets]
     calls = rounds = 0
     logs = []

@@ -1,0 +1,242 @@
+{
+  "ARC-Challenge/test-00000-of-00001.parquet": {
+    "sha256": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+    "size": 203808,
+    "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/test-00000-of-00001.parquet"
+  },
+  "ARC-Challenge/validation-00000-of-00001.parquet": {
+    "sha256": "395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05",
+    "size": 55743,
+    "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge/validation-00000-of-00001.parquet"
+  },
+  "ARC-Easy/test-00000-of-00001.parquet": {
+    "sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177",
+    "size": 346257,
+    "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Easy/test-00000-of-00001.parquet"
+  },
+  "ARC-Easy/validation-00000-of-00001.parquet": {
+    "sha256": "ed890ff1e4cef7a7140d3a30dcea3ed2c9d467c6458f447ad9ef0176d8dcbb74",
+    "size": 86080,
+    "url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Easy/validation-00000-of-00001.parquet"
+  },
+  "step100000/config.json": {
+    "sha256": "fe1a9b9550935517588c98f89df24db7d7eadf4c4a00dd32e127a2d4585e9827",
+    "size": 571,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/668bcb3f3a13a908d6c5e21566fa2bdc2d9c8c65/config.json"
+  },
+  "step100000/model.safetensors": {
+    "sha256": "ab496f1c3fd79e3c749a9d5414136a2c8e4224f94eecb261970315cdb0f813fe",
+    "size": 5684693096,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/668bcb3f3a13a908d6c5e21566fa2bdc2d9c8c65/model.safetensors"
+  },
+  "step100000/special_tokens_map.json": {
+    "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+    "size": 99,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/668bcb3f3a13a908d6c5e21566fa2bdc2d9c8c65/special_tokens_map.json"
+  },
+  "step100000/tokenizer.json": {
+    "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+    "size": 2113710,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/668bcb3f3a13a908d6c5e21566fa2bdc2d9c8c65/tokenizer.json"
+  },
+  "step100000/tokenizer_config.json": {
+    "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f",
+    "size": 396,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/668bcb3f3a13a908d6c5e21566fa2bdc2d9c8c65/tokenizer_config.json"
+  },
+  "step120000/config.json": {
+    "sha256": "fe1a9b9550935517588c98f89df24db7d7eadf4c4a00dd32e127a2d4585e9827",
+    "size": 571,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/6da387d5fb726c1f7d32994a02dd2620579e5a00/config.json"
+  },
+  "step120000/model.safetensors": {
+    "sha256": "ab496f1c3fd79e3c749a9d5414136a2c8e4224f94eecb261970315cdb0f813fe",
+    "size": 5684693096,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/6da387d5fb726c1f7d32994a02dd2620579e5a00/model.safetensors"
+  },
+  "step120000/special_tokens_map.json": {
+    "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+    "size": 99,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/6da387d5fb726c1f7d32994a02dd2620579e5a00/special_tokens_map.json"
+  },
+  "step120000/tokenizer.json": {
+    "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+    "size": 2113710,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/6da387d5fb726c1f7d32994a02dd2620579e5a00/tokenizer.json"
+  },
+  "step120000/tokenizer_config.json": {
+    "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f",
+    "size": 396,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/6da387d5fb726c1f7d32994a02dd2620579e5a00/tokenizer_config.json"
+  },
+  "step138000/config.json": {
+    "sha256": "fe1a9b9550935517588c98f89df24db7d7eadf4c4a00dd32e127a2d4585e9827",
+    "size": 571,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/2785278d6c255defd33bcb64cb99bd53a49d8765/config.json"
+  },
+  "step138000/model.safetensors": {
+    "sha256": "bfae5805e9d51b810f9e5f42cb31f747d0cc62a1ec7f78c56569580d0abd6d08",
+    "size": 5550463728,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/2785278d6c255defd33bcb64cb99bd53a49d8765/model.safetensors"
+  },
+  "step138000/special_tokens_map.json": {
+    "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+    "size": 99,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/2785278d6c255defd33bcb64cb99bd53a49d8765/special_tokens_map.json"
+  },
+  "step138000/tokenizer.json": {
+    "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+    "size": 2113710,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/2785278d6c255defd33bcb64cb99bd53a49d8765/tokenizer.json"
+  },
+  "step138000/tokenizer_config.json": {
+    "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f",
+    "size": 396,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/2785278d6c255defd33bcb64cb99bd53a49d8765/tokenizer_config.json"
+  },
+  "step139000/config.json": {
+    "sha256": "fe1a9b9550935517588c98f89df24db7d7eadf4c4a00dd32e127a2d4585e9827",
+    "size": 571,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/6e0fa755aea540e9bfa7f912b2717d280328ec0f/config.json"
+  },
+  "step139000/model.safetensors": {
+    "sha256": "1003bd93d80afd7170930d0ab80912ac927938f56d8835c734e6f4723afdd51d",
+    "size": 5550463728,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/6e0fa755aea540e9bfa7f912b2717d280328ec0f/model.safetensors"
+  },
+  "step139000/special_tokens_map.json": {
+    "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+    "size": 99,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/6e0fa755aea540e9bfa7f912b2717d280328ec0f/special_tokens_map.json"
+  },
+  "step139000/tokenizer.json": {
+    "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+    "size": 2113710,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/6e0fa755aea540e9bfa7f912b2717d280328ec0f/tokenizer.json"
+  },
+  "step139000/tokenizer_config.json": {
+    "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f",
+    "size": 396,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/6e0fa755aea540e9bfa7f912b2717d280328ec0f/tokenizer_config.json"
+  },
+  "step140000/config.json": {
+    "sha256": "fe1a9b9550935517588c98f89df24db7d7eadf4c4a00dd32e127a2d4585e9827",
+    "size": 571,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/d814d45ed5af3c344405cb7909f6a03dd19787f8/config.json"
+  },
+  "step140000/model.safetensors": {
+    "sha256": "ab496f1c3fd79e3c749a9d5414136a2c8e4224f94eecb261970315cdb0f813fe",
+    "size": 5684693096,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/d814d45ed5af3c344405cb7909f6a03dd19787f8/model.safetensors"
+  },
+  "step140000/special_tokens_map.json": {
+    "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+    "size": 99,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/d814d45ed5af3c344405cb7909f6a03dd19787f8/special_tokens_map.json"
+  },
+  "step140000/tokenizer.json": {
+    "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+    "size": 2113710,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/d814d45ed5af3c344405cb7909f6a03dd19787f8/tokenizer.json"
+  },
+  "step140000/tokenizer_config.json": {
+    "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f",
+    "size": 396,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/d814d45ed5af3c344405cb7909f6a03dd19787f8/tokenizer_config.json"
+  },
+  "step141000/config.json": {
+    "sha256": "fe1a9b9550935517588c98f89df24db7d7eadf4c4a00dd32e127a2d4585e9827",
+    "size": 571,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/1dc9025e04009244259f2b588c695684c77aade3/config.json"
+  },
+  "step141000/model.safetensors": {
+    "sha256": "6da48b69f4ebf299b1676bfe7e3c427fb51c2a884e71e5af62cd88dc00d5560b",
+    "size": 5550463728,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/1dc9025e04009244259f2b588c695684c77aade3/model.safetensors"
+  },
+  "step141000/special_tokens_map.json": {
+    "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+    "size": 99,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/1dc9025e04009244259f2b588c695684c77aade3/special_tokens_map.json"
+  },
+  "step141000/tokenizer.json": {
+    "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+    "size": 2113710,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/1dc9025e04009244259f2b588c695684c77aade3/tokenizer.json"
+  },
+  "step141000/tokenizer_config.json": {
+    "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f",
+    "size": 396,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/1dc9025e04009244259f2b588c695684c77aade3/tokenizer_config.json"
+  },
+  "step142000/config.json": {
+    "sha256": "fe1a9b9550935517588c98f89df24db7d7eadf4c4a00dd32e127a2d4585e9827",
+    "size": 571,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/c040f766b2a7d1e38c9f0f54b07ec669a5bd9f9d/config.json"
+  },
+  "step142000/model.safetensors": {
+    "sha256": "31ac655fd963a5983d2a1332145904887259c7619d7c7e54035d64b0b64ae1fc",
+    "size": 5550463728,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/c040f766b2a7d1e38c9f0f54b07ec669a5bd9f9d/model.safetensors"
+  },
+  "step142000/special_tokens_map.json": {
+    "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+    "size": 99,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/c040f766b2a7d1e38c9f0f54b07ec669a5bd9f9d/special_tokens_map.json"
+  },
+  "step142000/tokenizer.json": {
+    "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+    "size": 2113710,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/c040f766b2a7d1e38c9f0f54b07ec669a5bd9f9d/tokenizer.json"
+  },
+  "step142000/tokenizer_config.json": {
+    "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f",
+    "size": 396,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/c040f766b2a7d1e38c9f0f54b07ec669a5bd9f9d/tokenizer_config.json"
+  },
+  "step143000/config.json": {
+    "sha256": "fe1a9b9550935517588c98f89df24db7d7eadf4c4a00dd32e127a2d4585e9827",
+    "size": 571,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/dbe7ae300a54abcdc475a33907b3dff81d25709f/config.json"
+  },
+  "step143000/model.safetensors": {
+    "sha256": "462f2b960062159c3779eb1cfe5829783ea72da66b020bcbabf86bc6dd33063c",
+    "size": 5550463728,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/dbe7ae300a54abcdc475a33907b3dff81d25709f/model.safetensors"
+  },
+  "step143000/special_tokens_map.json": {
+    "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad",
+    "size": 99,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/dbe7ae300a54abcdc475a33907b3dff81d25709f/special_tokens_map.json"
+  },
+  "step143000/tokenizer.json": {
+    "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624",
+    "size": 2113710,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/dbe7ae300a54abcdc475a33907b3dff81d25709f/tokenizer.json"
+  },
+  "step143000/tokenizer_config.json": {
+    "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f",
+    "size": 396,
+    "url": "https://huggingface.co/EleutherAI/pythia-2.8b/resolve/dbe7ae300a54abcdc475a33907b3dff81d25709f/tokenizer_config.json"
+  },
+  "traces/c4.tar.gz": {
+    "sha256": "791e5a82f0091bb4ddd0111bf677df30cde5f29b9111152ce4164777e263569c",
+    "size": 4886124480,
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/models/c4.tar.gz"
+  },
+  "traces/dclm-baseline.tar.gz": {
+    "sha256": "772d4cf75f058820e01809e1221cb7b710665a742309f8e66c70c072b7fcd87e",
+    "size": 5117565111,
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/models/dclm-baseline.tar.gz"
+  },
+  "traces/dolma1.7.tar.gz": {
+    "sha256": "7f75b7b63a886e5f0ba1b489de70b455c917b7572c468a20ec54438e597e813e",
+    "size": 4892710078,
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/models/dolma1.7.tar.gz"
+  },
+  "traces/fineweb-edu.tar.gz": {
+    "sha256": "abddd11746d14f4c1d16bb537a04d5b5a3ef6d43271665fd9dcc0e50a7b401b7",
+    "size": 4882430652,
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/models/fineweb-edu.tar.gz"
+  }
+}
