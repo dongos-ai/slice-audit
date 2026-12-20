@@ -1,0 +1,58 @@
+{
+  "rep": 1,
+  "policy": "census",
+  "questions": 21288,
+  "choices": 85128,
+  "submissions": 6,
+  "loads": 6,
+  "reused": 0,
+  "unused": 0,
+  "decisions": "ship ship ship ship ship",
+  "started": "2026-12-20T17:55:07.823784+00:00",
+  "finished": "2026-12-20T18:06:48.715600+00:00",
+  "elapsed_s": 700.8918972000001,
+  "load_s": [
+    4.674019699999917,
+    4.660695999999916,
+    4.63777729999947,
+    4.6589411000004475,
+    4.619068700000753,
+    4.661506599999484
+  ],
+  "peak_bytes": 5806788608,
+  "host_peak_kib": 3824232,
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.8.0+cu128",
+  "numpy": "2.2.6",
+  "loaded": [
+    [
+      138000,
+      "d89d954583c3b106a5f32cd5737de73bd70f409f41a8d9c21c6f891648ea8a0f"
+    ],
+    [
+      139000,
+      "468b2d7003785b1a755a7904c426630f5590810b83afaaa04322ce48ea76db72"
+    ],
+    [
+      140000,
+      "c648ff1ef617de070528201a7dfcc3f5000f4a6c5e797b159d12f7cd46a700fd"
+    ],
+    [
+      141000,
+      "ba69d152feddfe5fb549c585ecae87afc9e654d16029644f420ba1bf44b31358"
+    ],
+    [
+      142000,
+      "1b0f49d2d48974e3c9b7b0a19d27b3bd55224f814d427afe36b989be307232ff"
+    ],
+    [
+      143000,
+      "275d7131ac80a92254db7d06f4eca28243c767fdf04b04ea6704a4d9eada2aa8"
+    ]
+  ],
+  "cuda": "12.8",
+  "transformers": "4.57.1",
+  "lm_eval": "0.4.13",
+  "identity": "151020aa70687b2411efdd6e21bd75087ac0091e59d7d20f7e22a27d3f93c4f7",
+  "transcript_sha256": "7b43d093037c9d64f66bc7408f019d284d5863f6e3a12179968c2654aedfa7ea"
+}
