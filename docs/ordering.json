@@ -1,0 +1,17 @@
+{
+  "traces/dclm-baseline-top-fw-10p.tar.gz": {
+    "sha256": "37a7e51e39029b0c5bf7b2d388a476738ca67d4c6d5b2f132108d78e69a79d6e",
+    "size": 5265369246,
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/models/dclm-baseline-top-fw-10p.tar.gz"
+  },
+  "traces/dolma1.7-no-flan.tar.gz": {
+    "sha256": "cc04032cdc1dfc0adafc7498269887cd23b459e722b4f86b42f46cb9c8f608c9",
+    "size": 4886924293,
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/models/dolma1.7-no-flan.tar.gz"
+  },
+  "traces/falcon-with-cc-top-tulu-10p.tar.gz": {
+    "sha256": "bcc4c446a4362092bd9eac3fd1956fb861349567fcc2dc77cf56c77ae6d91170",
+    "size": 4865776935,
+    "url": "https://huggingface.co/datasets/allenai/DataDecide-eval-instances/resolve/23f3b2e186ca6c39026e3efa00e4af397680c075/models/falcon-with-cc-top-tulu-10p.tar.gz"
+  }
+}
