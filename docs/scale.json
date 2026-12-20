@@ -1,0 +1,162 @@
+{
+  "70m": {
+    "revision": "de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852",
+    "files": {
+      "config.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-70m/resolve/de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852/config.json",
+        "size": 567,
+        "sha256": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43"
+      },
+      "model.safetensors": {
+        "url": "https://huggingface.co/EleutherAI/pythia-70m/resolve/de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852/model.safetensors",
+        "size": 281715176,
+        "sha256": "737de0ce1e32a9559925b452921cdea0b12d3932133b6b0b70b61a351b9f6272"
+      },
+      "special_tokens_map.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-70m/resolve/de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852/special_tokens_map.json",
+        "size": 99,
+        "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad"
+      },
+      "tokenizer.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-70m/resolve/de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852/tokenizer.json",
+        "size": 2113710,
+        "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624"
+      },
+      "tokenizer_config.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-70m/resolve/de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852/tokenizer_config.json",
+        "size": 396,
+        "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+      }
+    }
+  },
+  "160m": {
+    "revision": "b56d9bee36300031aeea723b73c4d62ac7fa71a2",
+    "files": {
+      "config.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-160m/resolve/b56d9bee36300031aeea723b73c4d62ac7fa71a2/config.json",
+        "size": 569,
+        "sha256": "76eb275107220e450d31258f792a2efcbee109d8b62ae0088260057dec06362f"
+      },
+      "model.safetensors": {
+        "url": "https://huggingface.co/EleutherAI/pythia-160m/resolve/b56d9bee36300031aeea723b73c4d62ac7fa71a2/model.safetensors",
+        "size": 649308728,
+        "sha256": "d829d1a5cf66032491679d64c5b18e85b82d37833a99c346905668b8553084d5"
+      },
+      "special_tokens_map.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-160m/resolve/b56d9bee36300031aeea723b73c4d62ac7fa71a2/special_tokens_map.json",
+        "size": 99,
+        "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad"
+      },
+      "tokenizer.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-160m/resolve/b56d9bee36300031aeea723b73c4d62ac7fa71a2/tokenizer.json",
+        "size": 2113710,
+        "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624"
+      },
+      "tokenizer_config.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-160m/resolve/b56d9bee36300031aeea723b73c4d62ac7fa71a2/tokenizer_config.json",
+        "size": 396,
+        "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+      }
+    }
+  },
+  "410m": {
+    "revision": "bba6a464f54bbf08fc174cfb351d9794d58af21d",
+    "files": {
+      "config.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-410m/resolve/bba6a464f54bbf08fc174cfb351d9794d58af21d/config.json",
+        "size": 570,
+        "sha256": "d4c11e84a59c8af4d88446bba53b718f7aef740daa070ded08fd6a9a3aca4fc6"
+      },
+      "model.safetensors": {
+        "url": "https://huggingface.co/EleutherAI/pythia-410m/resolve/bba6a464f54bbf08fc174cfb351d9794d58af21d/model.safetensors",
+        "size": 1621370224,
+        "sha256": "1c88b0bf18293fae0e09c1d978b14b1adb08cb6a83154463133982fe460fcea4"
+      },
+      "special_tokens_map.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-410m/resolve/bba6a464f54bbf08fc174cfb351d9794d58af21d/special_tokens_map.json",
+        "size": 99,
+        "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad"
+      },
+      "tokenizer.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-410m/resolve/bba6a464f54bbf08fc174cfb351d9794d58af21d/tokenizer.json",
+        "size": 2113710,
+        "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624"
+      },
+      "tokenizer_config.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-410m/resolve/bba6a464f54bbf08fc174cfb351d9794d58af21d/tokenizer_config.json",
+        "size": 396,
+        "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+      }
+    }
+  },
+  "1b": {
+    "revision": "c0fea4b917615c60370c0aeb76877f18fef30ab3",
+    "files": {
+      "config.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-1b/resolve/c0fea4b917615c60370c0aeb76877f18fef30ab3/config.json",
+        "size": 569,
+        "sha256": "302d6702a29de1039066e41404877fb8c53b7ddc82e88f9aba277f230086cfe0"
+      },
+      "model.safetensors": {
+        "url": "https://huggingface.co/EleutherAI/pythia-1b/resolve/c0fea4b917615c60370c0aeb76877f18fef30ab3/model.safetensors",
+        "size": 4047149576,
+        "sha256": "53edd414f39552e632e37f2b8e8c29baf59e36a7a6cf8d8aafd2e13c22989cd7"
+      },
+      "special_tokens_map.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-1b/resolve/c0fea4b917615c60370c0aeb76877f18fef30ab3/special_tokens_map.json",
+        "size": 99,
+        "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad"
+      },
+      "tokenizer.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-1b/resolve/c0fea4b917615c60370c0aeb76877f18fef30ab3/tokenizer.json",
+        "size": 2113710,
+        "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624"
+      },
+      "tokenizer_config.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-1b/resolve/c0fea4b917615c60370c0aeb76877f18fef30ab3/tokenizer_config.json",
+        "size": 396,
+        "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+      }
+    }
+  },
+  "1.4b": {
+    "revision": "9cc5c8c8148a4e0115d9e29c6b4f21124cfe748a",
+    "files": {
+      "config.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-1.4b/resolve/9cc5c8c8148a4e0115d9e29c6b4f21124cfe748a/config.json",
+        "size": 570,
+        "sha256": "6ea552aa42b7437f019ccdd30b7c9b83a32dccb5170ce31b9ddbe94d00f4671c"
+      },
+      "model-00001-of-00002.safetensors": {
+        "url": "https://huggingface.co/EleutherAI/pythia-1.4b/resolve/9cc5c8c8148a4e0115d9e29c6b4f21124cfe748a/model-00001-of-00002.safetensors",
+        "size": 4987196512,
+        "sha256": "2066abb3d75f8938ecac701b0982ed24fdbabaa3924967b583affa8fafdc62eb"
+      },
+      "model-00002-of-00002.safetensors": {
+        "url": "https://huggingface.co/EleutherAI/pythia-1.4b/resolve/9cc5c8c8148a4e0115d9e29c6b4f21124cfe748a/model-00002-of-00002.safetensors",
+        "size": 671429088,
+        "sha256": "d18df8a16798bb6d069c665c79a7589d3434b33fe2f18bf2637cbe2b35690565"
+      },
+      "model.safetensors.index.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-1.4b/resolve/9cc5c8c8148a4e0115d9e29c6b4f21124cfe748a/model.safetensors.index.json",
+        "size": 25565,
+        "sha256": "12fc280b890940fc91939fae98670cba3f21f17a4ac63cbb47bfafaab259bc07"
+      },
+      "special_tokens_map.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-1.4b/resolve/9cc5c8c8148a4e0115d9e29c6b4f21124cfe748a/special_tokens_map.json",
+        "size": 99,
+        "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad"
+      },
+      "tokenizer.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-1.4b/resolve/9cc5c8c8148a4e0115d9e29c6b4f21124cfe748a/tokenizer.json",
+        "size": 2113710,
+        "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624"
+      },
+      "tokenizer_config.json": {
+        "url": "https://huggingface.co/EleutherAI/pythia-1.4b/resolve/9cc5c8c8148a4e0115d9e29c6b4f21124cfe748a/tokenizer_config.json",
+        "size": 396,
+        "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+      }
+    }
+  }
+}
