@@ -1,5 +1,18 @@
 # Inputs and attribution
 
+## What the offline checks use
+
+| Source | Included records |
+|---|---|
+| [Allen Institute for AI · DataDecide](TRAJECTORIES.md#data-and-model-provenance) | The [checkpoint responses](../results/checkpoints/) and the `chain_inputs`, `decision_inputs`, `peak_inputs`, `ordering_inputs` and [shift_inputs](../results/shift_inputs/) directories contain aligned correctness bits, steps, task sizes, names and identity digests. The [smaller-model study](SHIFT.md) adds 208 histories. The [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/) attribution covers these reductions and the tables built from them. |
+| [Allen Institute for AI · ARC](ARC.md#sources-and-rights) | The ARC-derived labels, choice metadata and score records in `arc`, `arc-attempt`, `arc-chain`, `replica`, `scale` and retained diagnostics share the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) notice. The [size comparison](SCALE.md) scores the same questions on five smaller Pythia models. |
+| [Amazon · MASSIVE](#multilingual-intent-classification) | Eight locales, intent labels, IDs, class predictions, margins and selected examples. See the [array layout](#public-panel-layout) and CC BY 4.0 credit below. |
+| [Kensho · WILD](#transfer-and-sensitivity) | Aggregate model comparisons, including accuracy and token totals. [CSV](../results/transfer.csv) · [Summary](../results/transfer.json) |
+
+No model checkpoints are bundled. To test whether eight Pythia files represented different numerical states, the [identity check](IDENTITY.md) records [one bias value per original revision](../results/identity/witness.json), together with offsets and tensor hashes. The check compares the same coordinate across all eight revisions.
+
+## Multilingual intent classification
+
 [Amazon MASSIVE 1.1](https://huggingface.co/datasets/AmazonScience/massive) supplies multilingual intent labels. [FitzGerald et al.](https://arxiv.org/abs/2204.08582) describe the corpus and [MASSIVE's source project](https://github.com/alexa/massive) documents the upstream release. Copyright Amazon.com, Inc. or its affiliates. The dataset is based on [SLURP](https://aclanthology.org/2020.emnlp-main.588/) and is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preserve this attribution with the derived panel, labels and illustrative examples. Changes here select eight locales, remove cross-split duplicates and add derived classifications, scores and statistics. The original archive is not bundled.
 
 [Multilingual MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) is a pretrained sentence transformer from the sentence-transformers project, model-card license [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Model revision `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`. The scripts retrieve safetensors and tokenizer files, check exact digests and disable remote model code. Local runs modify the last transformer block and add a classifier. No upstream or trained weights ship in the repository.

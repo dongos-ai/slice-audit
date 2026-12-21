@@ -85,6 +85,6 @@ python -B -S verify_all.py --exact --jobs 4
 
 [Study guide](docs/STUDIES.md) · [Prior work](docs/RELATED.md) · [Technical questions](docs/DEFENSE.md) · [Independent implementation challenge](review/README.md)
 
-AI2 trained the DataDecide checkpoints and supplied the item-level responses. See [DataDecide](docs/TRAJECTORIES.md#data-and-model-provenance), [ARC](docs/ARC.md#sources-and-rights) and [MASSIVE](docs/DATA.md) for attribution and transformations. The project includes derived records. Model weights stay outside the repository.
+AI2 trained the DataDecide models and published the item-level responses. The [data inventory](docs/DATA.md) describes the [DataDecide](docs/TRAJECTORIES.md#data-and-model-provenance), [ARC](docs/ARC.md#sources-and-rights) and [MASSIVE](docs/DATA.md#public-panel-layout) records and the [Kensho WILD summaries](docs/DATA.md#transfer-and-sensitivity). No model checkpoints ship here.
 
 Codex generated and ran the implementation and analysis at the owner’s request. Protocols have local records only. The owner exercise remains open. No external review or production deployment is claimed.
