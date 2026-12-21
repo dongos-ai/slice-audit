@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" role="img" aria-labelledby="h d">
+<title id="h">Retain the order within each group and change the group positions</title>
+<desc id="d">Left, a constructed coverage change. Right, the paid saving per partition on the incumbent panel. Bars are descriptive whole-run intervals.</desc>
+<rect width="1120" height="440" fill="#f6f7f3"/>
+<g fill="#112b2a" font-family="Arial,Helvetica,sans-serif">
+<text x="28" y="39" text-anchor="start" font-weight="700" font-size="26" fill="#112b2a">First 256 planned positions</text>
+<text x="28" y="70" text-anchor="start" font-weight="400" font-size="18" fill="#45625d">Constructed example  ·  count by group</text>
+<path d="M536 22V415" fill="none" stroke="#c5d4ce" stroke-width="1"/>
+<text x="28" y="109" text-anchor="start" font-weight="700" font-size="19" fill="#112b2a">Reuse the full order</text>
+<text x="508" y="109" text-anchor="end" font-weight="700" font-size="18" fill="#a44019">Group 3  ·  1 slots</text>
+<path d="M28 217H508" fill="none" stroke="#c5d4ce" stroke-width="1"/>
+<rect x="30" y="172.000" width="11" height="45.000" fill="#799591"/>
+<rect x="45" y="184.857" width="11" height="32.143" fill="#799591"/>
+<rect x="60" y="184.857" width="11" height="32.143" fill="#799591"/>
+<rect x="75" y="210.571" width="11" height="6.429" fill="#a44019"/>
+<rect x="90" y="165.571" width="11" height="51.429" fill="#799591"/>
+<rect x="105" y="152.714" width="11" height="64.286" fill="#799591"/>
+<rect x="120" y="152.714" width="11" height="64.286" fill="#799591"/>
+<rect x="135" y="159.143" width="11" height="57.857" fill="#799591"/>
+<rect x="150" y="184.857" width="11" height="32.143" fill="#799591"/>
+<rect x="165" y="133.429" width="11" height="83.571" fill="#799591"/>
+<rect x="180" y="172.000" width="11" height="45.000" fill="#799591"/>
+<rect x="195" y="178.429" width="11" height="38.571" fill="#799591"/>
+<rect x="210" y="146.286" width="11" height="70.714" fill="#799591"/>
+<rect x="225" y="191.286" width="11" height="25.714" fill="#799591"/>
+<rect x="240" y="165.571" width="11" height="51.429" fill="#799591"/>
+<rect x="255" y="165.571" width="11" height="51.429" fill="#799591"/>
+<rect x="270" y="172.000" width="11" height="45.000" fill="#799591"/>
+<rect x="285" y="184.857" width="11" height="32.143" fill="#799591"/>
+<rect x="300" y="165.571" width="11" height="51.429" fill="#799591"/>
+<rect x="315" y="197.714" width="11" height="19.286" fill="#799591"/>
+<rect x="330" y="172.000" width="11" height="45.000" fill="#799591"/>
+<rect x="345" y="146.286" width="11" height="70.714" fill="#799591"/>
+<rect x="360" y="165.571" width="11" height="51.429" fill="#799591"/>
+<rect x="375" y="191.286" width="11" height="25.714" fill="#799591"/>
+<rect x="390" y="139.857" width="11" height="77.143" fill="#799591"/>
+<rect x="405" y="139.857" width="11" height="77.143" fill="#799591"/>
+<rect x="420" y="127.000" width="11" height="90.000" fill="#799591"/>
+<rect x="435" y="165.571" width="11" height="51.429" fill="#799591"/>
+<rect x="450" y="159.143" width="11" height="57.857" fill="#799591"/>
+<rect x="465" y="178.429" width="11" height="38.571" fill="#799591"/>
+<rect x="480" y="127.000" width="11" height="90.000" fill="#799591"/>
+<rect x="495" y="146.286" width="11" height="70.714" fill="#799591"/>
+<text x="28" y="267" text-anchor="start" font-weight="700" font-size="19" fill="#112b2a">Refresh group positions</text>
+<text x="508" y="267" text-anchor="end" font-weight="700" font-size="18" fill="#a44019">Group 3  ·  12 slots</text>
+<path d="M28 375H508" fill="none" stroke="#c5d4ce" stroke-width="1"/>
+<rect x="30" y="323.571" width="11" height="51.429" fill="#08765e"/>
+<rect x="45" y="342.857" width="11" height="32.143" fill="#08765e"/>
+<rect x="60" y="323.571" width="11" height="51.429" fill="#08765e"/>
+<rect x="75" y="297.857" width="11" height="77.143" fill="#a44019"/>
+<rect x="90" y="323.571" width="11" height="51.429" fill="#08765e"/>
+<rect x="105" y="317.143" width="11" height="57.857" fill="#08765e"/>
+<rect x="120" y="323.571" width="11" height="51.429" fill="#08765e"/>
+<rect x="135" y="310.714" width="11" height="64.286" fill="#08765e"/>
+<rect x="150" y="291.429" width="11" height="83.571" fill="#08765e"/>
+<rect x="165" y="336.429" width="11" height="38.571" fill="#08765e"/>
+<rect x="180" y="310.714" width="11" height="64.286" fill="#08765e"/>
+<rect x="195" y="323.571" width="11" height="51.429" fill="#08765e"/>
+<rect x="210" y="310.714" width="11" height="64.286" fill="#08765e"/>
+<rect x="225" y="362.143" width="11" height="12.857" fill="#08765e"/>
+<rect x="240" y="297.857" width="11" height="77.143" fill="#08765e"/>
+<rect x="255" y="323.571" width="11" height="51.429" fill="#08765e"/>
+<rect x="270" y="297.857" width="11" height="77.143" fill="#08765e"/>
+<rect x="285" y="342.857" width="11" height="32.143" fill="#08765e"/>
+<rect x="300" y="317.143" width="11" height="57.857" fill="#08765e"/>
+<rect x="315" y="355.714" width="11" height="19.286" fill="#08765e"/>
+<rect x="330" y="317.143" width="11" height="57.857" fill="#08765e"/>
+<rect x="345" y="317.143" width="11" height="57.857" fill="#08765e"/>
+<rect x="360" y="355.714" width="11" height="19.286" fill="#08765e"/>
+<rect x="375" y="323.571" width="11" height="51.429" fill="#08765e"/>
+<rect x="390" y="330.000" width="11" height="45.000" fill="#08765e"/>
+<rect x="405" y="304.286" width="11" height="70.714" fill="#08765e"/>
+<rect x="420" y="323.571" width="11" height="51.429" fill="#08765e"/>
+<rect x="435" y="297.857" width="11" height="77.143" fill="#08765e"/>
+<rect x="450" y="317.143" width="11" height="57.857" fill="#08765e"/>
+<rect x="465" y="342.857" width="11" height="32.143" fill="#08765e"/>
+<rect x="480" y="342.857" width="11" height="32.143" fill="#08765e"/>
+<rect x="495" y="349.286" width="11" height="25.714" fill="#08765e"/>
+<text x="28" y="411" text-anchor="start" font-weight="400" font-size="16" fill="#45625d">0</text>
+<text x="508" y="411" text-anchor="end" font-weight="400" font-size="16" fill="#45625d">31</text>
+<text x="268" y="411" text-anchor="middle" font-weight="400" font-size="16" fill="#45625d">Group index</text>
+<text x="564" y="39" text-anchor="start" font-weight="700" font-size="26" fill="#112b2a">Saving vs fresh orders</text>
+<text x="564" y="70" text-anchor="start" font-weight="400" font-size="18" fill="#45625d">Mean and 95% interval  ·  18 training runs</text>
+<path d="M697.0 91V372" fill="none" stroke="#819791" stroke-width="1.6"/>
+<text x="564" y="123" text-anchor="start" font-weight="400" font-size="18" fill="#112b2a">1</text>
+<path d="M916.55 117H977.0" fill="none" stroke="#112b2a" stroke-width="3"/>
+<circle cx="948.44" cy="117" r="7" fill="#112b2a"/>
+<text x="1091" y="123" text-anchor="end" font-weight="700" font-size="20" fill="#112b2a">11.73%</text>
+<text x="564" y="169" text-anchor="start" font-weight="400" font-size="18" fill="#112b2a">8</text>
+<path d="M912.24 163H974.75" fill="none" stroke="#112b2a" stroke-width="3"/>
+<circle cx="945.45" cy="163" r="7" fill="#112b2a"/>
+<text x="1091" y="169" text-anchor="end" font-weight="700" font-size="20" fill="#112b2a">11.59%</text>
+<text x="564" y="215" text-anchor="start" font-weight="700" font-size="18" fill="#08765e">32</text>
+<path d="M908.27 209H966.92" fill="none" stroke="#08765e" stroke-width="3"/>
+<circle cx="939.47" cy="209" r="7" fill="#08765e"/>
+<text x="1091" y="215" text-anchor="end" font-weight="700" font-size="20" fill="#08765e">11.31%</text>
+<text x="564" y="261" text-anchor="start" font-weight="400" font-size="18" fill="#112b2a">128</text>
+<path d="M885.69 255H934.19" fill="none" stroke="#112b2a" stroke-width="3"/>
+<circle cx="910.89" cy="255" r="7" fill="#112b2a"/>
+<text x="1091" y="261" text-anchor="end" font-weight="700" font-size="20" fill="#112b2a">9.98%</text>
+<text x="564" y="307" text-anchor="start" font-weight="400" font-size="18" fill="#112b2a">512</text>
+<path d="M811.56 301H849.41" fill="none" stroke="#112b2a" stroke-width="3"/>
+<circle cx="831.74" cy="301" r="7" fill="#112b2a"/>
+<text x="1091" y="307" text-anchor="end" font-weight="700" font-size="20" fill="#112b2a">6.28%</text>
+<text x="564" y="353" text-anchor="start" font-weight="400" font-size="18" fill="#112b2a">Every item</text>
+<path d="M697.0 347H697.0" fill="none" stroke="#112b2a" stroke-width="3"/>
+<circle cx="697.0" cy="347" r="7" fill="#112b2a"/>
+<text x="1091" y="353" text-anchor="end" font-weight="700" font-size="20" fill="#112b2a">0.00%</text>
+<text x="564" y="411" text-anchor="start" font-weight="400" font-size="17" fill="#45625d">Groups per task, capped at the number of items</text>
+</g></svg>

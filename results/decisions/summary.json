@@ -1,0 +1,88 @@
+{
+  "runs": 18,
+  "checkpoints": 518,
+  "offers": 500,
+  "oracle_blocks": 168,
+  "longest_rejection_streak": 13,
+  "policies": {
+    "fresh": {
+      "paths": 576,
+      "paid": 147885268,
+      "reuse": 65237372,
+      "false_clear": 1,
+      "false_block": 0,
+      "other_reference": 1,
+      "any_error": 1,
+      "wrong_final": 0
+    },
+    "shared": {
+      "paths": 576,
+      "paid": 129968229,
+      "reuse": 83510779,
+      "false_clear": 0,
+      "false_block": 0,
+      "other_reference": 0,
+      "any_error": 0,
+      "wrong_final": 0
+    },
+    "limited": {
+      "paths": 576,
+      "paid": 158792503,
+      "reuse": 117427845,
+      "false_clear": 0,
+      "false_block": 0,
+      "other_reference": 0,
+      "any_error": 0,
+      "wrong_final": 0
+    },
+    "oracle_fresh": {
+      "paths": 576,
+      "paid": 147887269,
+      "reuse": 65243307,
+      "false_clear": 1,
+      "false_block": 0,
+      "other_reference": 0,
+      "any_error": 1,
+      "wrong_final": 0
+    },
+    "oracle_shared": {
+      "paths": 576,
+      "paid": 129968229,
+      "reuse": 83510779,
+      "false_clear": 0,
+      "false_block": 0,
+      "other_reference": 0,
+      "any_error": 0,
+      "wrong_final": 0
+    }
+  },
+  "live": {
+    "mean": 0.1172808916159653,
+    "lo": 0.10240808389832966,
+    "hi": 0.1306047647531484,
+    "by_size": {
+      "1B": 0.13723063793700874,
+      "750M": 0.09733114529492187
+    },
+    "by_mixture": {
+      "dclm-baseline-top-10p": 0.12620857141678363,
+      "dolma1.7-no-reddit": 0.11878650900692704,
+      "falcon-with-cc": 0.10684759442418527
+    }
+  },
+  "forced": {
+    "mean": 0.11729266026994004,
+    "lo": 0.10241764142778982,
+    "hi": 0.13061320071379265,
+    "by_size": {
+      "1B": 0.1372541752449582,
+      "750M": 0.09733114529492187
+    },
+    "by_mixture": {
+      "dclm-baseline-top-10p": 0.12620857141678363,
+      "dolma1.7-no-reddit": 0.11878650900692704,
+      "falcon-with-cc": 0.10688290038610947
+    }
+  },
+  "material": true
+}

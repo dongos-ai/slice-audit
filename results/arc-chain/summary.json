@@ -1,0 +1,38 @@
+{
+  "elapsed_s": {
+    "fresh": {
+      "median_reduction": -0.01850260165957951,
+      "wins": 1,
+      "total": 3
+    },
+    "census": {
+      "median_reduction": 0.47479149347508354,
+      "wins": 3,
+      "total": 3
+    }
+  },
+  "questions": {
+    "fresh": {
+      "median_reduction": 0.14177131271228866,
+      "wins": 25,
+      "total": 32
+    },
+    "census": {
+      "median_reduction": 0.5490417136414882,
+      "wins": 32,
+      "total": 32
+    }
+  },
+  "choices": {
+    "fresh": {
+      "median_reduction": 0.14160572815612343,
+      "wins": 25,
+      "total": 32
+    },
+    "census": {
+      "median_reduction": 0.5489615637628042,
+      "wins": 32,
+      "total": 32
+    }
+  }
+}

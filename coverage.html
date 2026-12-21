@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disclosure and reuse · Slice Audit</title>
+<style>
+:root{--ink:#112b2a;--muted:#43615b;--green:#006b55;--mint:#aff0cd;--line:#cbd8d1;--rust:#a44019;--paper:#f6f7f3;--mono:"Cascadia Mono",Consolas,monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(92%,1180px);margin:auto}
+header,footer,.row,nav,.buttons,.key,.trace,.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:23px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;letter-spacing:-.6px;font-weight:700;gap:10px}
+.brand em{font-weight:500;font-size:15px;font-style:normal;letter-spacing:0;color:var(--muted);border-left:1px solid var(--line);padding-left:13px}
+nav,footer{font-size:14px;font-weight:600;gap:19px}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+main>section{padding:40px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,.number{font:normal clamp(36px,4vw,51px)/1.045 var(--serif);letter-spacing:-.046em;text-wrap:balance}
+h1{font-size:clamp(48px,5.9vw,77px);margin:16px 0 20px}
+i{color:var(--green)}
+h2{margin-bottom:15px}
+h3{font-size:21px;line-height:1.3;letter-spacing:-.55px}
+p+p{margin-top:12px}
+.lead{font-size:clamp(17px,1.55vw,20px);max-width:56ch}
+.intro,.pair{display:grid;grid-template-columns:1.03fr 1fr;gap:clamp(19px,3.3vw,50px)}
+.intro{align-items:center;padding-block:47px}
+.pair{gap:19px;margin-top:21px}
+.kicker{font:600 12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.085em;color:var(--green);margin-bottom:12px}
+small,.note,.key,dt{color:var(--muted);font-size:14px}
+.note{max-width:92ch;margin-top:13px}
+.panel{background:white;padding:clamp(18px,2.1vw,28px);border-radius:14px;border:1px solid var(--line)}
+.dark{background:var(--ink);border-color:var(--ink);color:white}
+.dark .note,.dark dt{color:#c1d8ce}
+.dark .kicker,.dark strong,.dark .number{color:var(--mint)}
+.number{font-size:clamp(40px,4.6vw,60px);margin:15px 0 9px}
+.buttons{gap:7px;margin:13px 0 16px}
+button{cursor:pointer;font:600 14px/1.35 "Segoe UI",Arial,sans-serif;background:white;padding:9px 12px;color:var(--ink);border:1px solid #a6bdb2;border-radius:7px}
+button:hover{background:#deeee6}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+:focus-visible{outline:3px solid #e97924;outline-offset:3px}
+.dark button{background:transparent;color:white;border-color:#789890}
+.dark button:hover,.dark button[aria-pressed=true]{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+dl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+dl div{padding-top:12px;border-top:1px solid var(--line)}
+.dark dl div{border-color:#45605a}
+dd{font-size:clamp(21px,2.1vw,27px);font-weight:600;letter-spacing:-.025em}
+details{margin-top:17px}
+summary{color:var(--green);cursor:pointer;font-weight:600}
+details p{margin-top:9px}
+table{border-collapse:collapse;font-size:14px;width:100%;margin-top:15px}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:8px 0 8px 6px}
+th:first-child{text-align:left;padding-left:0}
+tbody th{font-weight:500}
+tr.on{background:#e4f2eb}
+thead{font-size:13px;color:var(--muted)}
+#bars{display:grid;grid-template-columns:repeat(32,1fr);align-items:stretch;height:162px;gap:4px;margin-top:22px}
+#bars button{background:#f3f6f4;border-radius:2px;padding:0;display:flex;flex-direction:row;align-items:end;gap:1px;border:0}
+#bars button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+#bars button:focus-visible{outline:3px solid #d87613;outline-offset:3px}
+#bars span{display:block;flex:1;background:#829e95}
+#bars span+span{background:var(--green)}
+#bars button.target span{background:#d9a077}
+#bars button.target span+span{background:var(--rust)}
+.key{gap:8px 16px;margin-top:13px}
+.key b{font-weight:400;display:inline-flex;align-items:center;gap:6px}
+.key b:before{content:"";width:12px;height:12px;border-radius:2px;background:#829e95}
+.key b:nth-child(2):before{background:var(--green)}
+.key b:last-child:before{background:var(--rust)}
+.ticks{font:13px/1.35 var(--mono);margin-top:7px;color:var(--muted)}
+#inspection,.callout{margin-top:17px;background:#e6f2eb;padding:14px 15px;border-radius:8px}
+#trial{color:var(--rust);font:normal 33px/1.1 var(--serif);letter-spacing:-.04em;margin:13px 0}
+#trial.ok{color:var(--green)}
+#items{overflow-wrap:anywhere}
+.buttons.words{margin:11px 0}
+.trace{margin:14px 0;gap:6px;flex-wrap:nowrap}
+.trace span{flex:1;border:1px solid #cdd9d3;border-radius:7px;font:600 17px/2.35 var(--mono);text-align:center}
+.trace .asked{background:var(--ink);color:white;border-color:var(--ink)}
+.trace .hit{background:#cdeddf;color:#104d42;border-color:#669c8b}
+select{border-radius:6px;padding:8px;font:600 15px/1.3 var(--mono);border:1px solid #87a29b;color:var(--ink);background:white}
+input[type=range]{width:100%;accent-color:var(--green);margin:9px 0;cursor:pointer}
+label{font-weight:600;font-size:14px}
+@media(max-width:880px){
+ .intro,.pair{grid-template-columns:1fr}
+ .intro{padding-block:30px}
+ main>section{padding:29px 0}
+ .lead{max-width:64ch}
+ .brand em{display:none}
+ #bars{gap:3px}
+}
+@media(max-width:560px){
+ header{gap:14px}
+ .buttons,nav{gap:7px 10px}
+ button{padding:8px 9px;font-size:13px}
+ .panel{padding:15px}
+ #bars{gap:2px;height:129px}
+ table,thead{font-size:12px}
+ td,th{padding:8px 0 8px 3px}
+ dt{font-size:13px}
+ dl{gap:10px}
+ .key{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#112b2a"/><path d="M7 10h18M7 16h13M7 22h8" stroke="white" stroke-width="2.2"/><circle cx="24" cy="22" r="3" fill="#a7efcf"/></svg>Slice Audit <em>Planned coverage</em></div>
+<nav aria-label="Sections"><a href="#demo">Six items</a><a href="#leak">Five bits</a><a href="#panel">18 runs</a><a href="docs/COVERAGE-PROOF.md">Proof ↗</a></nav>
+</header>
+<main>
+<noscript><p>Enable JavaScript for the replay or use the <a href="results/coverage/figure.svg">static figure</a>.</p></noscript>
+<section class="intro">
+<div>
+<div class="kicker">Release audits / Controlled disclosure</div>
+<h1>What can the<br>auditor <i>reveal?</i></h1>
+<p class="lead">A team needs to know which groups an evaluation plans to cover. Keep a private question order inside each group. Shuffle the sequence of groups each time a model is tested.</p>
+<p class="note">The team can see the previous planned group sequence and verdict. The actual stopping point, costs, scorer logs and timing stay private. A fresh plan for each offer is essential.</p>
+</div>
+<div class="panel dark">
+<div class="kicker">Archived AI2 answers / Groups per task</div>
+<div class="buttons" id="level" role="group" aria-label="Coverage resolution"></div>
+<div class="number" id="gain" aria-live="polite"></div>
+<p id="contrast"></p>
+<dl><div><dt>Paid scores</dt><dd id="paid"></dd></div><div><dt>Cache hits</dt><dd id="hits"></dd></div><div><dt>Runs saving work</dt><dd id="wins"></dd></div><div><dt>Paths with errors</dt><dd id="errors"></dd></div></dl>
+<p class="note">Relative to a new independent order for each comparison. Both methods keep all exact cache hits. Each of the 18 runs has equal weight.</p>
+</div>
+</section>
+<section id="demo">
+<div class="kicker">01 / A six-item example</div>
+<h2>The order inside each group stays private.</h2>
+<p class="lead">A common model answers three questions in the first test and serves as the reference in the second. Change the second test’s group sequence and watch which answers carry over.</p>
+<div class="pair">
+<div class="panel">
+<div class="row"><h3>Two groups of three</h3><button id="reveal" aria-pressed="false">Show private IDs</button></div>
+<p class="note">The model common to both tests has already answered the first three items of AABABB.</p>
+<div id="first" class="trace"></div>
+<div class="row"><label for="word">Second group sequence</label><select id="word"></select></div>
+<div id="second" class="trace"></div>
+<label for="depth" id="depthText">Questions requested</label>
+<input id="depth" type="range" min="1" max="6" value="3">
+<p class="callout" id="reuse" aria-live="polite"></p>
+</div>
+<div class="panel">
+<h3>Why can the team see this much?</h3>
+<p class="note">The auditor’s private queues here are <strong>b a c</strong> for group A and <strong>f d e</strong> for group B. Each test starts at the front of both queues. The small display reveals them for explanation only.</p>
+<p>Twenty possible group sequences combine with six orders inside each group to give 20 × 6 × 6 = 720 possible item orders, each equally likely in a fresh test.</p>
+<p>Learning a past group sequence alone leaves the private queues uniformly random. Even after AABABB, a fresh plan has a 1 in 20 chance of placing only group A in the first three slots.</p>
+<details><summary>Why verdicts do not spoil the proof</summary><p>Imagine feeding a model selector the true verdicts from full evaluations, together with the earlier group sequences. Until a first mistake, the actual selector takes exactly the same path. Condition only on previous group sequences. At any step the hypothetical pair is fixed and the current item order remains uniform. Sum the single-comparison error bounds over that path. <a href="docs/COVERAGE-PROOF.md">Full argument</a></p></details>
+</div>
+</div>
+</section>
+<section id="leak">
+<div class="kicker">02 / One constructed failure</div>
+<h2>Same first audit. Same failing challenger.</h2>
+<p class="lead">After testing two perfect models, disclose the least sampled group in the first 256 planned slots. The selected challenger gets the first 62 questions of that group wrong. Losing 62 of 2,048 exceeds the three-point limit.</p>
+<div class="buttons" id="strategy" role="group" aria-label="Second ordering"><button data-key="old">Reuse the full order</button><button data-key="renewed">Refresh the group positions</button></div>
+<div class="pair">
+<div class="panel">
+<h3>First 256 planned slots by group</h3>
+<div class="key"><b>First test</b><b>Second test</b><b>Chosen group</b></div>
+<div id="bars" role="group" aria-label="Choose a group to inspect"></div>
+<div class="row ticks"><span>0</span><span>Group index</span><span>31</span></div>
+<div id="inspection" aria-live="polite"></div>
+<p class="note">Select any of the 32 groups to compare its planned counts. The decision uses the original least sampled group, even while you inspect another.</p>
+</div>
+<div class="panel">
+<h3 id="chosen"></h3>
+<div id="trial" aria-live="polite"></div>
+<p id="vote"></p>
+<dl><div><dt>Second test length</dt><dd id="length"></dd></div><div><dt>Hits in first 256</dt><dd id="prefix"></dd></div></dl>
+<p class="note" id="items"></p>
+</div>
+</div>
+<p class="note">These are fixed examples. When the order is reused, a <a href="feedback.html">five-bit message</a> can push false clearance above 2.5%. With fresh group positions and the stated information limits, the probability of any incorrect verdict across the two tests is at most 2.5%. The bound permits occasional errors.</p>
+</section>
+<section id="panel">
+<div class="kicker">03 / Replayed purchase counts</div>
+<h2>What happens as groups get smaller?</h2>
+<p class="lead">Compare each challenger with the last accepted checkpoint. Pay for both models when needed. A rejection preserves the incumbent and its cached answers.</p>
+<div class="pair">
+<div class="panel"><h3>518 checkpoints · 500 offers</h3>
+<table><thead><tr><th>Groups</th><th>Mean saved</th><th>Wrong passes</th><th>Wrong blocks</th></tr></thead><tbody id="runs"></tbody></table>
+<p class="note">All six policies have 32 replays on each run. The nominal group count stops at the task size. One group gives fully shared orders. One label per item gives fresh orders. Those two controls match every archived offer.</p>
+</div>
+<div class="panel">
+<div class="kicker">Separate calculation / Fixed depth</div>
+<h3 id="fixedLabel"></h3>
+<div class="number" id="expected"></div>
+<p id="theory"></p>
+<p class="note">Two prefixes each have 256 items out of 2,048. Each shared answer can be counted once. The exact expectation sums the groupwise overlap of two independently drawn coverage plans. It does not predict adaptive stopping costs.</p>
+<a href="#level">Change the number of groups ↑</a>
+</div>
+</div>
+<p class="note">Groups in the archive are consecutive ranges of item IDs. They need not correspond to any meaningful category. The study prices permission to disclose. No new models were trained in response. Repeated draws on the same training runs supply no independent model histories. <a href="docs/COVERAGE-RESULTS.md">Full comparison</a></p>
+</section>
+</main>
+<footer><span>Slice Audit · Offline demonstration</span><nav aria-label="Evidence"><a href="docs/COVERAGE.md">Local plan</a><a href="results/coverage/runs.csv">Bills</a><a href="examples/coverage.py">Example</a><a href="chains.html">Cache study</a></nav></footer>
+<script id="data" type="application/json">{"example":{"chosen":3,"old":{"counts":[7,5,5,1,8,10,10,9,5,13,7,6,11,4,8,8,7,5,8,3,7,11,8,4,12,12,14,8,9,6,14,11],"hits":256,"errors":1,"calls":256,"verdict":"ship","items":[218]},"renewed":{"counts":[8,5,8,12,8,9,8,10,13,6,10,8,10,2,12,8,12,5,9,3,9,9,3,8,7,11,8,12,9,5,5,4],"hits":207,"errors":11,"calls":2048,"verdict":"block","items":[218,210,220,204,243,202,235,207,233,229,222,255]}},"rows":[{"name":"1","hits":256.0,"paths":576,"paid":129968229,"reuse":83510779,"false_clear":0,"false_block":0,"other_reference":0,"any_error":0,"wrong_final":0,"mean":0.1172808916159653,"lo":0.10240808389832964,"hi":0.1306047647531484,"min":0.031922743188835034,"max":0.16737206210435418,"wins":18},{"name":"8","hits":233.69270722274345,"paths":576,"paid":130151913,"reuse":83377573,"false_clear":0,"false_block":0,"other_reference":0,"any_error":0,"wrong_final":0,"mean":0.11589016349966598,"lo":0.10039703638086486,"hi":0.12955434887068992,"min":0.025548064850940966,"max":0.16535328636936608,"wins":18},{"name":"32","hits":209.3037502920499,"paths":576,"paid":130614593,"reuse":82791735,"false_clear":0,"false_block":0,"other_reference":0,"any_error":0,"wrong_final":0,"mean":0.11309803576884378,"lo":0.09854391308807722,"hi":0.12590463234109966,"min":0.02732274476808305,"max":0.16158727766127912,"wins":18},{"name":"128","hits":163.58560185976114,"paths":576,"paid":132729463,"reuse":80919409,"false_clear":0,"false_block":0,"other_reference":0,"any_error":0,"wrong_final":0,"mean":0.09976951421890556,"lo":0.08801163216878909,"hi":0.11063812993496366,"min":0.03481452171158894,"max":0.1429546413985351,"wins":18},{"name":"512","hits":90.97679425859155,"paths":576,"paid":138308041,"reuse":75350209,"false_clear":0,"false_block":0,"other_reference":0,"any_error":0,"wrong_final":0,"mean":0.06284965359009972,"lo":0.05343553838816256,"hi":0.07109031611672881,"min":0.004909487156765757,"max":0.09136968485179098,"wins":18},{"name":"Every item","hits":32.0,"paths":576,"paid":147885268,"reuse":65237372,"false_clear":1,"false_block":0,"other_reference":1,"any_error":1,"wrong_final":0,"mean":0.0,"lo":0.0,"hi":0.0,"min":0.0,"max":0.0,"wins":0}]}</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id),put=(id,value)=>get(id).textContent=value;
+const {example:E,rows:D}=JSON.parse(get("data").textContent);
+const pct=v=>(v*100).toFixed(2)+"%",fmt=x=>x.toLocaleString("en-US");
+const elem=(tag,word)=>{const n=document.createElement(tag);if(word!=null)n.textContent=word;return n};
+function press(id,idx){Array.from(get(id).children).forEach((b,j)=>b.setAttribute("aria-pressed",String(j===idx)))}
+function show(j){
+ const row=D[j];
+ press("level",j);
+ put("gain",row.mean===0?"Fresh baseline":pct(Math.abs(row.mean))+(row.mean>0?" fewer scores":" more scores"));
+ put("contrast",row.mean===0?"Every label identifies an item. Shuffling those labels gives a fresh order.":"Descriptive 95% interval for savings, "+pct(row.lo)+" to "+pct(row.hi)+".");
+ put("paid",fmt(row.paid));put("hits",fmt(row.reuse));put("wins",row.wins+" / 18");
+ put("errors",row.any_error+" / 576");
+ Array.from(get("runs").children).forEach((tr,i)=>tr.classList.toggle("on",i===j));
+ put("fixedLabel",row.name==="Every item"?"One group for each item":row.name+(j===0?" group":" groups")+" in the constructed task");
+ put("expected",row.hits.toFixed(2)+" hits");
+ put("theory","Two prefixes on a common checkpoint need an expected "+(512-row.hits).toFixed(2)+" distinct answers at this resolution.");
+}
+for(const [j,row] of D.entries()){
+ const button=elem("button",row.name);button.onclick=()=>show(j);get("level").append(button);
+ const tr=elem("tr"),name=elem("th",row.name);name.scope="row";tr.append(name);
+ [pct(row.mean),row.false_clear,row.false_block].forEach(v=>tr.append(elem("td",v)));
+ get("runs").append(tr);
+}
+let reveal=false;
+function ids(word){
+ const queues={A:[..."bac"],B:[..."fde"]};
+ return [...word].map(g=>queues[g].shift());
+}
+function small(){
+ const depth=+get("depth").value,prior=ids("AABABB").slice(0,3);
+ const next=ids(get("word").value),hits=next.slice(0,depth).filter(x=>prior.includes(x)).length;
+ for(const [word,id,n] of [["AABABB","first",3],[get("word").value,"second",depth]]){
+  const items=ids(word),box=get(id);box.replaceChildren();
+  items.forEach((x,i)=>{
+    const node=elem("span",reveal?x:word[i]);let label="outside prefix";
+    if(i<n){
+      const hit=id==="second"&&prior.includes(x);
+      node.className=hit?"hit":"asked";
+      label=hit?"already paid":"new answer";
+    }
+    node.title=node.textContent+" · "+label;node.setAttribute("aria-label",node.title);box.append(node);
+  });
+ }
+ put("depthText","Items in the second prefix · "+depth);
+ put("reuse",hits+" reused · "+(depth-hits)+" new · "+(3+depth-hits)+" distinct in both tests. Green marks a cache hit.");
+ get("reveal").setAttribute("aria-pressed",String(reveal));put("reveal",reveal?"Hide private IDs":"Show private IDs");
+}
+for(let i=0;i<64;i++){const w=i.toString(2).padStart(6,"0").replaceAll("0","A").replaceAll("1","B");if(w.split("B").length===4)get("word").add(new Option(w,w))}
+get("word").value="BBAAAB";get("word").onchange=small;get("depth").oninput=small;
+get("reveal").onclick=()=>{reveal=!reveal;small()};
+let group=E.chosen,strategy="renewed";
+for(let i=0;i<32;i++){
+ const b=elem("button");b.append(elem("span"),elem("span"));b.onclick=()=>{group=i;trace()};
+ if(i===E.chosen)b.className="target";get("bars").append(b);
+}
+function trace(){
+ const r=E[strategy],s=E.old;
+ const max=Math.max(...s.counts,...E.renewed.counts);
+ press("strategy",strategy==="old"?0:1);press("bars",group);
+ Array.from(get("bars").children).forEach((b,i)=>{
+  b.children[0].style.height=(s.counts[i]/max*100)+"%";
+  b.children[1].style.height=(r.counts[i]/max*100)+"%";
+  b.title="Group "+i+" · first "+s.counts[i]+" · second "+r.counts[i];
+  b.setAttribute("aria-label",b.title);
+ });
+ put("inspection","Group "+group+" · "+s.counts[group]+" first · "+r.counts[group]+" second · "+Math.min(s.counts[group],r.counts[group])+" reused in these prefixes.");
+ put("chosen","Selected group "+E.chosen+" of 0–31");
+ put("trial",r.verdict==="ship"?"Incorrect pass":"Correct block");
+ get("trial").classList.toggle("ok",r.verdict==="block");
+ put("vote","The first 256 questions of the second test contain "+r.errors+(r.errors===1?" error. ":" errors. ")+(strategy==="old"?"Reusing the order lets the coverage report guide model choice against the same prefix.":"The new plan changes how often each group appears while retaining the private order inside it."));
+ put("length",fmt(r.calls));put("prefix",r.hits+" / 256");
+ put("items","Chosen group’s question IDs in these 256 positions, shown for this explanation only. "+(r.items.join(", ")||"None")+".");
+}
+for(const b of get("strategy").children)b.onclick=()=>{strategy=b.dataset.key;group=E.chosen;trace()};
+show(2);small();trace();
+</script>
+</body></html>

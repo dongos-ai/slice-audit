@@ -1,0 +1,108 @@
+{
+  "overall": {
+    "runs": 18,
+    "mean": 0.14013491581434284,
+    "lo": 0.13524061637228915,
+    "hi": 0.14539572603591785,
+    "positive": 18,
+    "versus_full": 0.3869200039488743,
+    "versus_references": 0.36425217723474473
+  },
+  "groups": {
+    "mixture": {
+      "dolma1.7-no-code": {
+        "runs": 6,
+        "mean": 0.1372617067923275,
+        "lo": 0.13087362736712008,
+        "hi": 0.14301010263118033,
+        "positive": 6,
+        "versus_full": 0.4046595615459105,
+        "versus_references": 0.38271307315981473
+      },
+      "falcon": {
+        "runs": 6,
+        "mean": 0.14451284033813003,
+        "lo": 0.13506749415470892,
+        "hi": 0.15533561923787317,
+        "positive": 6,
+        "versus_full": 0.3831173370923569,
+        "versus_references": 0.36017400955072737
+      },
+      "fineweb-pro": {
+        "runs": 6,
+        "mean": 0.13863020031257103,
+        "lo": 0.13027924618073886,
+        "hi": 0.14698115444440324,
+        "positive": 6,
+        "versus_full": 0.3729831132083557,
+        "versus_references": 0.34986944899369216
+      }
+    },
+    "size": {
+      "1B": {
+        "runs": 9,
+        "mean": 0.14653153647790068,
+        "lo": 0.14028723870183413,
+        "hi": 0.15352960318790235,
+        "positive": 9,
+        "versus_full": 0.40602661137323154,
+        "versus_references": 0.38411608198295577
+      },
+      "750M": {
+        "runs": 9,
+        "mean": 0.13373829515078503,
+        "lo": 0.12859305388625028,
+        "hi": 0.13905390187423433,
+        "positive": 9,
+        "versus_full": 0.3678133965245173,
+        "versus_references": 0.34438827248653375
+      }
+    }
+  },
+  "charges": {
+    "fresh": {
+      "chains": 576,
+      "chains_with_failures": 576,
+      "chains_with_passes": 576,
+      "chains_false_clear": 0,
+      "chains_false_block": 0,
+      "chains_any_error": 0,
+      "false_clear": 0,
+      "false_block": 0,
+      "failing_pairs": 3904,
+      "passing_pairs": 12864,
+      "paid": 168535937,
+      "uncached": 225119708,
+      "loads": 850216,
+      "census": 235843712,
+      "minimum_loads": 17344,
+      "questions_per_extra_load": 80.81406866841483,
+      "errors_below_cap": true
+    },
+    "shared": {
+      "chains": 576,
+      "chains_with_failures": 576,
+      "chains_with_passes": 576,
+      "chains_false_clear": 1,
+      "chains_false_block": 0,
+      "chains_any_error": 1,
+      "false_clear": 1,
+      "false_block": 0,
+      "failing_pairs": 3904,
+      "passing_pairs": 12864,
+      "paid": 144916974,
+      "uncached": 225551582,
+      "loads": 617898,
+      "census": 235843712,
+      "minimum_loads": 17344,
+      "questions_per_extra_load": 151.40476626581457,
+      "errors_below_cap": true
+    }
+  },
+  "comparisons": 524,
+  "failures": 122,
+  "overrun_reps": 0,
+  "worst_ratio": 0.9415725826684731,
+  "empirical_floor": 139847958.0,
+  "material": true
+}

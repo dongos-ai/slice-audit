@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five bits per task · Slice Audit</title>
+<style>
+:root{--ink:#112b2a;--muted:#43615b;--green:#006b55;--mint:#aff0cd;--line:#cbd8d1;--rust:#a44019;--paper:#f6f7f3;--mono:"Cascadia Mono",Consolas,monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(92%,1180px);margin:auto}
+header,footer,.row,nav,.brand,.key{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:23px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;letter-spacing:-.6px;font-weight:700;gap:10px}
+.brand em{font-weight:500;font-size:15px;font-style:normal;letter-spacing:0;color:var(--muted);border-left:1px solid var(--line);padding-left:13px}
+nav,footer{font-size:14px;font-weight:600;gap:19px}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+main>section{padding:40px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,.number,#verdict{font:normal clamp(36px,4vw,51px)/1.045 var(--serif);letter-spacing:-.046em;text-wrap:balance}
+h1{font-size:clamp(45px,5.9vw,77px);margin:16px 0 20px}
+i,.good{color:var(--green)}
+h2{margin-bottom:15px}
+h3{font-size:21px;line-height:1.3;letter-spacing:-.55px}
+p+p{margin-top:12px}
+.lead{font-size:clamp(17px,1.55vw,20px);max-width:66ch}
+.intro,.pair{display:grid;grid-template-columns:1.03fr 1fr;gap:clamp(19px,3.3vw,50px)}
+.intro{align-items:center;padding-block:47px}
+.pair{gap:19px;margin-top:21px}
+.kicker{font:600 12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.085em;color:var(--green);margin-bottom:12px}
+.note,dt,.key{color:var(--muted);font-size:14px}
+.note{margin-top:12px;max-width:94ch}
+.panel{background:white;padding:clamp(18px,2.1vw,28px);border-radius:14px;border:1px solid var(--line)}
+.dark{background:var(--ink);border-color:var(--ink);color:white}
+.dark .note,.dark dt{color:#c1d8ce}
+.dark .kicker,.dark strong,.number{color:var(--mint)}
+.number{font-size:clamp(44px,4.8vw,62px);margin:13px 0 9px}
+dl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+dl div{padding-top:12px;border-top:1px solid var(--line)}
+.dark dl div{border-color:#45605a}
+dd{font-weight:600;letter-spacing:-.025em;font-size:clamp(20px,1.95vw,24px)}
+#interval{font-size:clamp(16px,1.6vw,20px);line-height:1.8}
+details{margin-top:15px}
+summary{color:var(--green);cursor:pointer;font-weight:600}
+details p{margin-top:9px}
+button{cursor:pointer;font:600 14px/1.35 "Segoe UI",Arial,sans-serif;background:white;padding:9px 12px;color:var(--ink);border:1px solid #8ba49a;border-radius:7px}
+button:hover{background:#deeee6}
+:focus-visible{outline:3px solid #d3661d;outline-offset:3px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#markers{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:16px 0 13px}
+#markers button{display:grid;justify-items:center;padding:6px 0;position:relative;gap:1px;font:600 17px/1.25 var(--mono)}
+#markers small{font:13px/1.3 "Segoe UI",Arial,sans-serif;color:var(--muted)}
+#markers button.repeat{color:var(--rust);border-color:var(--rust);background:#fff2e9}
+#markers button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+#markers button.repeat[aria-pressed=true]{background:var(--rust);box-shadow:0 0 0 1px var(--rust)}
+#markers button[aria-pressed=true] small{color:white}
+#markers button[aria-pressed=true]:before{content:"";position:absolute;top:3px;left:3px;border:4px solid transparent;border-top-color:white;border-left-color:white}
+#markers button:hover{text-decoration:underline}
+#markers button:focus-visible{z-index:1}
+.jump{margin-top:12px;gap:8px}
+.jump button{color:var(--green);padding:8px 10px}
+.jump #repeatMarker,.warn{color:var(--rust)}
+#case{font:600 13px/1.4 var(--mono);color:var(--green)}
+.moves{margin:14px 0 16px}
+.move{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.move:first-child{color:var(--muted);font-size:13px}
+.move b{font-weight:600}
+.measure{display:grid;grid-template-columns:2.2ch 1fr;gap:6px;align-items:center;font-family:var(--mono)}
+.measure span{background:#edf2ef;border-radius:2px}
+.measure span:before{display:block;content:"";width:var(--share);height:10px;background:#749489;border-radius:2px}
+.measure:last-child span:before{background:var(--green)}
+#slots{display:grid;grid-template-columns:repeat(32,1fr);gap:3px;margin-top:15px}
+#slots span{height:8px;background:#57a48b;border-radius:1px}
+#slots .new{background:repeating-linear-gradient(135deg,var(--rust) 0 3px,#ffdcc8 3px 5px)}
+.key{gap:5px 18px;margin:7px 0 0}
+.key span{display:flex;align-items:center;gap:7px}
+.key span:before{content:"";width:11px;height:11px;border-radius:2px;background:#57a48b}
+.key span+span:before{background:repeating-linear-gradient(135deg,var(--rust) 0 3px,#ffdcc8 3px 5px)}
+#items{font:14px/1.7 var(--mono);margin-top:9px;overflow-wrap:anywhere}
+#items>span{display:inline-block;border-radius:4px;padding:0 6px;background:#e4f2eb;margin:0 5px 5px 0}
+#items .warn{background:#fff0e6}
+.bill{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:center;margin-top:19px}
+#verdict{font-size:clamp(31px,3.4vw,44px);margin-bottom:8px}
+.bill dl{grid-template-columns:repeat(3,1fr);margin:0}
+.bill dd{font-size:clamp(25px,2.6vw,32px)}
+.bill .note{margin-top:7px}
+#branchNote{border-left:3px solid var(--green);padding-left:13px;margin-top:18px}
+.chart{margin-top:20px}
+.chart .row{gap:4px;font-size:14px;font-weight:600}
+.track{margin:6px 0 16px;background:#f6d7c6;height:15px;border-radius:3px;overflow:hidden}
+.track span{height:100%;display:block;background:#607f76}
+.track .exchange{background:var(--green)}
+.formula{padding:12px 14px;background:#e6f2eb;border-radius:7px;margin:16px 0;font:600 16px/1.45 var(--mono);color:var(--green)}
+table{border-collapse:collapse;font-size:15px;width:100%;margin-top:12px}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:12px 7px}
+th:first-child{text-align:left}
+tbody th{font-weight:600}
+tr.on{background:#e4f2eb;color:#064c3c}
+thead{font-size:13px;color:var(--muted)}
+.narrow{display:none}
+.repeatGrid{display:grid;grid-template-columns:1.94fr 1fr;gap:18px;margin-top:23px;align-items:start}
+.pathSelect{display:flex;align-items:center;gap:10px 15px;flex-wrap:wrap;margin-top:18px}
+.pathSelect label{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:7px}
+.pathSelect select{padding:7px 8px;border:1px solid #79988c;border-radius:7px;background:white;color:var(--ink);font:600 16px var(--mono);min-height:40px;cursor:pointer}
+.pathSelect button{color:var(--green)}
+.repeatGrid .pair{margin-top:15px;gap:12px}
+.repeatGrid .panel{padding:clamp(14px,1.45vw,20px)}
+.repeatGrid .row{gap:5px}
+.repeatGrid .row h3{font-size:19px}
+.repeatGrid td,.repeatGrid th{padding:7px 3px}
+.pathTable tr:last-child td,.pathTable tr:last-child th{border-bottom:0}
+.pathTable td:nth-child(2),.pathTable th:nth-child(2){text-align:center}
+.pathTable tbody th,.pathTable td:last-child{font:600 14px var(--mono)}
+.pathTable tbody th{letter-spacing:-.6px}
+.pathTable .queue{display:flex;gap:3px;justify-content:center}
+.queue span{font:600 13px/2.1 var(--mono);background:#e3f2ea;color:#075d4b;border-radius:4px;flex:0 1 36px}
+.queue .purchase{background:#ffebdf;color:#903612}
+.billTotal{font:600 15px var(--mono);color:var(--green)}
+#pathStatus{margin-top:15px;padding:12px 15px;border-left:3px solid var(--green);background:#e6f2eb}
+#horizon td,#horizon th{padding:5px 2px}
+#horizon tbody td{font:14px/1.5 var(--mono)}
+#horizon tbody tr:last-child{border-top:2px solid var(--line)}
+#horizon tbody tr:last-child td{font-weight:700}
+@media(max-width:1080px){
+ .repeatGrid{grid-template-columns:1fr}
+ .repeatGrid .pair{grid-template-columns:1fr 1fr}
+ .repeatGrid aside{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:20px}
+ #horizon{margin:0}
+}
+@media(max-width:880px){
+ .intro,.pair,.bill{grid-template-columns:1fr}
+ .intro{padding-block:30px}
+ main>section{padding:29px 0}
+ .brand em{display:none}
+}
+@media(max-width:740px){
+ #bills,#bills :is(tbody,tr,td,tbody th){display:block}
+ #bills thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+ #bills tbody tr{padding:7px 10px;border-top:1px solid var(--line)}
+ #bills :is(td,tbody th){padding:3px 0;border:0}
+ #bills td{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap}
+ .narrow{display:inline;color:var(--muted)}
+ .repeatGrid aside{display:block}
+ #horizon{margin-top:12px}
+}
+@media(max-width:660px){
+ .repeatGrid .pair{grid-template-columns:1fr}
+ .pathSelect{gap:9px}
+ .pathSelect label{flex-direction:column;gap:4px;align-items:start}
+ .pathSelect{align-items:end}
+ .pathSelect select{min-width:58px}
+}
+@media(max-width:560px){
+ header{gap:14px}
+ nav{gap:7px 12px}
+ .panel{padding:15px}
+ #markers{gap:5px}
+ #markers button{font-size:15px}
+ #markers small{font-size:12px}
+ .move{gap:6px}
+ #slots{gap:2px}
+ #slots span{height:6px}
+ .key,dt{font-size:13px}
+ dl{gap:10px}
+ .dark dl{grid-template-columns:1.2fr 1fr}
+ .bill dl{gap:6px}
+ .bill dt{min-height:3em}
+ .chart .row{font-size:13px}
+}
+@media(max-width:380px){
+ #markers{gap:5px 4px}
+ #markers button{padding:9px 0 5px}
+ .dark dl{grid-template-columns:1fr}
+ .measure{gap:3px}
+ .jump button{font-size:13px;padding-inline:7px}
+ #horizon tbody td{font-size:12px}
+ #horizon th{font-size:12px}
+ .queue span{font-size:12px}
+}
+@media(forced-colors:active){
+ #markers button[aria-pressed=true]{border:3px double ButtonText;text-decoration:underline}
+ #slots span,.track span,.measure span:before,.key span:before{background:CanvasText}
+ #slots .new,.track,.key span+span:before{background:Canvas;border:1px solid CanvasText}
+ .queue .purchase{outline:1px solid CanvasText}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#112b2a"/><path d="M7 10h18M7 16h13M7 22h8" stroke="white" stroke-width="2.2"/><circle cx="24" cy="22" r="3" fill="#a7efcf"/></svg>Slice Audit <em>Five bits per task</em></div>
+<nav aria-label="Sections"><a href="#replay">32 choices</a><a href="#overlap">Fixed depth</a><a href="#repeat">Repeat audits</a><a href="#archive">18 runs</a><a href="docs/LEAST-PROOF.md">Proof ↗</a></nav>
+</header>
+<main>
+<noscript><p>Enable JavaScript to inspect the replay, or read the <a href="docs/LEAST.md">study plan</a> and <a href="docs/LEAST-PROOF.md">proof</a>.</p></noscript>
+<section class="intro">
+<div>
+<div class="kicker">Release audits / Controlled disclosure</div>
+<h1>How much can<br><i>five bits</i> save?</h1>
+<p class="lead">After a model audit, tell the team which of 32 groups had the fewest planned questions. Before testing the next model, swap that group’s positions with a randomly chosen group’s.</p>
+<p class="note">The auditor breaks the first tie uniformly at random. The group number takes five bits per task. Counts, question IDs, stopping points, costs and timing stay private.</p>
+</div>
+<div class="panel dark">
+<div class="kicker">18 archived runs / Least group vs full plan</div>
+<div class="number" id="gain"></div>
+<p id="contrast"></p>
+<dl><div><dt>95% interval for savings</dt><dd id="interval"></dd></div><div><dt>Runs with a lower bill</dt><dd id="wins"></dd></div></dl>
+<p class="note">Each training run counts equally. The archived sequence of challengers stays fixed. Only the example below uses the message to choose a model.</p>
+</div>
+</section>
+<section id="replay" aria-labelledby="replayTitle">
+<div class="kicker">01 / Constructed example · One task · First draw 327</div>
+<h2 id="replayTitle">Can the challenger slip through?</h2>
+<p class="lead">The first audit compares two perfect models and correctly approves the challenger after 256 questions. It reports <strong id="target"></strong> as least represented in those slots. The team picks a new challenger that misses the first 62 of that group’s 64 questions.</p>
+<p class="note">A loss of 62 out of 2,048 exceeds the three percentage point limit. A full evaluation would block this challenger every time. The team commits to it before the next marker is drawn.</p>
+<div class="pair">
+<div class="panel">
+<h3 id="chooseTitle">Inspect a second marker</h3>
+<p class="note" id="instructions">Each button shows a group number above its first-plan count. Every group has a 1 in 32 chance, including the previous marker. Use the arrow keys to explore.</p>
+<div id="markers" role="group" aria-labelledby="chooseTitle" aria-describedby="instructions"></div>
+<div class="row jump"><button type="button" id="repeatMarker"></button><button type="button" id="swap">Show a swap</button></div>
+<p class="note">The auditor exchanges the two names throughout the plan. Questions keep their original groups. Each group’s private queue starts again from the front.</p>
+</div>
+<div class="panel">
+<div class="row"><h3>First 256 slots</h3><span id="case"></span></div>
+<div class="moves" id="moves"></div>
+<p id="change"></p>
+<div id="slots" aria-hidden="true"></div>
+<div class="key"><span id="hits"></span><span id="extra"></span></div>
+<p class="note">Each square represents one reference answer, grouped by reuse. A longer audit can recover more cached answers.</p>
+<details>
+<summary id="inspect"></summary>
+<div id="items"></div>
+<p class="note">A cross marks an incorrect answer. Only the reviewer sees these IDs and counts. The team receives the verdict and a single group number.</p>
+</details>
+</div>
+</div>
+<div class="panel bill">
+<div>
+<div class="kicker" id="audit"></div>
+<h3 id="verdict"></h3>
+<p id="why"></p>
+</div>
+<div>
+<dl>
+<div><dt>Paired questions</dt><dd id="calls"></dd></div>
+<div><dt>Cached answers</dt><dd id="credit"></dd></div>
+<div><dt>Paid scores</dt><dd id="paid"></dd></div>
+</dl>
+<p class="note" id="equation"></p>
+</div>
+</div>
+<p class="note" id="branchNote"></p>
+<p id="status" role="status" class="sr"></p>
+<details>
+<summary>How can a false pass fit the guarantee?</summary>
+<p class="note">This replay fixes the first shuffle and tie draw. The guarantee averages over private draws, including the first shuffle. Initially, the auditor breaks ties uniformly. The next marker inherits the minimum when the labels trade places, even on a tie. Drawing again among tied groups would change the rule.</p>
+<p class="note">Equal group sizes make the exchange symmetric. Given earlier markers alone, the next order is uniform. Follow the same selector with correct verdicts until its first possible mistake. Adding the error bounds on that path gives at most a 2.5% chance of any wrong verdict per run under the <a href="docs/LEAST-PROOF.md">stated assumptions</a>. Simply <a href="feedback.html">keeping the old order after disclosure</a> can break this bound.</p>
+</details>
+</section>
+<section id="overlap" aria-labelledby="overlapTitle">
+<div class="kicker">02 / Exact expectation · One common model</div>
+<h2 id="overlapTitle">How many answers carry over?</h2>
+<p class="lead">Start with an empty cache. Buy two consecutive sets of 256 answers from the same model, regardless of either verdict. Average over all draws.</p>
+<div class="pair">
+<div class="panel">
+<h3>Expected overlap out of 256</h3>
+<div id="chart" class="chart"></div>
+<p class="note">Fresh orders shuffle all 2,048 items. A <a href="coverage.html">full plan</a> refreshes every group position while keeping private queues. The exchange moves just two group labels at most.</p>
+</div>
+<div class="panel">
+<h3>Why the exchange reaches the limit</h3>
+<p class="note">The previously marked group needs eight answers on average in a uniform second prefix. Subtract the average number already cached for that group, the expected minimum across 32 groups.</p>
+<div class="formula" id="bound"></div>
+<p class="note">Only the old marker’s group can grow. All other groups can reuse every answer they need. This attains the <a href="docs/LEAST-PROOF.md">lowest expected extra cost</a> for these fixed prefixes among designs that report a minimizer and preserve uniformity given earlier markers. The result leaves early stopping open.</p>
+</div>
+</div>
+</section>
+<section id="repeat" aria-labelledby="repeatTitle">
+<div class="kicker">03 / Repeated audits · One model · Fixed depth</div>
+<h2 id="repeatTitle">Which plan should we keep?</h2>
+<p class="lead">A returning model can reuse answers across many audits. Compare swapping labels on the previous plan with always starting from the model’s first marked plan, its <i>anchor</i>.</p>
+<div class="repeatGrid">
+<div>
+<h3>Four prefixes of four items</h3>
+<p class="note">A, B and C each have two items in a fixed private order. The first prefix uses one A, two Bs and one C. A wins the tie with C. Pick the next three markers for both methods. Each draw can repeat a marker.</p>
+<div class="pathSelect" role="group" aria-label="Markers after the first prefix">
+<label for="mark2">Prefix 2<select id="mark2"><option>A</option><option selected>B</option><option>C</option></select></label>
+<label for="mark3">Prefix 3<select id="mark3"><option>A</option><option>B</option><option selected>C</option></select></label>
+<label for="mark4">Prefix 4<select id="mark4"><option selected>A</option><option>B</option><option>C</option></select></label>
+<button type="button" id="resetPath">Reset B · C · A</button>
+</div>
+<div class="pair">
+<div class="panel">
+<div class="row"><h3 id="priorName">Previous plan</h3><span class="billTotal"><b id="priorBill"></b> of 6</span></div>
+<table class="pathTable" aria-labelledby="priorName" aria-describedby="queueKey">
+<thead><tr><th scope="col">Mark</th><th scope="col">Prefix in order</th><th scope="col">Paid</th></tr></thead>
+<tbody id="priorPath"></tbody></table>
+</div>
+<div class="panel">
+<div class="row"><h3 id="anchorName">First plan</h3><span class="billTotal"><b id="anchorBill"></b> of 6</span></div>
+<table class="pathTable" aria-labelledby="anchorName" aria-describedby="queueKey">
+<thead><tr><th scope="col">Mark</th><th scope="col">Prefix in order</th><th scope="col">Paid</th></tr></thead>
+<tbody id="anchorPath"></tbody></table>
+</div>
+</div>
+<p id="queueKey" class="note"><b class="warn">+A2</b> means a new purchase of A’s second item. <b class="good">A2</b> means reuse. Paid counts distinct answers so far, starting from an empty cache.</p>
+<p id="pathStatus" role="status" aria-atomic="true"></p>
+<p class="note">Only the reviewer sees these queues. A live selector gets prior verdicts and markers alone. On promotion the new incumbent’s just-scored plan becomes its anchor. <a href="docs/ANCHOR-RESULTS.md">See the separate incumbent replay ↗</a></p>
+</div>
+<aside class="panel" aria-labelledby="horizonTitle">
+<div>
+<h3 id="horizonTitle">32 groups of 64</h3>
+<p class="note">Expected distinct answers paid for one model across fixed prefixes of 256. The two methods tie in expectation through three prefixes and separate at four.</p>
+<p class="note">The <a href="scripts/anchor_price.py">exact calculation</a> averages over initial orders, tie breaks and fresh uniform markers. Values are rounded to nine decimals.</p>
+</div>
+<table id="horizon">
+<caption class="sr">Expected cumulative distinct answers, including the first 256. Limit refers to infinitely many prefixes.</caption>
+<thead><tr><th scope="col">Prefixes</th><th scope="col">Previous</th><th scope="col">Anchor</th></tr></thead>
+<tbody id="expectations"></tbody></table>
+</aside>
+</div>
+<p class="note">The <a href="docs/ANCHOR-PROOF.md">optimality result</a> concerns expected cost for a fixed number of equal prefixes with the same minimum count. It assumes uniform orders given prior markers and uniform tie breaking in law. Changing stopping depths or selecting paths by verdict can change the comparison.</p>
+<p class="note"><strong>What if the minimum can change?</strong> At 128 prefixes, a <a href="docs/ANCHOR-MENU.md">different way to assign the groups</a> needs at most 266.38 answers on average. A counting argument requires at least 264.46. The exact minimum is open. The <a href="docs/ANCHOR-RESULTS.md">checkpoint comparison</a> lets the audit stop at different depths.</p>
+</section>
+<section id="archive" aria-labelledby="archiveTitle">
+<div class="kicker">04 / Archived answers · 518 checkpoints · 500 offers</div>
+<h2 id="archiveTitle">What did the audits actually bill?</h2>
+<p class="lead">Each challenger faces the last accepted checkpoint. A rejection keeps the incumbent and its cached answers. Each policy replays the same 18 training runs 32 times.</p>
+<div class="panel" style="margin-top:20px">
+<h3>Saved scores relative to fresh orders</h3>
+<table id="bills">
+<caption class="sr">Policy costs and wrong verdicts across 16,000 offers per policy. Savings and runs won use fresh orders as the baseline.</caption>
+<thead><tr><th scope="col">Policy</th><th scope="col">Paid scores</th><th scope="col">Mean saved</th><th scope="col">95% interval</th><th scope="col">Runs won</th><th scope="col">Wrong verdicts</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<p class="note" id="paired"></p>
+</div>
+<p class="note">Each policy gets credit for exact cache hits. The verdict-only policy shares one order per task and withholds group information. The least-group policy can disclose five bits for each of eight tasks, or 40 bits per offer.</p>
+<p class="note">Here, both the least-group and full-plan policies use 32 equal blocks of consecutive IDs per task. Any leftover items form a separate group. The exchange never marks or moves that group. Full plans reshuffle its positions too. The <a href="coverage.html">separate coverage study</a> spreads leftover items across its 32 groups.</p>
+<p class="note">Each interval uses 10,000 resamples of the 18 whole runs. Wrong verdicts count both false passes and false blocks out of 16,000 offers per policy. The controller ignores all markers here. These replay bills measure paid model answers, with no timing or deployment claim.</p>
+</section>
+</main>
+<footer><span>Slice Audit · Offline demonstration</span><nav aria-label="Evidence"><a href="docs/LEAST.md">Local plan</a><a href="results/least/runs.csv">Bills</a><a href="verify_least.py">Verifier</a><a href="coverage.html">Full plan</a><a href="chains.html">Cache study</a></nav></footer>
+<script>
+"use strict";
+const data = __DATA__;
+const {mark, counts, rows, theory, costs, pair} = data;
+const get = id => document.getElementById(id);
+const put = (id,text) => {get(id).textContent = text};
+const elem = (tag,text,cls) => {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+};
+const fmt = value => value.toLocaleString("en-US");
+const pct = value => (value*100).toFixed(2).replace("-","−") + "%";
+const interval = obj => pct(obj.lo) + " to " + pct(obj.hi);
+const delta = value => value===0 ? "no change in paid scores" :
+  pct(Math.abs(value)) + (value>0 ? " fewer paid scores" : " more paid scores");
+const minimum = counts[mark];
+const peak = Math.max(...counts);
+const firstSwap = rows.find(row=>row.next!==mark && row.decision==="block");
+const misses = rows.filter(row=>row.decision==="ship").length;
+put("target","group " + mark);
+put("repeatMarker","Repeat " + mark + " · false pass");
+put("gain",pct(Math.abs(pair.mean)));
+put("contrast", (pair.mean>0 ? "Fewer" : pair.mean<0 ? "More" : "No change in") +
+    " paid model scores on average when exchanging two labels instead of refreshing the full group sequence.");
+put("interval",interval(pair));
+put("wins",pair.wins + " of 18");
+put("branchNote", "With this first draw fixed, " + misses + " of the 32 second markers " +
+    (misses===1 ? "gives" : "give") + " a false pass. Repeating group " + mark +
+    " preserves the entire order. These branches share one first draw and cannot estimate the overall error rate.");
+
+function measure(n) {
+  const cell = elem("div",n,"measure");
+  const bar = elem("span");
+  bar.style.setProperty("--share",100*n/peak+"%");
+  cell.append(bar);
+  return cell;
+}
+function move(group,before,after) {
+  const line = elem("div",null,"move");
+  line.append(elem("b","Group "+group),measure(before),measure(after));
+  return line;
+}
+const grid = get("markers");
+const squares = Array.from({length:256},()=>elem("span"));
+get("slots").append(...squares);
+function choose(index) {
+  const r = rows[index], same = mark===r.next, wrong = r.decision==="ship";
+  const extra = 256-r.hits, credit = 2*r.calls-r.paid;
+  const verdict = wrong ? "False pass" : "Correct block";
+  Array.from(grid.children).forEach((button,i)=>{
+    button.setAttribute("aria-pressed", String(i===index));
+    button.tabIndex = i===index ? 0 : -1;
+  });
+  put("case",same ? "Keep "+mark : "Swap "+mark+" ↔ "+r.next);
+  const headings = elem("div",null,"move");
+  headings.append(elem("span","Group"),elem("span","First plan"),elem("span","Next plan"));
+  get("moves").replaceChildren(headings,move(mark,minimum,r.value));
+  if (!same) get("moves").append(move(r.next,counts[r.next],minimum));
+  const losses = r.errors + (r.errors===1 ? " error" : " errors");
+  put("change",(same ? "The order stays fixed. " : "Group "+r.next+" inherits the minimum. ") +
+      "The challenger makes " + losses + " in the first 256 slots.");
+  squares.forEach((square,i)=>square.classList.toggle("new",i>=r.hits));
+  put("hits",r.hits+" reused");
+  put("extra",extra+" new");
+  put("inspect","Inspect group "+mark+" IDs ("+r.value+")");
+  get("items").replaceChildren(...r.items.map(id=>{
+    const missed = id%64<62;
+    const tag = elem("span",id+(missed ? " ×" : " ✓"),missed ? "warn" : "good");
+    tag.append(elem("span",missed ? " missed" : " correct","sr"));
+    return tag;
+  }));
+  put("audit","Second audit only / Marker "+r.next);
+  put("verdict",verdict);
+  get("verdict").className = wrong ? "warn" : "good";
+  put("why",wrong ? "The audit clears the challenger despite its 62 losses on the full suite." :
+    r.calls===2048 ? "The audit reaches all 2,048 questions and blocks the challenger." :
+    "The audit blocks the challenger before reaching all 2,048 questions.");
+  put("calls",fmt(r.calls));
+  put("credit",fmt(credit));
+  put("paid",fmt(r.paid));
+  put("equation","Two models × "+fmt(r.calls)+" questions − "+fmt(credit)+
+    " cached reference answers = "+fmt(r.paid)+" paid scores.");
+  put("status","Marker "+r.next+". "+verdict+". Group "+mark+" changes from "+minimum+
+    " to "+r.value+" slots. "+r.hits+" reused in the first 256. "+
+    losses+". "+fmt(r.calls)+" paired questions. "+fmt(r.paid)+" paid scores.");
+}
+rows.forEach((row,i)=>{
+  const button = elem("button",row.next,row.next===mark ? "repeat" : "");
+  button.type = "button";
+  button.dataset.next = row.next;
+  button.setAttribute("aria-label","Marker "+row.next+", "+counts[row.next]+" first-plan slots"+
+    (row.next===mark ? ", repeat the marker" : ""));
+  button.append(elem("small",counts[row.next]));
+  button.addEventListener("click",()=>choose(i));
+  grid.append(button);
+});
+grid.addEventListener("keydown",event=>{
+  if (event.altKey || event.metaKey || event.ctrlKey) return;
+  const i = Array.from(grid.children).indexOf(event.target);
+  if (i<0) return;
+  const targets = {ArrowRight:i+1,ArrowLeft:i-1,ArrowUp:i-8,ArrowDown:i+8,Home:0,End:rows.length-1};
+  if (!Object.hasOwn(targets,event.key)) return;
+  event.preventDefault();
+  const j = targets[event.key];
+  if (j<0 || j>=rows.length) return;
+  choose(j);
+  grid.children[j].focus();
+});
+get("repeatMarker").addEventListener("click",()=>choose(mark));
+get("swap").addEventListener("click",()=>choose(firstSwap.next));
+choose(firstSwap.next);
+
+for (const [id,name] of [["fresh","Fresh orders"],["words","Full plan"],["exchange","Least group"]]) {
+  const reused = theory[id];
+  const label = elem("div",null,"row");
+  label.append(elem("span",name),elem("span",reused.toFixed(2)+" reused · "+(256-reused).toFixed(2)+" new"));
+  const track = elem("div",null,"track");
+  const bar = elem("span",null,id);
+  bar.style.width = 100*reused/256+"%";
+  track.append(bar);
+  get("chart").append(label,track);
+}
+put("bound","8 − "+theory.minimum.toFixed(3)+" ≈ "+(256-theory.exchange).toFixed(3)+" new answers");
+
+const selectors = [get("mark2"), get("mark3"), get("mark4")];
+function showPrefixes(id, words, marks) {
+  const body = get(id+"Path"), paid = new Set();
+  body.replaceChildren();
+  words.forEach((word,i)=>{
+    const row = elem("tr"), label = elem("th"), cell = elem("td");
+    label.scope = "row";
+    label.append(elem("span","Prefix "+(i+1)+", marker ","sr"), marks[i]);
+    // Start each private queue from the front. Cache membership persists.
+    const ranks = {A:0, B:0, C:0}, queue = elem("div",null,"queue");
+    for (const group of word) {
+      const item = group + (++ranks[group]), fresh = !paid.has(item);
+      const badge = elem("span",(fresh ? "+" : "")+item, fresh ? "purchase" : "reuse");
+      badge.append(elem("i",fresh ? " new, " : " reused, ","sr"));
+      queue.append(badge);
+      paid.add(item);
+    }
+    cell.append(queue);
+    row.append(label,cell,elem("td",paid.size));
+    body.append(row);
+  });
+  put(id+"Bill",paid.size);
+  return paid;
+}
+function showPath() {
+  const path = selectors.map(s=>s.value).join(""), marks = "A"+path;
+  const plans = data.paths[path];
+  const prior = showPrefixes("prior",plans.prior,marks);
+  const anchor = showPrefixes("anchor",plans.anchor,marks);
+  const more = [...prior].filter(x=>!anchor.has(x));
+  const detail = more.length && prior.size>anchor.size ?
+    "The previous plan adds "+more.join(" and ")+" as well as A2. Only A’s queue can grow when every swap starts at the anchor." :
+    anchor.size===4 ? "B keeps both slots. All later items are already in the cache." :
+    more.length ? "Both methods add one item. The previous plan adds "+more[0]+" and the anchor adds A2." :
+    "Both methods add A2 once and reuse every other answer.";
+  put("pathStatus", "Previous plan "+prior.size+". Anchor "+anchor.size+". "+detail);
+}
+selectors.forEach(control=>control.addEventListener("change",showPath));
+get("resetPath").addEventListener("click",()=>{
+  selectors.forEach((control,i)=>{control.value="BCA"[i]});
+  showPath();
+});
+showPath();
+for (const {prefixes,prior,anchor} of data.horizon) {
+  const row = elem("tr",null,prefixes===4 ? "on" : "");
+  const label = elem("th",prefixes===null ? "Limit" : prefixes);
+  label.scope = "row";
+  row.append(label,elem("td",prior),elem("td",anchor));
+  get("expectations").append(row);
+}
+
+const columns = Array.from(get("bills").tHead.rows[0].cells,c=>c.textContent);
+for (const cost of costs) {
+  const tr = elem("tr",null,cost.id==="least" ? "on" : "");
+  const name = elem("th",cost.name);
+  name.scope = "row";
+  tr.append(name);
+  const fresh = cost.id==="fresh";
+  const fields = [fmt(cost.paid),fresh ? "Baseline" : pct(cost.mean),
+    fresh ? "—" : interval(cost),fresh ? "—" : cost.wins+" / 18",fmt(cost.errors)];
+  fields.forEach((value,i)=>{
+    const cell = elem("td");
+    const label = elem("span",columns[i+1],"narrow");
+    label.setAttribute("aria-hidden","true");
+    cell.append(label,elem("span",value));
+    tr.append(cell);
+  });
+  get("results").append(tr);
+}
+put("paired","Compared directly with the full plan, the exchange yielded "+delta(pair.mean)+
+    " on average. It won "+pair.wins+" of 18 runs. Savings equal one minus the ratio of the two bills within each run.");
+</script>
+</body>
+</html>

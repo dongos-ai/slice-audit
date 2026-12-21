@@ -1,0 +1,7 @@
+mixture,size,seed,steps,first,last,items,identity,file
+falcon-with-cc-top-tulu-10p,1B,2,28,2500,69369,13598,9ca00424ef57bd7a182b77a6b2d0d302378691370a46f4ce7257ccea786b8c7f,falcon-with-cc-top-tulu-10p-1B-2.npz
+falcon-with-cc-top-tulu-10p,1B,4,28,2500,69369,13598,9ca00424ef57bd7a182b77a6b2d0d302378691370a46f4ce7257ccea786b8c7f,falcon-with-cc-top-tulu-10p-1B-4.npz
+falcon-with-cc-top-tulu-10p,1B,5,28,2500,69369,13598,9ca00424ef57bd7a182b77a6b2d0d302378691370a46f4ce7257ccea786b8c7f,falcon-with-cc-top-tulu-10p-1B-5.npz
+falcon-with-cc-top-tulu-10p,750M,2,51,1250,63589,13598,9ca00424ef57bd7a182b77a6b2d0d302378691370a46f4ce7257ccea786b8c7f,falcon-with-cc-top-tulu-10p-750M-2.npz
+falcon-with-cc-top-tulu-10p,750M,14,23,1250,28257,13598,9ca00424ef57bd7a182b77a6b2d0d302378691370a46f4ce7257ccea786b8c7f,falcon-with-cc-top-tulu-10p-750M-14.npz
+falcon-with-cc-top-tulu-10p,750M,15,23,1250,28257,13598,9ca00424ef57bd7a182b77a6b2d0d302378691370a46f4ce7257ccea786b8c7f,falcon-with-cc-top-tulu-10p-750M-15.npz

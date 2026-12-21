@@ -1,0 +1,62 @@
+{
+  "tensor": "gpt_neox.layers.8.input_layernorm.bias",
+  "index": 0,
+  "rows": [
+    {
+      "step": 100000,
+      "offset": 602716032,
+      "bits": "208a",
+      "value": 0.0088653564453125,
+      "sha256": "dffd69f65bbe1dbd67ac570d51dac14a87d08a2d436f4abddfbc73d755c4ae76"
+    },
+    {
+      "step": 120000,
+      "offset": 602716032,
+      "bits": "2038",
+      "value": 0.00823974609375,
+      "sha256": "237a8f2b0a266435b7fa4c8e5be1fe2379b8fa5ca3c76cd2a875f76aae066255"
+    },
+    {
+      "step": 138000,
+      "offset": 1516448064,
+      "bits": "2006",
+      "value": 0.0078582763671875,
+      "sha256": "109a9395a3ad73ba0fdc40b5aa9b4017112d84b30606f8c38b2ba18e8cf3fb45"
+    },
+    {
+      "step": 139000,
+      "offset": 1516448064,
+      "bits": "200a",
+      "value": 0.0078887939453125,
+      "sha256": "467c8ec4d04a227f8d12d6b5466682a319d4cd6ed0c7aa74ac3682499906f774"
+    },
+    {
+      "step": 140000,
+      "offset": 602716032,
+      "bits": "2001",
+      "value": 0.00782012939453125,
+      "sha256": "38fd55f9aabe4dc00c6e1237e83046f5885b218803914bb1f78a469d036892f9"
+    },
+    {
+      "step": 141000,
+      "offset": 1516448064,
+      "bits": "1ff6",
+      "value": 0.00777435302734375,
+      "sha256": "e9eff5dfeaa18c5dc3a72e765ec057ec9f0e48bdb5ef4b5f2a49e65b6be6b53d"
+    },
+    {
+      "step": 142000,
+      "offset": 1516448064,
+      "bits": "2002",
+      "value": 0.0078277587890625,
+      "sha256": "919c497de25d454d07761c6b5bac0a826d7860ab4f1ecb3ca5b498d7a15d67c5"
+    },
+    {
+      "step": 143000,
+      "offset": 1516448064,
+      "bits": "1ffd",
+      "value": 0.007801055908203125,
+      "sha256": "a6a56cde55884e823bdb1ba78f5c75a7b9ff16ea148f6040acef3faf6411c20a"
+    }
+  ]
+}

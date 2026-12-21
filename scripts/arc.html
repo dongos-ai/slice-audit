@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a saved question costs · Slice Audit</title>
+<style>
+:root{
+ --paper:#f6f7f3;--ink:#112b2a;--muted:#45625d;--rule:#cad7d1;--green:#006e58;
+ --rust:#983b20;--clay:#c3724c;--pale:#e0eee8;--mint:#a7efcf;--blue:#92bbc5;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1190px,92%);margin:auto}
+header,nav,.brand,footer,.line,.tools,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+header,.line,footer{justify-content:space-between}
+header{padding:23px 0;border-bottom:1px solid var(--rule)}
+.brand{gap:10px;font-weight:700;letter-spacing:-.65px;font-size:21px}
+.brand small{font-weight:500;color:var(--muted);font-size:15px;letter-spacing:0;border-left:1px solid var(--rule);padding-left:13px;margin-left:3px}
+nav{gap:20px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--rust)}
+nav,footer{font-size:14px;font-weight:600}
+section,footer{padding:38px 0;border-top:1px solid var(--rule)}
+h1,h2,h3,p{margin:0}
+p+p{margin-top:12px}
+h1,h2{font:normal clamp(35px,4vw,51px)/1.04 var(--serif);letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(47px,5.9vw,76px);margin:16px 0 20px}
+em{color:var(--green)}
+h3{font-size:21px;letter-spacing:-.03em;line-height:1.25}
+.kicker{font:600 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+.hero,.split,.end{display:grid;gap:clamp(16px,3vw,40px);grid-template-columns:1.08fr 1fr}
+.hero{align-items:center;border:0;padding:48px 0}
+.split{grid-template-columns:1.05fr 1fr;gap:17px;margin-top:20px}
+.end h2{margin-bottom:15px}
+.lede{font-size:clamp(17px,1.55vw,20px);max-width:54ch}
+.subtle,small{color:var(--muted);font-size:14px}
+.panel{border:1px solid var(--rule);border-radius:15px;padding:clamp(17px,2.2vw,28px);background:white}
+.dark{background:var(--ink);color:white;border-color:var(--ink)}
+.dark .kicker,.dark strong{color:var(--mint)}
+.dark .subtle,.dark small{color:#c7ddd6}
+.explain{margin-top:14px;max-width:86ch}
+select,button{font:600 14px/1.35 "Segoe UI",Arial,sans-serif;color:var(--ink);border:1px solid #a9bdb4;border-radius:7px;padding:9px 12px;background:white;cursor:pointer}
+button:hover:enabled{background:var(--pale)}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--green);border-color:var(--green);color:white}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #df7622;outline-offset:3px}
+.tools{gap:7px;margin-top:16px}
+label{font-weight:600;font-size:14px}
+.dark button{border-color:#72928b;background:transparent;color:white}
+.dark button:hover:enabled,.dark button[aria-pressed=true]{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+#headline{font:normal clamp(42px,4.9vw,61px)/1.08 var(--serif);letter-spacing:-.04em;color:var(--mint);margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}
+th,td{text-align:right;padding:8px 0 8px 5px;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left;padding-left:0}
+tbody th{font-weight:500}
+.dark th,.dark td{border-color:#3c5955}
+.dark .focus{color:var(--mint)}
+thead{font-size:13px}
+.legend{gap:6px 14px;font-size:14px;color:var(--muted);margin:10px 0}
+.legend i{display:inline-block;width:12px;height:12px;background:var(--green);margin-right:5px;border-radius:2px}
+.legend span+span i{background:var(--blue)}
+#bars>div{margin-top:14px}
+.track{display:flex;background:#edf1ef;border-radius:3px;overflow:hidden;height:23px;margin:5px 0 2px}
+.track i{background:var(--green)}
+.track i+i{background:var(--blue)}
+#difference{background:var(--pale);padding:13px 15px;border-radius:8px;margin-top:20px}
+#bars .line{gap:5px}
+#order{margin-top:8px}
+#switches{margin-top:18px}
+.plot{display:grid;grid-template-columns:45px 1fr;align-items:center;gap:4px}
+#path{width:100%;height:166px;display:block}
+.axis{display:grid;grid-template-rows:repeat(6,26px);font:13px/26px var(--mono);color:var(--muted)}
+.load-slider{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:9px}
+input[type=range]{width:100%;accent-color:var(--green);margin:0;cursor:pointer}
+#loadInfo{border-left:3px solid var(--green);padding-left:12px;margin:14px 0}
+#loadInfo strong{display:block}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+#workPlot{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:3px;height:138px;align-items:stretch;margin:22px 0 10px}
+#workPlot button{border:0;border-radius:2px;background:linear-gradient(to bottom,#f0f4f1 49%,#78918b 49% 51%,#f0f4f1 51%);position:relative;padding:0}
+#workPlot i{display:block;position:absolute;left:0;right:0;background:var(--green)}
+#workPlot i.bad{background:var(--clay)}
+#workPlot button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:0}
+#workPlot button:focus-visible{outline:3px solid #df7622;z-index:2}
+#workPlot button:nth-child(-n+3){border-bottom:4px solid var(--ink)}
+#workPlot button:hover{box-shadow:inset 0 0 0 2px var(--green)}
+#workRepeat{gap:9px}
+#replayText{margin-top:14px}
+#pricing{margin-top:17px}
+#pricing .split{gap:clamp(18px,3vw,40px)}
+#pricing .tools{margin-top:0}
+#pricing h3{margin-bottom:7px}
+.price-input{display:grid;grid-template-columns:1fr 106px;gap:12px;align-items:center;margin:6px 0 10px}
+#price{border:1px solid #a9bdb4;border-radius:7px;padding:8px;color:var(--ink);font:600 16px var(--mono)}
+#price[aria-invalid=true]{border-color:var(--rust)}
+#priceError{color:var(--rust);margin-bottom:8px}
+#priceTally{margin-top:17px;font-size:17px;font-weight:600}
+#priceBar{display:flex;height:12px;gap:0;border-radius:3px;overflow:hidden;margin:8px 0 12px}
+#priceBar i{background:var(--green)}
+#priceBar i+i{background:var(--blue)}
+#priceBar i+i+i{background:var(--clay)}
+.price-detail{background:var(--paper);border-radius:10px;padding:clamp(12px,2vw,21px);overflow-wrap:anywhere}
+#priceSelected{font:normal clamp(25px,2.8vw,36px)/1.12 var(--serif);letter-spacing:-.035em;margin:14px 0 7px}
+#priceSelected[data-sign="1"]{color:var(--green)}
+#priceSelected[data-sign="-1"]{color:var(--rust)}
+#priceEquation{font:14px/1.5 var(--mono)}
+#priceTotal{margin-top:8px;overflow-wrap:anywhere}
+#workCompare,#history{margin-top:13px}
+#history{font-size:14px}
+#history td{white-space:nowrap}
+#warm[hidden]{display:none}
+#trial{font-size:14px}
+#trial a{display:inline-block;margin:8px 12px 0 0}
+@media(max-width:890px){
+ .hero,.split,.end{grid-template-columns:1fr}
+ .hero{padding:32px 0}
+ .lede{max-width:none}
+ section,footer{padding:28px 0}
+ .brand small{display:none}
+}
+@media(max-width:520px){
+ nav{gap:12px}
+ .tools{gap:5px}
+ .tools button{padding:8px;font-size:13px}
+ .panel{padding:15px}
+ table,thead,#history{font-size:12px}
+ th,td{padding:7px 0 7px 3px}
+ .legend{font-size:13px}
+ .line{gap:5px}
+ .line>.tools{margin-top:8px}
+ #workPlot{gap:2px}
+ #bars .subtle{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+ <rect width="32" height="32" rx="8" fill="#112b2a"/><path d="M7 10h18M7 16h13M7 22h8" stroke="white" stroke-width="2.2"/><circle cx="24" cy="22" r="3" fill="#a7efcf"/></svg>
+ Slice Audit <small>GPU timings</small></div>
+ <nav aria-label="Contents"><a href="#timed">Wall time</a><a href="#replay">Work</a><a href="docs/ARC-CHAIN.md">Protocol ↗</a></nav>
+</header>
+<main>
+ <noscript><a href="results/arc-chain/figure.svg">View the measured timings</a> or enable JavaScript to explore.</noscript>
+ <section class="hero">
+  <div>
+   <div class="kicker">Pythia-2.8B / 138k to 143k · ARC</div>
+   <h1>Do fewer scores<br><em>save time?</em></h1>
+   <p class="lede">Six checkpoints share one GPU. Each audit compares two neighbors. Keeping the same question order across audits can save work on their common model, but switching weights takes time.</p>
+   <p class="subtle">Shared order keeps one shuffle per task. Fresh order reshuffles each comparison. Both reuse previously scored answers and begin with an empty cache. A census scores every question on all six models.</p>
+  </div>
+  <div class="panel dark">
+   <div class="kicker">Shared order compared with</div>
+   <div class="tools" id="base" role="group" aria-label="Time and work comparator">
+    <button data-policy="fresh">Fresh order</button><button data-policy="census">Full census</button>
+   </div>
+   <div id="headline" aria-live="polite"></div>
+   <p id="paired"></p>
+   <table aria-label="Paired changes"><thead><tr><th>Cycle</th><th>Scores</th><th>Elapsed</th></tr></thead><tbody id="changes"></tbody></table>
+   <p class="subtle">Median of three paired percentage changes. A minus sign means shared used less. Each policy ran once per cycle.</p>
+  </div>
+ </section>
+ <section id="timed">
+  <div class="kicker">01 / Nine live trials</div>
+  <div class="line">
+   <h2>Where did the seconds go?</h2>
+   <div class="tools" id="cycles" role="group" aria-label="Measured cycle">
+    <button data-cycle="0">Cycle 0</button><button data-cycle="1">Cycle 1</button><button data-cycle="2">Cycle 2</button>
+   </div>
+  </div>
+  <p id="order" class="subtle"></p>
+  <div class="split">
+   <div class="panel">
+    <h3>Elapsed time per chain</h3>
+    <div class="legend"><span><i></i>Model loads</span><span><i></i>All other work</span></div>
+    <div id="bars"></div>
+    <p id="difference" aria-live="polite"></p>
+    <p class="subtle">Loads include releasing the previous model, checking the file hash and preparing the next model. Remaining time includes tokenization, inference, selection and cache operations.</p>
+   </div>
+   <div class="panel">
+    <h3>Which model was resident?</h3>
+    <div class="tools" id="policy" role="group" aria-label="Inspect a loading sequence">
+     <button data-policy="census">Census</button><button data-policy="fresh">Fresh</button><button data-policy="shared">Shared</button>
+    </div>
+    <div id="switches">
+     <div class="plot">
+      <div class="axis" aria-hidden="true"><span>143k</span><span>142k</span><span>141k</span><span>140k</span><span>139k</span><span>138k</span></div>
+      <svg id="path" viewBox="0 0 500 166" preserveAspectRatio="none" role="img" aria-label="Checkpoint by load number"></svg>
+     </div>
+     <div class="load-slider">
+      <button id="previous" aria-label="Previous load">←</button>
+      <input type="range" min="1" max="6" step="1" id="load" value="1" aria-label="Model load number">
+      <button id="next" aria-label="Next load">→</button>
+     </div>
+     <div id="loadInfo" aria-live="polite"></div>
+     <p class="subtle" id="switchText"></p>
+    </div>
+   </div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+   <h3>Throughput including every load</h3>
+   <table id="history"><thead><tr><th>Policy</th><th>Scores</th><th>Choices</th><th>Loads</th><th>Scores/s</th></tr></thead><tbody id="rates"></tbody></table>
+   <p class="subtle">One score means one model answering one question, regardless of its number of choices. The timer runs from the start of the chain through the last decision and GPU synchronization. Census validation follows timing.</p>
+   <details><summary>Memory and source files</summary>
+    <table><thead><tr><th>Peak GiB</th><th>GPU allocated</th><th>Host process</th></tr></thead><tbody id="memory"></tbody></table>
+    <div id="trial"></div>
+   </details>
+  </div>
+ </section>
+ <section id="replay">
+  <div class="kicker">02 / 32 draws from the recorded census</div>
+  <h2>How much work did each draw require?</h2>
+  <p class="explain">Only draws 0, 1 and 2 were timed. The remaining 29 replay the same six models’ answers under different question orders. No seconds are inferred from those counts.</p>
+  <div class="split">
+   <div class="panel">
+    <h3 id="drawTitle"></h3>
+    <div class="tools" id="baseWork" role="group" aria-label="Work and time comparator">
+      <button data-policy="fresh">Fresh order</button><button data-policy="census">Full census</button>
+    </div>
+    <div id="workPlot" role="group" aria-label="Score savings per replay"></div>
+    <div class="line subtle"><span>0 · 1 · 2 timed</span><span>31</span></div>
+    <p class="subtle explain">Above the line, shared paid for fewer scores. Below it, shared paid for more. The dark underline marks timed draws.</p>
+    <p id="workCompare"></p>
+   </div>
+   <div class="panel">
+    <div class="line" id="workRepeat"><h3>Score accounting</h3><div><label for="draw">Draw </label><select id="draw"></select></div></div>
+    <p id="replayText" aria-live="polite"></p>
+    <table><thead><tr><th>Scores</th><th>Fresh</th><th>Shared</th></tr></thead><tbody id="bill"></tbody></table>
+    <p class="subtle">Each requested pair needs two model scores. Subtract hits from the previous audit and add unused reference scores bought in advance. Both policies prefetch up to 512 reference questions per active task. Candidates still advance in batches of 64.</p>
+   </div>
+  </div>
+  <div class="panel" id="pricing" role="region" aria-labelledby="priceTitle">
+   <div class="kicker">Post hoc · Shared vs. fresh order</div>
+   <h3 id="priceTitle">When does a model load change the winner?</h3>
+   <p class="subtle">Count each paid score as one unit and each model load as λ units. Both orders use the same prefetch window. This hypothetical price uses no <a href="#timed">measured times</a> and makes no prediction in seconds.</p>
+   <div class="split">
+    <div>
+     <label for="price">Price per load (λ) in question scores</label>
+     <div class="price-input">
+      <input type="range" id="priceSlider" min="0" max="1000" step="0.5" value="0" aria-label="Price per load in question scores">
+      <input type="number" id="price" min="0" step="any" inputmode="decimal" value="0" aria-describedby="priceError">
+     </div>
+     <div id="priceError" class="subtle" role="alert" hidden>Enter a nonnegative price within numeric range.</div>
+     <div class="tools">
+      <button id="priceZero">Scores only</button>
+      <button id="priceTie" hidden>Try a tie</button>
+     </div>
+     <div aria-live="polite" aria-atomic="true">
+      <div id="priceTally"></div>
+      <div id="priceBar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p id="priceTotal" class="subtle"></p>
+     </div>
+    </div>
+    <div class="price-detail">
+     <div class="line"><b>Fresh cost − shared cost</b><div><label for="priceDraw">Draw </label><select id="priceDraw"></select></div></div>
+     <div aria-live="polite" aria-atomic="true">
+      <div id="priceSelected"></div>
+      <p id="priceEquation" class="subtle"></p>
+      <p id="priceThreshold"></p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <p class="explain" id="errors"></p>
+  <p class="subtle">A full check blocks if either ARC task loses more than three percentage points of accuracy. The <a href="docs/DIFFERENCE.md">error bound</a> requires a fixed chain. Reusing an exposed order for an adaptive model can invalidate it.</p>
+ </section>
+ <section class="end">
+  <div>
+   <div class="kicker">03 / Scope</div>
+   <h2>One machine, three cycles</h2>
+   <p id="device"></p>
+   <p class="subtle">The order rotates across cycles. The operating system may keep model files in memory. Three paired timings on a shared desktop cannot establish a population effect. The 32 draws add no independent training runs.</p>
+   <p class="subtle"><a href="identity.html">Why these checkpoint identities matter</a> · <a href="docs/ARC.md">Read the ARC study</a></p>
+  </div>
+  <div class="panel" id="warm" hidden>
+   <h3>When the reference is already scored</h3>
+   <p class="explain">A separate benchmark compares 142k to 143k. It starts with reference answers and the candidate already loaded. These medians cover three runs per method and exclude checkpoint loading.</p>
+   <table><thead><tr><th>Candidate</th><th>Scores</th><th>Seconds</th><th>Scores/s</th></tr></thead><tbody id="warmRows"></tbody></table>
+   <p class="subtle">Each column has its own median. This single comparison has a different starting point from the five-comparison chain.</p>
+  </div>
+ </section>
+</main>
+<footer>
+ <span>Slice Audit · Offline GPU timings</span>
+ <nav aria-label="Evidence"><a href="results/arc-chain/timings.csv">Live timings</a><a href="results/arc-chain/work.csv">Replay work</a><a href="docs/ARC-CHAIN.md">Protocol</a><a href="chains.html">DataDecide chains</a></nav>
+</footer>
+<script type="application/json" id="data">__ARC_DATA__</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const D=JSON.parse(get("data").textContent),arms=["census","fresh","shared"];
+const names={census:"Census",fresh:"Fresh",shared:"Shared",fixed:"Fixed",uniform:"Uniform",routed:"Routed"};
+const fmt=x=>x.toLocaleString("en-US");
+const sec=x=>x.toFixed(2)+" s";
+const pct=x=>(Math.abs(x)*100).toFixed(1)+"%";
+const sign=x=>x>0?"−"+pct(x):x<0?"+"+pct(x):"0.0%";
+const saving=(r,k)=>1-r.shared[k]/r[base][k];
+const width=x=>(100*x).toFixed(5)+"%";
+const tr=(name,items)=>`<tr><th scope="row">${name}</th>${items.map(x=>`<td>${x}</td>`).join("")}</tr>`;
+const press=(id,field,value)=>{for(const b of get(id).children)b.setAttribute("aria-pressed",String(b.dataset[field]===String(value)))};
+const output=(id,value)=>{get(id).textContent=value};
+let cycle=0,base="fresh",policy="shared";
+const load=get("load"),draw=get("draw");
+function headline(){
+ const summary=D.summary.elapsed_s[base],m=summary.median_reduction;
+ press("base","policy",base);press("baseWork","policy",base);
+ output("headline",m===0?"No median change":`${pct(m)} ${m>0?"less":"more"} time`);
+ output("paired",`Shared finished sooner in ${summary.wins} of 3 cycles against ${names[base].toLowerCase()}. ${summary.wins===3?"All three measured cycles favored it.":"It did not win every cycle."}`);
+ get("changes").innerHTML=D.work.slice(0,3).map((r,i)=>tr(i,[sign(saving(r,"questions")),sign(saving(r,"elapsed_s"))])).join("");
+ get("changes").children[cycle].className="focus";
+}
+function timing(){
+ const row=D.work[cycle],max=Math.max(...arms.map(a=>row[a].elapsed_s));
+ press("cycles","cycle",cycle);
+ output("order",`Measured order · ${arms.map((_,i)=>names[arms[(i+cycle)%3]]).join(" → ")}`);
+ get("bars").innerHTML=arms.map(a=>{
+   const r=row[a],other=r.elapsed_s-r.model_s;
+   return `<div><div class="line"><b>${names[a]}</b><b>${sec(r.elapsed_s)}</b></div>
+     <div class="track" aria-hidden="true"><i style="width:${width(r.model_s/max)}"></i><i style="width:${width(other/max)}"></i></div>
+     <div class="subtle">${sec(r.model_s)} loading · ${sec(other)} other work</div></div>`;
+ }).join("");
+ const shared=row.shared,ref=row[base],total=ref.elapsed_s-shared.elapsed_s,loading=ref.model_s-shared.model_s;
+ const change=x=>Math.abs(x)<.005?"no change":sec(Math.abs(x))+(x>0?" less":" more");
+ get("difference").innerHTML=`<b>Shared vs. ${names[base].toLowerCase()} · ${change(total)} overall</b><br>Loading took ${change(loading)}. Other work took ${change(total-loading)}.`;
+ get("rates").innerHTML=arms.map(a=>tr(names[a],[fmt(row[a].questions),fmt(row[a].choices),row[a].loads,row[a].questions_s.toFixed(2)])).join("");
+ get("memory").innerHTML=arms.map(a=>tr(names[a],[(row[a].peak_bytes/2**30).toFixed(2),(row[a].host_peak_kib/2**20).toFixed(2)])).join("");
+ get("trial").innerHTML=arms.map(a=>`<a href="results/arc-chain/runs/${cycle}-${a}.json">${names[a]} record</a>`).join("");
+}
+function trace(){
+ const row=D.work[cycle][policy],events=row.path;
+ press("policy","policy",policy);
+ load.max=events.length;
+ const k=+load.value-1,e=events[k];
+ get("previous").disabled=k===0;get("next").disabled=k===events.length-1;
+ const x=i=>13+474*i/(events.length-1),y=i=>18+26*(143-events[i].step/1000);
+ const lines=Array.from({length:6},(_,i)=>`<path d="M0 ${18+26*i}H500" stroke="#d1dbd5"/>`);
+ const curve=events.map((_,i)=>`${i?"L":"M"}${x(i)} ${y(i)}`).join(" ");
+ const points=events.map((_,i)=>`<circle cx="${x(i)}" cy="${y(i)}" r="3.7" fill="#006e58"/>`);
+ const graph=get("path");
+ graph.innerHTML=lines.join("")+`<path d="M${x(k)} 3V163" stroke="#983b20" stroke-dasharray="4 3"/>
+   <path d="${curve}" fill="none" stroke="#006e58" stroke-width="2.2"/>`+points.join("")+
+   `<circle cx="${x(k)}" cy="${y(k)}" r="7.5" stroke="white" stroke-width="2" fill="#983b20"/>`;
+ graph.setAttribute("aria-label",names[policy]+" load sequence in thousands of steps, "+events.map(ev=>ev.step/1000).join(", "));
+ const title=`Load ${k+1} of ${events.length} · ${e.step/1000}k · ${sec(e.seconds)}`;
+ load.setAttribute("aria-valuetext",title);
+ get("loadInfo").innerHTML=`<strong>${title}</strong>${fmt(e.questions)} scores across ${e.submissions} ${e.submissions===1?"submission":"submissions"}`;
+ output("switchText",`${events.length-6} reloads after accounting for each model’s first load. Each point is one load, spaced by sequence number. Move the slider to inspect it.`);
+}
+function plot(){
+ const s=D.summary.questions[base],gains=D.work.map(r=>saving(r,"questions"));
+ const max=Math.max(.000001,...gains.map(Math.abs));
+ output("drawTitle",`Paid scores vs. ${names[base].toLowerCase()}`);
+ for(const [i,value] of gains.entries()){
+   const b=get("workPlot").children[i],highlight=i===+draw.value;
+   b.title=`Draw ${i} · ${sign(value)} scores · ${i<3?"timed":"replay only"}`;
+   b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",String(highlight));
+   b.innerHTML=`<i class="${value<0?"bad":""}" style="${value>=0?"bottom":"top"}:50%;height:${width(.48*Math.abs(value)/max)}"></i>`;
+ }
+ output("workCompare",`Across 32 draws, shared paid for fewer scores in ${s.wins} than ${names[base].toLowerCase()}. Median paired change was ${sign(s.median_reduction)}.`);
+}
+function accounting(){
+ const i=+draw.value,row=D.work[i],value=saving(row,"questions");
+ output("replayText",`Draw ${i} · ${i<3?"also timed":"replay only"} · ${sign(value)} scores vs. ${names[base].toLowerCase()}`);
+ const formula=[
+  ["Both models",r=>r.questions+r.reused-r.unused],
+  ["− cache hits",r=>r.reused],["+ unused",r=>r.unused],
+  ["Paid scores",r=>r.questions],["Loads",r=>r.loads],
+  ["Wrong decisions",r=>r.false_clear+r.false_block]
+ ];
+ get("bill").innerHTML=formula.map(([name,calc])=>tr(name,[fmt(calc(row.fresh)),fmt(calc(row.shared))])).join("");
+ priceWork();
+}
+// Only the replay purchases and model loads enter this sensitivity analysis.
+const costs=D.work.map(({fresh,shared})=>{
+ const q=fresh.questions-shared.questions,l=fresh.loads-shared.loads;
+ const tie=l!==0 && -q/l>=0 ? Math.abs(q/l) : null;
+ return {q,l,tie};
+});
+const price=get("price"),priceSlider=get("priceSlider"),priceDraw=get("priceDraw");
+const units=x=>x.toLocaleString("en-US",{maximumSignificantDigits:12});
+const signed=x=>(x>0?"+":x<0?"−":"")+units(Math.abs(x));
+function priceRange({q,l,tie}){
+ if(tie===null){
+   if(q===0 && l===0)return "Both orders cost the same at every nonnegative price.";
+   return (q>0?"Shared":"Fresh")+" costs less at every nonnegative price.";
+ }
+ const low=l<0?"Shared":"Fresh",high=l>0?"Shared":"Fresh";
+ if(tie===0)return "A free load gives a tie. "+high+" costs less at every positive price.";
+ return `${low} costs less below λ = ${units(tie)}. The orders tie there. ${high} costs less above it.`;
+}
+function priceWork(){
+ const i=+draw.value,r=costs[i],p=price.valueAsNumber;
+ priceDraw.value=i;
+ const loadsF=totals("fresh","loads"),loadsS=totals("shared","loads");
+ const good=p>=0 && Number.isFinite(p*(loadsF+loadsS));
+ price.setAttribute("aria-invalid",String(!good));
+ get("priceError").hidden=good;
+ const target=r.tie!==null?i:costs.findIndex(c=>c.tie!==null);
+ get("priceTie").hidden=target<0;
+ if(target>=0){
+   output("priceTie",`Tie draw ${target} at λ = ${units(costs[target].tie)}`);
+   get("priceTie").onclick=()=>{
+     price.value=costs[target].tie;
+     if(target===i)priceWork();else selectDraw(target);
+   };
+ }
+ output("priceThreshold",priceRange(r));
+ if(!good){
+   for(const id of ["priceSelected","priceTally","priceEquation","priceTotal"])output(id,"");
+   for(const bar of get("priceBar").children)bar.style.width="0";
+   return;
+ }
+ if(p>+priceSlider.max)priceSlider.max=Math.ceil(p);
+ priceSlider.value=p;
+ const delta=costs.map(c=>c.q+p*c.l);
+ const wins=delta.filter(x=>x>0).length,ties=delta.filter(x=>x===0).length;
+ const losses=delta.length-wins-ties;
+ output("priceTally",`Shared · ${wins} ${wins===1?"win":"wins"} · ${ties} ${ties===1?"tie":"ties"} · ${losses} ${losses===1?"loss":"losses"}`);
+ [wins,ties,losses].forEach((n,k)=>get("priceBar").children[k].style.width=width(n/delta.length));
+ // Subtract the aggregate counts first so equal load totals cancel exactly.
+ const q=totals("fresh","questions")-totals("shared","questions"),sum=q+p*(loadsF-loadsS);
+ const purchases=q===0?"both bought the same number of scores"
+   :`shared bought ${fmt(Math.abs(q))} ${q>0?"fewer":"more"} scores`;
+ output("priceTotal",loadsF===loadsS
+   ? `Across ${delta.length} draws, ${purchases}. With ${fmt(loadsF)} model loads each, fresh minus shared stays at ${signed(sum)} units for every λ.`
+   : `Across ${delta.length} draws, fresh minus shared is ${signed(sum)} units. Fresh needed ${fmt(loadsF)} loads and shared needed ${fmt(loadsS)}.`);
+ const d=delta[i];
+ get("priceSelected").dataset.sign=Math.sign(d);
+ output("priceSelected",`${signed(d)} units · ${d>0?"shared wins":d<0?"fresh wins":"tie"}`);
+ output("priceEquation",`${signed(r.q)} scores ${r.l<0?"−":"+"} ${fmt(Math.abs(r.l))} loads × ${units(p)}`);
+}
+function selectCycle(n){
+ cycle=n;load.value=1;draw.value=n;
+ headline();timing();trace();plot();accounting();
+}
+function selectDraw(n){
+ if(n<3){selectCycle(n);return}
+ draw.value=n;plot();accounting();
+}
+for(const id of ["base","baseWork"]){
+ for(const b of get(id).children) b.onclick=()=>{base=b.dataset.policy;headline();timing();plot();accounting()};
+}
+for(const b of get("cycles").children) b.onclick=()=>selectCycle(+b.dataset.cycle);
+for(const b of get("policy").children) b.onclick=()=>{policy=b.dataset.policy;load.value=1;trace()};
+load.oninput=trace;
+get("previous").onclick=()=>{load.stepDown();trace()};
+get("next").onclick=()=>{load.stepUp();trace()};
+D.work.forEach((row,i)=>{
+ draw.add(new Option(i,i));
+ priceDraw.add(new Option(i,i));
+ const button=document.createElement("button");button.onclick=()=>selectDraw(i);get("workPlot").append(button);
+});
+draw.onchange=()=>selectDraw(+draw.value);
+priceDraw.onchange=()=>selectDraw(+priceDraw.value);
+price.oninput=priceWork;
+priceSlider.oninput=()=>{price.value=priceSlider.value;priceWork()};
+get("priceZero").onclick=()=>{priceSlider.max=1000;price.value=0;priceWork()};
+const blocks=D.work[0].census.truth.filter(x=>x==="block").length;
+const totals=(a,k)=>D.work.reduce((sum,row)=>sum+row[a][k],0);
+const errorText=a=>`${names[a]} had ${totals(a,"false_clear")} false clearances and ${totals(a,"false_block")} false blocks.`;
+output("errors",`The full suite blocked ${blocks} of five comparisons. Over 32 draws per policy, ${errorText("fresh")} ${errorText("shared")} ${blocks===0?"Without true failures, these runs cannot measure false clearance.":blocks===5?"Without true passes, these runs cannot measure false blocks.":""}`);
+output("device",`${D.device}. All recorded predictions matched the separate full-suite run, including answers bought early and never needed. Agreement on queried answers does not guarantee a correct early decision.`);
+if(Object.keys(D.warm).length){
+ get("warm").hidden=false;
+ get("warmRows").innerHTML=["uniform","fixed","routed","census"].map(a=>{
+   const r=D.warm[a];return tr(names[a],[fmt(r.questions),r.elapsed_s.toFixed(2),r.questions_s.toFixed(2)]);
+ }).join("");
+}
+selectCycle(0);
+</script>
+</body>
+</html>

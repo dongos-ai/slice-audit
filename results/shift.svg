@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="476" viewBox="0 0 1060 476" role="img" aria-labelledby="title desc">
+<title id="title">Answers saved by Robust versus Large</title>
+<desc id="desc">Each mixture has equal weight. A win means Robust used fewer answers on one run. 4M 5.07%, 4 wins, 12 ties, 0 losses. 20M 1.89%, 3 wins, 13 ties, 0 losses. 60M 1.72%, 6 wins, 9 ties, 1 losses. 90M 2.13%, 9 wins, 7 ties, 0 losses. 150M 2.36%, 25 wins, 22 ties, 1 losses. 300M 2.42%, 28 wins, 20 ties, 0 losses. 530M 4.30%, 33 wins, 14 ties, 1 losses. Overall 2.92%, 108 wins, 97 ties, 3 losses. 95% mixture bootstrap interval 1.90% to 4.16%. The lower endpoint must exceed 2%.</desc>
+<rect width="1060" height="476" fill="white"/>
+<rect x="12" y="371" width="1036" height="56" rx="8" fill="#eaf6f4"/>
+<g font-family="Arial, Segoe UI, sans-serif" font-variant-numeric="tabular-nums">
+<text x="22" y="35" text-anchor="start" font-size="31" font-weight="700" fill="#1b203a">Answers saved by Robust versus Large</text>
+<text x="22" y="65" text-anchor="start" font-size="21" font-weight="400" fill="#47516f">Each mixture has equal weight. A win means Robust used fewer answers on one run.</text>
+<path d="M833 26h44" stroke="#006b68" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="889" y="33" text-anchor="start" font-size="21" font-weight="700" fill="#006b68">2% threshold</text>
+<text x="22" y="103" text-anchor="start" font-size="19" font-weight="700" fill="#47516f">Size</text>
+<text x="812" y="103" text-anchor="end" font-size="19" font-weight="700" fill="#47516f">Mean</text>
+<text x="873" y="103" text-anchor="middle" font-size="19" font-weight="700" fill="#47516f">Wins</text>
+<text x="945" y="103" text-anchor="middle" font-size="19" font-weight="700" fill="#47516f">Ties</text>
+<text x="1010" y="103" text-anchor="middle" font-size="19" font-weight="700" fill="#47516f">Losses</text>
+<path d="M22 116H1038" stroke="#d3d6e5" stroke-width="1.5"/>
+<text x="142.0" y="103" text-anchor="middle" font-size="18" font-weight="400" fill="#47516f">0%</text>
+<path d="M142.0 116V420" stroke="#47516f" stroke-width="1.5"/>
+<text x="319.333" y="103" text-anchor="middle" font-size="18" font-weight="400" fill="#47516f">2%</text>
+<text x="496.667" y="103" text-anchor="middle" font-size="18" font-weight="400" fill="#47516f">4%</text>
+<path d="M496.667 116V420" stroke="#d3d6e5" stroke-width="1.5"/>
+<text x="674.0" y="103" text-anchor="middle" font-size="18" font-weight="400" fill="#47516f">6%</text>
+<path d="M674.0 116V420" stroke="#d3d6e5" stroke-width="1.5"/>
+<path d="M319.333 116V420" stroke="#006b68" stroke-width="2.5" stroke-dasharray="6 5"/>
+<g data-size="4M">
+<text x="22" y="146" text-anchor="start" font-size="22" font-weight="700" fill="#1b203a">4M</text>
+<path d="M142.0 139H591.721" stroke="#503bb3" stroke-width="8"/>
+<circle cx="591.721" cy="139" r="7.5" fill="#503bb3"/>
+<text x="812" y="146" text-anchor="end" font-size="22" font-weight="700" fill="#503bb3">5.07%</text>
+<text x="873" y="146" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">4</text>
+<text x="945" y="146" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">12</text>
+<text x="1010" y="146" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">0</text>
+</g>
+<g data-size="20M">
+<text x="22" y="181" text-anchor="start" font-size="22" font-weight="700" fill="#1b203a">20M</text>
+<path d="M142.0 174H309.366" stroke="#503bb3" stroke-width="8"/>
+<circle cx="309.366" cy="174" r="7.5" fill="#503bb3"/>
+<text x="812" y="181" text-anchor="end" font-size="22" font-weight="700" fill="#503bb3">1.89%</text>
+<text x="873" y="181" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">3</text>
+<text x="945" y="181" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">13</text>
+<text x="1010" y="181" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">0</text>
+</g>
+<g data-size="60M">
+<text x="22" y="216" text-anchor="start" font-size="22" font-weight="700" fill="#1b203a">60M</text>
+<path d="M142.0 209H294.198" stroke="#503bb3" stroke-width="8"/>
+<circle cx="294.198" cy="209" r="7.5" fill="#503bb3"/>
+<text x="812" y="216" text-anchor="end" font-size="22" font-weight="700" fill="#503bb3">1.72%</text>
+<text x="873" y="216" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">6</text>
+<text x="945" y="216" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">9</text>
+<text x="1010" y="216" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">1</text>
+</g>
+<g data-size="90M">
+<text x="22" y="251" text-anchor="start" font-size="22" font-weight="700" fill="#1b203a">90M</text>
+<path d="M142.0 244H331.032" stroke="#503bb3" stroke-width="8"/>
+<circle cx="331.032" cy="244" r="7.5" fill="#503bb3"/>
+<text x="812" y="251" text-anchor="end" font-size="22" font-weight="700" fill="#503bb3">2.13%</text>
+<text x="873" y="251" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">9</text>
+<text x="945" y="251" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">7</text>
+<text x="1010" y="251" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">0</text>
+</g>
+<g data-size="150M">
+<text x="22" y="286" text-anchor="start" font-size="22" font-weight="700" fill="#1b203a">150M</text>
+<path d="M142.0 279H351.118" stroke="#503bb3" stroke-width="8"/>
+<circle cx="351.118" cy="279" r="7.5" fill="#503bb3"/>
+<text x="812" y="286" text-anchor="end" font-size="22" font-weight="700" fill="#503bb3">2.36%</text>
+<text x="873" y="286" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">25</text>
+<text x="945" y="286" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">22</text>
+<text x="1010" y="286" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">1</text>
+</g>
+<g data-size="300M">
+<text x="22" y="321" text-anchor="start" font-size="22" font-weight="700" fill="#1b203a">300M</text>
+<path d="M142.0 314H356.352" stroke="#503bb3" stroke-width="8"/>
+<circle cx="356.352" cy="314" r="7.5" fill="#503bb3"/>
+<text x="812" y="321" text-anchor="end" font-size="22" font-weight="700" fill="#503bb3">2.42%</text>
+<text x="873" y="321" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">28</text>
+<text x="945" y="321" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">20</text>
+<text x="1010" y="321" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">0</text>
+</g>
+<g data-size="530M">
+<text x="22" y="356" text-anchor="start" font-size="22" font-weight="700" fill="#1b203a">530M</text>
+<path d="M142.0 349H522.936" stroke="#503bb3" stroke-width="8"/>
+<circle cx="522.936" cy="349" r="7.5" fill="#503bb3"/>
+<text x="812" y="356" text-anchor="end" font-size="22" font-weight="700" fill="#503bb3">4.30%</text>
+<text x="873" y="356" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">33</text>
+<text x="945" y="356" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">14</text>
+<text x="1010" y="356" text-anchor="middle" font-size="21" font-weight="400" fill="#1b203a">1</text>
+</g>
+<g data-size="Overall">
+<text x="22" y="406" text-anchor="start" font-size="22" font-weight="700" fill="#006b68">Overall</text>
+<path d="M310.071 399H511.107M310.071 390v18M511.107 390v18" stroke="#006b68" stroke-width="4"/>
+<circle cx="401.349" cy="399" r="7.5" fill="#006b68"/>
+<text x="812" y="406" text-anchor="end" font-size="22" font-weight="700" fill="#006b68">2.92%</text>
+<text x="873" y="406" text-anchor="middle" font-size="21" font-weight="700" fill="#1b203a">108</text>
+<text x="945" y="406" text-anchor="middle" font-size="21" font-weight="700" fill="#1b203a">97</text>
+<text x="1010" y="406" text-anchor="middle" font-size="21" font-weight="700" fill="#1b203a">3</text>
+</g>
+<text x="22" y="459" text-anchor="start" font-size="20" font-weight="400" fill="#47516f">95% mixture bootstrap interval 1.90% to 4.16%. The lower endpoint must exceed 2%.</text>
+</g>
+</svg>

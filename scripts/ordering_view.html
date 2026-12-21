@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which task goes first? · Slice Audit</title>
+<style>
+:root{--paper:#f6f7f3;--sheet:#fffefa;--ink:#102b2b;--sub:#44635d;--rule:#c8d7d0;--foam:#e3f3ea;--green:#006550;--mint:#abf0cc;--hot:#a13f1a;--clay:#ffebdf;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+body{font:16px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink);margin:0;background:var(--paper);font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1160px,92%);margin:auto}
+header,footer,.row,nav,.brand,.buttons,.tags,.selector{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:23px 0}
+.brand{gap:10px;font-weight:700;font-size:21px;letter-spacing:-.6px}
+.brand span{font-size:14px;font-weight:500;letter-spacing:0;padding-left:12px;border-left:1px solid var(--rule)}
+nav,footer{font-size:14px;gap:18px;font-weight:600}
+section,footer{border-top:1px solid var(--rule)}
+section{padding:31px 0}
+a{color:var(--green);text-underline-offset:4px}
+a:hover{color:var(--hot)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.045em}
+h1{font-size:clamp(43px,5.6vw,78px);margin:8px 0 13px}
+h1 em,h2 em{color:var(--green)}
+h2{font-size:clamp(33px,3.1vw,46px)}
+h3{font-size:28px}
+.kicker,.cap{font:700 12px/1.45 var(--mono);letter-spacing:.075em;color:var(--green);text-transform:uppercase}
+.intro{display:grid;grid-template-columns:1fr minmax(250px,29%);gap:36px;align-items:center}
+.intro p{max-width:68ch;font-size:18px}
+.fact{border-left:3px solid var(--green);padding:3px 0 3px 20px}
+.fact strong{display:block;font:normal 37px/1.18 var(--serif);letter-spacing:-.03em;margin:4px 0}
+.fact p,.note{color:var(--sub);font-size:14px}
+button,select{appearance:auto;cursor:pointer;font:600 14px/1.4 "Segoe UI",Arial,sans-serif;border:1px solid #99aea5;border-radius:6px;min-height:39px;padding:7px 13px;background:var(--sheet);color:var(--ink);max-width:100%}
+button:hover:not(:disabled){background:var(--foam)}
+button[aria-pressed=true],button[aria-pressed=true]:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:white}
+button:disabled{opacity:.32;cursor:default}
+:focus-visible{outline:3px solid #ab4715;outline-offset:3px}
+.buttons{gap:7px}
+.practice{padding-top:22px}
+.practice>.row,.example>.row{margin-bottom:17px}
+.workspace{display:grid;grid-template-columns:45% 1fr;gap:19px;align-items:stretch}
+.sequence,.right,.bill{border:1px solid var(--rule);border-radius:11px;background:var(--sheet)}
+.sequence{padding:20px 23px 14px}
+.sequence .note{margin:6px 0 14px}
+ol{padding:0;margin:0;list-style:none}
+.task{display:grid;gap:10px;grid-template-columns:26px 1fr minmax(67px,22%) 81px;align-items:center;min-height:54px;border-top:1px solid var(--rule);position:relative}
+.task>.id{display:block;font:13px var(--mono);color:var(--sub)}
+.label{font-weight:650}
+.track{position:absolute;bottom:0;left:0;right:0;height:3px;overflow:hidden}
+.track i{display:block;background:#6cb897;height:100%}
+.subcost{text-align:right;font:14px var(--mono);line-height:1.35}
+.subcost small{display:block;color:var(--sub);font:11px "Segoe UI",Arial,sans-serif}
+.arrows{display:flex;gap:5px;justify-content:end}
+.arrows button{font-size:18px;min-width:37px;min-height:36px;padding:2px 5px;line-height:1}
+.dragging{opacity:.6}
+.task[draggable]{cursor:grab}
+.task.drop{box-shadow:inset 0 2px var(--green)}
+.right{overflow:hidden;display:flex;flex-direction:column}
+.number{background:var(--ink);color:white;padding:19px 25px 20px}
+.number .cap,.number .note{color:var(--mint)}
+.number strong{font:normal clamp(36px,4vw,58px)/1.13 var(--serif);display:block;letter-spacing:-.025em}
+.number .substat{border-left:1px solid #547775;padding-left:18px;font-size:14px;max-width:48%}
+.substat b{display:block;font:normal 26px var(--serif);color:var(--mint)}
+.unit{font-size:13px;color:#cee5da}
+.measure{padding:18px 24px;flex:1}
+.measure .row{align-items:baseline}
+#rank{font-weight:650;color:var(--green)}
+#histogram{width:100%;height:119px;display:block;margin:8px 0}
+.ends{font:12px var(--mono);color:var(--sub)}
+#rankExplain{margin:8px 0 13px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 0;border-top:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12px;color:var(--sub);font-weight:600}
+#selectedLine{color:var(--green);font-weight:700}
+.legend{display:flex;gap:8px;align-items:center;margin:10px 0}
+.legend i{width:22px;height:3px;background:#6cb897}
+.note strong{color:var(--ink)}
+.selector{gap:7px;margin-top:18px}
+.selector select{flex:1 1 210px;font-weight:500}
+.footnote{font-size:14px;color:var(--sub);margin-top:14px;max-width:100ch}
+.example p{max-width:80ch}
+.tags{gap:7px}
+.result{margin:20px 0 6px;font:normal 24px/1.25 var(--serif);letter-spacing:-.02em}
+.bills{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}
+.bill{padding:18px}
+.bill b{font:normal 27px var(--serif)}
+.slab{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin:12px 0 8px}
+.slab span{display:inline-block;background:var(--foam);border:1px solid #adccbe;border-radius:5px;padding:5px 8px;font-weight:650;font-size:14px}
+.slab span.stop{color:var(--hot);background:var(--clay);border-color:#ecb8a0}
+.slab small{display:block;font:12px var(--mono);margin-top:1px}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.foot p{margin-top:10px;color:var(--sub);max-width:62ch}
+summary{font-weight:650;color:var(--green);cursor:pointer}
+details{margin-top:20px}
+details p{margin-top:9px}
+[hidden]{display:none!important}
+@media(max-width:990px){
+ .workspace{grid-template-columns:44% 1fr;gap:12px}.sequence,.measure,.number{padding:16px}.task{gap:7px}.intro{gap:20px}
+ .number .substat{max-width:100%;border:none;padding:0}.substat b{display:inline;font-size:21px;margin-right:4px}.number .row{gap:5px}
+}
+@media(max-width:805px){.intro,.workspace,.bills,.foot{grid-template-columns:1fr}.intro p{font-size:16px}.fact p{font-size:14px}.fact strong{font-size:30px}.task{min-height:52px}.fact{padding-left:12px}.sequence{padding:18px}.foot{gap:23px}.intro{gap:16px}header,footer{padding:16px 0}section{padding:24px 0}nav,footer{font-size:13px;gap:14px}.selector select{width:100%;flex-basis:100%}}
+@media(max-width:470px){.task{grid-template-columns:1.1em 1fr 65px 76px;gap:4px}.task>.id{font-size:11px}.label{font-size:14px}.subcost{font-size:13px}.sequence{padding:14px 10px 10px}.arrows button{min-width:35px}.arrows{gap:3px}button,select{font-size:13px;padding:6px 10px}.selector{gap:5px}.bill{padding:13px}.measure{padding:14px}table{font-size:12px}.buttons{gap:6px}.practice h2{font-size:31px}}
+@media(max-width:350px){.task{grid-template-columns:1fr 61px 73px}.task>.id{display:none}.label{font-size:13px}.number{padding:12px}.measure{padding:10px}.number strong{font-size:33px}thead th{font-size:11px}.cap{font-size:11px}}
+
+#logs .row{align-items:center}
+#logs h2 + p{margin-top:10px}
+#logs p{max-width:86ch}
+#logs .tools{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:18px 0}
+#logs label{font-weight:600}
+#logs .methods{margin-top:12px}
+#logs .methods button[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+.logpay{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:17px 0}
+.logcells{display:grid;grid-template-columns:repeat(3,1fr);padding:19px 0;border-bottom:1px solid var(--rule)}
+.logcells>div{padding:0 20px}
+.logcells>div+div{border-left:1px solid var(--rule)}
+.logcells strong{display:block;font:normal clamp(27px,3.4vw,41px)/1.25 var(--serif);letter-spacing:-.035em}
+.range{padding:16px 20px 18px}
+.rangebar{margin:10px 6px 14px;position:relative;height:11px;background:#dae5df}
+.rangebar i,.rangebar b{display:block;position:absolute}
+#uncertain{background:#6abb94;top:0;bottom:0;min-width:1px}
+#receiptPoint{top:-6px;bottom:-6px;border-left:3px solid var(--ink)}
+#oldPoint{top:-5px;bottom:-5px;border-left:3px dashed var(--hot)}
+#decisionLimit{font-size:17px;margin-top:8px}
+#exposure{margin-top:9px}
+.logprice{color:var(--green)}
+.logprice.extra{color:var(--hot)}
+#logs .caution{color:var(--hot)}
+@media(max-width:730px){.logcells{grid-template-columns:1fr;padding:3px 15px}.logcells>div{display:flex;align-items:center;justify-content:space-between;padding:8px 0}.logcells>div+div{border-left:none;border-top:1px solid var(--rule)}.logcells .cap{font-size:11px;max-width:50%}.logcells strong{font-size:26px}.range{padding:9px 15px 16px}.tools label{width:100%}}
+#buy p{max-width:87ch;margin-top:10px}
+#buy .tools{display:flex;gap:11px;flex-wrap:wrap;margin-top:16px}
+#buy .tools label{display:grid;gap:4px;font-weight:600;font-size:14px;flex:1 1 180px}
+#buy .tools select{width:100%}
+#buy .grid{display:grid;grid-template-columns:1fr .82fr;gap:16px;margin-top:18px}
+#buy .bill{padding:19px 22px}
+#buy h3{font-size:27px}
+#buy .series{margin:14px 0;display:grid;gap:12px}
+#buy .bar{background:#dae5df;height:9px;margin-top:6px}
+#buy .bar i{display:block;height:100%;background:var(--sub)}
+#buy .chosen i{background:var(--green)}
+#buy .chosen{color:var(--green);font-weight:700}
+#buy .lower i{background:repeating-linear-gradient(120deg,var(--hot) 0 2px,#ffd8c8 2px 5px)}
+#buy .series .row{gap:2px 10px;align-items:baseline}
+#buy .series .row span:last-child{font:15px var(--mono);margin-left:auto}
+#buy .series .row span:first-child{font-size:15px}
+#buy .stat{font:normal clamp(32px,3.5vw,46px)/1.12 var(--serif);letter-spacing:-.025em;margin-top:14px;color:var(--green)}
+#buy .math{font:normal 18px/1.35 var(--serif);color:var(--ink)}
+#buy .split{border-top:1px solid var(--rule);margin-top:17px;padding-top:13px}
+#buy details{border-left:3px solid var(--green);padding:3px 15px}
+#buy .demo{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:820px){#buy .grid{grid-template-columns:1fr}#buy .bill{padding:16px}}
+@media(max-width:420px){#buy .series .row span:first-child{font-size:14px}#buy .series .row span:last-child{font-size:13px}#buy .tools label{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg aria-hidden="true" width="30" height="26" viewBox="0 0 30 26"><path d="M1 2H29M1 9H18M1 16H8M1 23H23" stroke="#006550" stroke-width="4"/></svg>Slice Audit<span>Task order</span></div>
+ <nav aria-label="Study"><a href="peaks.html">The release rule</a><a href="#logs">Incomplete logs</a><a href="#buy">Buy evidence</a><a href="shift.html">Smaller models</a><a href="docs/ORDERING-RESULTS.md">Results</a><a href="verify_ordering.py">Verify</a></nav>
+</header>
+<main>
+ <section class="intro">
+  <div><div class="kicker">18 transfer runs · 524 offers · 8 tasks</div>
+   <h1>Which task goes <em>first?</em></h1>
+   <p>A model must pass every task to ship. A single failure stops the review. Rearrange the tests to spend fewer answers on rejected models. All 351 approvals stay fixed.</p>
+  </div>
+  <div class="fact"><div class="cap">Order learned on 35 other runs</div><strong>1.42% fewer answers</strong><p>Mean saving versus large first. The 95% interval of 0.56% to 2.57% missed the target of a lower endpoint above 2%.</p></div>
+ </section>
+ <section class="practice">
+  <div class="row">
+   <h2>Price an order</h2>
+   <div class="buttons" id="presets" role="group" aria-label="Apply an order">
+    <button data-order="trained" aria-pressed="true">Trained</button>
+    <button data-order="large">Large first</button>
+    <button data-order="small">Small first</button>
+    <button data-order="greedy">Failure rate per answer</button>
+    <button data-order="best">Best in hindsight</button>
+   </div>
+  </div>
+  <div class="workspace">
+   <div class="sequence">
+    <h3>Stop at the first failure</h3>
+    <p class="note" id="taskHelp">Use the arrows or drag a task. The bars count rejections first explained by each task.</p>
+    <ol id="list" aria-label="Task priority" aria-describedby="taskHelp"></ol>
+    <div class="legend note"><i></i><span id="blocked"></span></div>
+    <p id="changes" class="note"></p>
+   </div>
+   <div class="right">
+    <div class="number" aria-live="polite">
+     <div class="row"><div><div class="cap">Transfer bill · answers</div><strong id="paid"></strong></div>
+      <div class="substat"><b id="saved"></b> <span id="compare"></span></div></div>
+     <div id="detail" class="unit"></div>
+    </div>
+    <div class="measure">
+     <div class="row"><h3>All 40,320 orders</h3><span id="rank"></span></div>
+     <svg id="histogram" role="img" aria-labelledby="plotTitle" viewBox="0 0 530 115" preserveAspectRatio="none"></svg>
+     <div class="row ends"><span id="low"></span><span>Paid answers</span><span id="high"></span></div>
+     <p id="rankExplain" class="note"></p>
+     <table aria-label="Pooled bill in answers"><thead><tr><th scope="col">Order</th><th scope="col">Training</th><th scope="col">Transfer</th></tr></thead>
+      <tbody id="ledger"></tbody></table>
+    </div>
+   </div>
+  </div>
+  <p class="footnote">Each order applies to all 18 runs. The bill above pools answers across runs, giving longer runs more weight. The study's primary statistic gives each run equal weight. The best hindsight order uses the transfer labels and was unavailable at selection time.</p>
+ </section>
+ <section id="logs" aria-labelledby="logTitle">
+  <div class="row"><h2 id="logTitle">What if the log ends <em>at the failure?</em></h2>
+   <a href="docs/CENSORED-RESULTS.md">Proof and experiment</a></div>
+  <p style="margin-top:12px">A team that stops early never sees the skipped answers. Pick the order that produced its logs. How much would your order cost if the missing answers were as helpful or as costly as possible?</p>
+  <div class="tools">
+   <label for="logger">Logging order</label>
+   <select id="logger"><option value="large">Large first</option><option value="small">Small first</option></select>
+   <label for="logPanel">Use logs from</label>
+   <select id="logPanel"><option value="fit">35 training runs</option><option value="test">18 transfer runs</option></select>
+  </div>
+  <span class="cap">Apply a rule learned from training logs alone</span>
+  <div class="buttons methods" role="group" aria-label="Apply a log-only order">
+   <button data-plan="robust">Minimize the worst bill</button>
+   <button data-plan="preserve">Also keep the first failure</button>
+   <button data-plan="naive">Assume skipped tasks are free</button>
+   <button data-plan="logger">Use the logging order</button>
+  </div>
+  <div class="logpay" aria-live="polite">
+   <div class="logcells">
+    <div><span class="cap">Lowest possible</span><strong id="minBill"></strong></div>
+    <div><span class="cap">Actual bill</span><strong id="trueBill"></strong></div>
+    <div><span class="cap">Highest possible</span><strong id="maxBill"></strong></div>
+   </div>
+   <div class="range">
+    <div class="row note"><span>Solid line · actual bill</span><span class="caution" id="loggingBill"></span></div>
+    <div class="rangebar" aria-hidden="true"><i id="uncertain"></i><b id="oldPoint"></b><b id="receiptPoint"></b></div>
+    <div class="row note"><span id="rangeNote"></span><span id="exposureCount"></span></div>
+    <p id="decisionLimit" class="logprice"></p>
+    <p id="exposure" class="note"></p>
+   </div>
+  </div>
+  <p class="note" id="blindBill"></p>
+  <p id="ruleScope" class="note" style="margin-top:7px">The range is exact for the selected past runs with fixed model proposals. The green band connects attainable endpoints. Some intermediate prices may be impossible because purchases come in batches. The actual bill uses the full archive. <a href="#presets">Edit the task order above</a>.</p>
+ </section>
+ <section id="buy" aria-labelledby="purchaseTitle">
+  <div class="row">
+   <h2 id="purchaseTitle">How much to <em>prove the winner?</em></h2>
+   <a href="docs/ACQUISITION-RESULTS.md">Evidence and limits</a>
+  </div>
+  <p>Now you can pay for skipped answers. Find the cheapest of the 40,320 orders on a fixed history and certify its exact bill. Break ties by task index. Each experiment starts over with the selected incomplete log. Your custom order above stays unchanged.</p>
+  <div class="tools">
+   <label>Original order<select id="buyLogger"><option value="large">Large first</option><option value="small">Small first</option></select></label>
+   <label>History to learn<select id="buyPanel"><option value="fit">35 training runs</option><option value="test">18 transfer runs</option></select></label>
+   <label>Which offer next?<select id="priority"><option value="width">Most uncertainty per answer</option><option value="chronological">Earliest in log</option></select></label>
+   <label>Recheck the leader<select id="recheck"><option value="batch">After one batch</option><option value="vote">After one task</option></select></label>
+  </div>
+  <div class="grid">
+   <div class="bill">
+    <span class="cap">Additional answers purchased</span>
+    <div id="comparison" class="series"></div>
+    <p class="note">The striped bar is a lower bound for certifying the first winner and its exact bill. It allows fractional purchases in a simpler problem before rounding. The true minimum may be higher. Priority uses the range of possible costs for the offer divided by the unread answers in its first undecided task. A sweep finishes the current order on every offer before reconsidering.</p>
+   </div>
+   <div class="bill" aria-live="polite">
+    <span class="cap">Evidence for one exact decision</span>
+    <div id="selectedPaid" class="stat"></div>
+    <p id="purchases"></p>
+    <p id="purchaseSavings" class="note"></p>
+    <div class="split"><span class="cap">What that evidence proves</span>
+     <p id="certified" class="math"></p>
+     <p id="winnerSequence" class="note"></p>
+    </div>
+   </div>
+  </div>
+  <p id="compareControl"></p>
+  <p class="note">Each choice shows a verified replay on archived correctness bits. The history used here is already known. The new purchases measure the price of learning from it. They do not measure future savings, GPU calls or elapsed time.</p>
+  <details id="mini">
+    <summary>Try a two-task case where one batch is enough</summary>
+    <p>A needs 2,037 hits out of 2,100. B needs one out of 64. B went first and missed every question. Stopping there cost 64. A has a lower task index and wins ties. Could A first have been just as cheap?</p>
+    <div class="demo" role="group" aria-label="Reveal answers to A">
+     <button data-reveal="0" aria-pressed="true">Start over</button>
+     <button data-reveal="1" aria-pressed="false">Buy 64 hits</button>
+     <button data-reveal="32" aria-pressed="false">Finish A with hits</button>
+    </div>
+    <p id="demoAnswer" aria-live="polite"></p>
+    <p class="note">This constructed example isolates the decision. Shared initialization is omitted. On the real histories, checking after a batch can also cost more than finishing the task. <a href="docs/ACQUISITION-PROOF.md">See the proof</a>.</p>
+  </details>
+ </section>
+ <section class="example" id="example">
+  <div class="row">
+   <h2>Follow one rejection</h2>
+   <div class="buttons"><button id="savingCase">Largest saving</button><button id="lossCase">Largest extra bill</button><button id="different">Different first failure</button></div>
+  </div>
+  <p>Compare the same model with the same previous approvals. A passing task can still cost many answers before the first failure is found.</p>
+  <div class="selector"><label for="caseRun">Run</label><select id="caseRun"></select><label for="offer">Rejected model</label><select id="offer"></select></div>
+  <div class="result" id="caseHeadline" aria-live="polite"></div>
+  <div class="bills">
+   <div class="bill"><div class="row"><strong>Your order</strong><b id="yourBill"></b></div><div id="yourTrace" class="slab"></div><div class="note" id="yourEnd"></div></div>
+   <div class="bill"><div class="row"><strong>Large first</strong><b id="largeBill"></b></div><div id="largeTrace" class="slab"></div><div class="note" id="largeEnd"></div></div>
+  </div>
+  <p class="note" id="caseNote"></p>
+ </section>
+ <section class="foot">
+  <div><h3>What does an answer buy?</h3><p>One stored correctness bit for a model on a question. Record checks batches of 64 in a fixed order within each task. Each task must stay within three percentage points of its best approved checkpoint. Approved models must also establish the next thresholds.</p></div>
+  <div><h3>What stays the same?</h3><p>These were pre-existing model sequences on the same questions. Reordering tests changes which answers are bought and can change the first failure reported. A team that chooses a different next model in response might see a different path. Answer counts alone cannot establish wall-clock gains.</p></div>
+ </section>
+</main>
+<footer><a href="docs/ORDERING.md">Design before transfer</a><a href="docs/FITTED-ORDER.md">Frozen schedules</a><a href="docs/ORDERING-PROOF.md">Proof of the training optimum</a><a href="docs/ORDER-RESULTS.md">Price of the rules</a></footer>
+<script id="data" type="application/json">__ORDERING_DATA__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const d = JSON.parse($("data").textContent);
+const fmt = v => v.toLocaleString("en-US");
+const names = ["ARC Challenge", "ARC Easy", "BoolQ", "CSQA", "OpenBookQA", "PIQA", "SocialIQA", "WinoGrande"];
+const preset = {...d.report.orders, best: d.report.test.best};
+const moves = [...document.querySelectorAll("#presets button")];
+let order = [...preset.trained];
+function add(parent, tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text != null) el.textContent = text;
+  if (cls) el.className = cls;
+  parent.append(el);
+  return el;
+}
+
+// A rejection pays for a task exactly when no earlier task has failed.
+// All offers in each panel share the same order. Cache the incremental
+// price at each subset, then enumerate every permutation for the plot.
+function pricing(rows) {
+  const fixed = rows.reduce((sum, [bill]) => sum + bill, 0);
+  const charges = Array.from({length: 256}, (_, seen) => {
+    const costs = new Array(8).fill(0);
+    for (const [, mask, prefixes] of rows) {
+      if (mask && !(mask & seen))
+        for (let k=0; k<8; ++k) costs[k] += prefixes[k];
+    }
+    return costs;
+  });
+  function price(sequence) {
+    let seen = 0, paid = fixed;
+    for (const t of sequence) {
+      paid += charges[seen][t];
+      seen |= 1 << t;
+    }
+    return paid;
+  }
+  function totals() {
+    const bills = [];
+    function walk(seen, paid) {
+      if (seen === 255) { bills.push(paid); return; }
+      for (let t=0; t<8; ++t)
+        if (!(seen & (1 << t))) walk(seen | (1 << t), paid + charges[seen][t]);
+    }
+    walk(0, fixed);
+    return bills.sort((a,b) => a-b);
+  }
+  return {price, totals, fixed};
+}
+
+const fit = pricing(d.training);
+const test = pricing(d.runs.flatMap(r => r.offers));
+const prices = test.totals();
+const min = prices[0], max = prices[prices.length-1];
+const baseline = test.price(preset.large);
+const bins = new Array(60).fill(0);
+for (const p of prices) ++bins[Math.min(bins.length-1, Math.floor(bins.length * (p-min)/(max-min)))];
+const hist = $("histogram");
+const NS = "http://www.w3.org/2000/svg";
+function svg(tag, attrs, parent=hist) {
+  const node = document.createElementNS(NS, tag);
+  for (const [key,val] of Object.entries(attrs)) node.setAttribute(key,val);
+  parent.append(node);
+  return node;
+}
+const plotTitle = svg("title", {id:"plotTitle"});
+bins.forEach((n,i) => {
+  const height = n * 90 / Math.max(...bins);
+  const bar = svg("rect", {x:5 + i*520/bins.length, y:110-height, width:520/bins.length-1.2, height, fill:"#71b49e"});
+  svg("title",{},bar).textContent = fmt(n) + " orders";
+});
+const marker = svg("g", {fill:"#9d360d"});
+svg("path", {d:"M-5 2H5L0 13Z"}, marker);
+svg("path", {d:"M0 10V113",stroke:"#9d360d","stroke-width":2.6},marker);
+$("low").textContent = fmt(min);
+$("high").textContent = fmt(max);
+function chart(bill) {
+  const cheaper = prices.filter(p=>p<bill).length;
+  const equal = prices.filter(p=>p===bill).length;
+  $("rank").textContent = "Rank " + fmt(cheaper+1) + " of " + fmt(prices.length);
+  $("rankExplain").textContent = fmt(cheaper) + (cheaper===1?" order costs":" orders cost") +
+    " less. " + fmt(equal) + (equal===1?" order has":" orders have") + " this bill, including yours.";
+  marker.setAttribute("transform", "translate("+(5+520*(bill-min)/(max-min))+",0)");
+  plotTitle.textContent = "Histogram of total bills for all orders. The orange line marks " +
+    fmt(bill) + " answers. " + $("rankExplain").textContent;
+  $("ledger").replaceChildren();
+  for (const [label, seq] of [["Your order",order],["Trained",preset.trained],["Large first",preset.large],
+                              ["Failure rate",preset.greedy],["Small first",preset.small],["Hindsight",preset.best]]) {
+    const tr = add($("ledger"), "tr");
+    if (label==="Your order") tr.id="selectedLine";
+    add(tr,"th",label).scope="row";
+    add(tr,"td",fmt(fit.price(seq)));
+    add(tr,"td",fmt(test.price(seq)));
+  }
+}
+
+function trace([fixed,mask,visits], seq) {
+  let paid = fixed;
+  const path = [];
+  for (const task of seq) {
+    paid += visits[task];
+    path.push(task);
+    if (mask & (1 << task)) return {path, paid, first:task};
+  }
+  throw Error("Rejection missing a failed task");
+}
+const rejects = [];
+d.runs.forEach((run,i) => {
+  run.offers.forEach((row,j) => {
+    if (row[1]) rejects.push({row,i,j,large:trace(row,preset.large)});
+  });
+  const option = add($("caseRun"),"option",run.run);
+  option.value = i;
+  option.disabled = !run.offers.some(row=>row[1]);
+});
+
+function explainCase() {
+  const rec = rejects[Number($("offer").value)];
+  const diff = rec.large.paid-rec.current.paid;
+  $("caseHeadline").textContent = diff===0 ? "The two orders tie on this offer." :
+    "Your order buys " + fmt(Math.abs(diff)) + (diff>0 ? " fewer" : " more") + " answers.";
+  for (const [tag, info] of [["your",rec.current],["large",rec.large]]) {
+    $(tag+"Bill").textContent = fmt(info.paid);
+    const block = $(tag+"Trace");
+    block.replaceChildren();
+    if (rec.row[0]) add(add(block,"span","Initial model"),"small",fmt(rec.row[0]));
+    for (const t of info.path) {
+      const span = add(block,"span",names[t],t===info.first ? "stop" : "");
+      add(span,"small",fmt(rec.row[2][t])+(t===info.first?" · fail":" · pass"));
+    }
+    $(tag+"End").textContent = "Stopped at " + names[info.first] +
+      " after " + info.path.length + (info.path.length===1 ? " task." : " tasks.");
+  }
+  const failed = names.filter((_,i)=>rec.row[1] & (1<<i));
+  $("caseNote").textContent = "Full evaluation found " + failed.length + (failed.length===1?" failing task (":" failing tasks (")+
+    failed.join(", ") + "). " + (rec.large.first===rec.current.first?"The first failure is unchanged.":"Both orders reject the same model for different reasons.");
+}
+function selectCase(rec) {
+  $("caseRun").value=rec.i;
+  $("offer").replaceChildren();
+  rejects.forEach((r,k)=>{
+    if (r.i!==rec.i) return;
+    const opt = add($("offer"),"option","Step " + fmt(d.runs[r.i].steps[r.j+1])+" · offer "+(r.j+1));
+    opt.value=k;
+    opt.selected= r===rec;
+  });
+  explainCase();
+}
+$("caseRun").onchange=()=>selectCase(rejects.find(r=>r.i===Number($("caseRun").value)));
+$("offer").onchange=explainCase;
+
+function move(from,to,arrow) {
+  if (to<0 || to>=order.length || from===to) return;
+  order.splice(to,0,order.splice(from,1)[0]);
+  render();
+  const buttons = $("list").children[to].querySelectorAll("button");
+  const target = buttons[arrow] && !buttons[arrow].disabled ? buttons[arrow] : [...buttons].find(btn=>!btn.disabled);
+  target.focus({preventScroll:true});
+}
+let dragging = null;
+function sequence(stops) {
+  $("list").replaceChildren();
+  order.forEach((t,i)=>{
+    const row=add($("list"),"li",null,"task");
+    row.draggable=true;
+    row.dataset.task=t;
+    add(row,"span",String(i+1).padStart(2,"0"),"id");
+    add(row,"span",names[t],"label");
+    const readout=add(row,"span",String(stops[t]),"subcost");
+    readout.setAttribute("aria-label",stops[t]+" first failures, "+fmt(d.sizes[t])+" items");
+    add(readout,"small",fmt(d.sizes[t])+" items");
+    const arrows = add(row,"div",null,"arrows");
+    ["↑","↓"].forEach((sign,j)=>{
+      const next=i+(j===0?-1:1);
+      const b=add(arrows,"button",sign);
+      b.disabled=next<0 || next>=order.length;
+      b.setAttribute("aria-label","Move "+names[t]+(j===0?" up":" down"));
+      b.onclick=()=>move(i,next,j);
+    });
+    add(add(row,"div",null,"track"),"i").style.width=100*stops[t]/rejects.length+"%";
+    row.ondragstart=e=>{
+      dragging=i;
+      e.dataTransfer.effectAllowed="move";
+      e.dataTransfer.setData("text/plain", names[t]);
+      row.classList.add("dragging");
+    };
+    row.ondragend=()=>{
+      dragging=null;
+      for (const item of $("list").children) item.classList.remove("drop","dragging");
+    };
+    row.ondragover=e=>{
+      if (dragging===null || dragging===i) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect="move";
+      row.classList.add("drop");
+    };
+    row.ondragleave=e=>{if (!row.contains(e.relatedTarget)) row.classList.remove("drop")};
+    row.ondrop=e=>{
+      e.preventDefault();
+      const from=dragging;
+      dragging=null;
+      if (from!==null) move(from,i,0);
+    };
+  });
+}
+// Receipts identify the first failed task, paid depths through that task,
+// and clipped thresholds. No other logger or hidden scores enter a bound.
+const logChoices = [...document.querySelectorAll("[data-plan]")];
+function bounds(log, seq, panel) {
+  const {fixed,rows} = log[panel];
+  let lower=fixed, upper=fixed, naive=fixed, possible=0;
+  const position = names.map((_,t)=>log.orders.logger.indexOf(t));
+  for (const [fail,depth,q] of rows) {
+    let prefix=0, cheap=null;
+    for (const t of seq) {
+      const n=d.sizes[t];
+      if (position[t]<=position[fail]) {
+        prefix+=depth[t];
+        upper+=depth[t];
+        naive+=depth[t];
+        if (t===fail) break;
+      } else if(q[t]) {
+        const at = x=>Math.min(n,64*Math.ceil(x/64));
+        const here = prefix + at(n-q[t]+1);
+        cheap=cheap===null ? here : Math.min(cheap,here);
+        prefix+=at(q[t]);
+        upper+=n;
+      }
+    }
+    if (cheap!==null) ++possible;
+    lower+=cheap===null ? prefix : Math.min(prefix,cheap);
+  }
+  return {lower,upper,possible,naive};
+}
+function logs() {
+  const groups = d.censored[$("logger").value], panel=$("logPanel").value;
+  const {lower,upper,possible,naive}=bounds(groups,order,panel);
+  const meter = panel==="fit"? fit:test;
+  // Actual costs come from the full responses only after bounding.
+  const actual=meter.price(order), reference=meter.price(groups.orders.logger);
+  if (actual<lower || actual>upper) throw Error("Bill outside the log interval");
+  $("minBill").textContent=fmt(lower);
+  $("maxBill").textContent=fmt(upper);
+  $("trueBill").textContent=fmt(actual);
+  $("loggingBill").textContent="Dashed line · original bill " + fmt(reference);
+  const start=Math.min(lower,reference),span=Math.max(upper,reference)-start;
+  const x = bill=>span ? 3+94*(bill-start)/span : 50;
+  $("uncertain").style.left=x(lower)+"%";
+  $("uncertain").style.width=(x(upper)-x(lower))+"%";
+  $("oldPoint").style.left=x(reference)+"%";
+  $("receiptPoint").style.left=x(actual)+"%";
+  $("rangeNote").textContent = upper===lower?"One possible bill":fmt(upper-lower)+" answers between endpoints";
+  $("exposureCount").textContent = fmt(groups[panel].rows.length)+" logged rejections";
+  let claim;
+  if (upper<reference)
+    claim="Every completion saves at least "+fmt(reference-upper)+" answers.";
+  else if (lower>reference)
+    claim="Every completion costs at least "+fmt(lower-reference)+" extra answers.";
+  else if (lower===upper)
+    claim="Every completion ties the original order.";
+  else if (upper===reference)
+    claim="At worst, this order ties the original bill.";
+  else
+    claim="This order could cost up to "+fmt(upper-reference)+" extra answers.";
+  $("decisionLimit").textContent=claim;
+  $("decisionLimit").classList.toggle("extra",upper>reference);
+  $("exposure").textContent=possible ? "A different first failure is possible on "+possible+(possible===1?" offer.":" offers.") :
+    "All first failures must stay the same on these offers.";
+  $("blindBill").textContent="If you count every skipped task as a free pass, you would predict "+fmt(naive)+
+    " answers for this order. "+(naive===actual?"That matches the archive here.":"That is "+fmt(Math.abs(actual-naive))+
+    (naive<actual?" below":" above")+" the recorded cost.");
+  for (const b of logChoices)
+    b.setAttribute("aria-pressed",groups.orders[b.dataset.plan].every((v,i)=>v===order[i]));
+}
+$("logger").onchange=logs;
+$("logPanel").onchange=logs;
+for (const b of logChoices) b.onclick=()=>{
+  order=[...d.censored[$("logger").value].orders[b.dataset.plan]];
+  render();
+};
+
+function acquisition(){
+  const logger=$("buyLogger").value, panel=$("buyPanel").value;
+  const history=d.purchases[logger][panel], best=d.report[panel];
+  const {floor,seen,census,policies}=history;
+  const p=$("priority").value, r=$("recheck").value;
+  const choice=policies[p+"-"+r], sweep=policies.sweep;
+  const opposite=policies[(p==="width"?"chronological":"width")+"-"+r];
+  const other=policies[p+"-"+(r==="batch"?"vote":"batch")];
+  if (choice.extra<floor || choice.extra>history.all || history.all>census ||
+      seen!==best.prices[logger] || (panel==="fit"?fit:test).price(best.best)!==best.best_paid)
+    throw Error("Inconsistent purchase table");
+  const plot=$("comparison");
+  plot.replaceChildren();
+  for(const [label,n,style] of [
+    ["Fill every gap",census],["Price every order",history.all],["Sweep one order",sweep.extra],
+    ["Selected search",choice.extra,"chosen"],["Lower bound",floor,"lower"]
+  ]){
+    const block=add(plot,"div",null,style);
+    const row=add(block,"div",null,"row");
+    add(row,"span",label);
+    add(row,"span",fmt(n));
+    const bar=add(block,"div",null,"bar");
+    add(bar,"i").style.width=(100*n/census)+"%";
+  }
+  const relative=(x,y)=>x===y?"the same number of answers as":fmt(Math.abs(x-y))+(x<y?" fewer":" more")+" answers than";
+  $("selectedPaid").textContent="+"+fmt(choice.extra);
+  $("purchases").textContent=fmt(choice.calls)+" batch requests across "+fmt(choice.cells)+
+    " model–task pairs, on top of "+fmt(seen)+" answers in the log.";
+  $("purchaseSavings").textContent=fmt(choice.extra-floor)+" above the lower bound. "+
+    (100*(1-choice.extra/sweep.extra)).toFixed(2)+"% fewer extra answers than a sweep.";
+  $("certified").textContent=fmt(best.best_paid)+" answers for the first minimizing order. A separate check of the full archive found "+
+    fmt(best.ties)+" orders tied at that price.";
+  $("winnerSequence").textContent="First in index order · "+best.best.map(i=>names[i]).join(" → ");
+  $("compareControl").textContent="Holding the recheck rule fixed, your priority uses "+
+    relative(choice.extra,opposite.extra)+(p==="width"?" the earliest offer.":" uncertainty per answer.")+
+    " With the same priority, your recheck rule uses "+relative(choice.extra,other.extra)+
+    (r==="batch"?" finishing each task.":" checking after each batch.");
+}
+for(const id of ["buyPanel","buyLogger","priority","recheck"]) $(id).onchange=acquisition;
+const reveals=[...document.querySelectorAll("[data-reveal]")];
+function reveal(n){
+  for(const b of reveals) b.setAttribute("aria-pressed",Number(b.dataset.reveal)===n);
+  $("demoAnswer").textContent=[
+    "No new answers. A could fail after 64 misses and win the tie. It could also pass, forcing us to pay for B as well.",
+    "64 purchases. A can no longer fail in the first batch. Its cheapest failure costs 128. B first wins on every completion. We still don’t know whether A passes.",
+    "2,048 purchases. A passes in its 32nd batch. Starting with A costs 2,112 including B. We paid 32 times as much to reach the same decision."
+  ][n===0?0:n===1?1:2];
+}
+for(const button of reveals) button.onclick=()=>reveal(Number(button.dataset.reveal));
+reveal(0);
+acquisition();
+
+function render() {
+  const bill = test.price(order);
+  const diff = baseline-bill;
+  $("paid").textContent = fmt(bill);
+  $("saved").textContent = diff===0?"Same bill":fmt(Math.abs(diff))+(diff>0?" fewer":" more");
+  $("compare").textContent = diff===0?"as large first":(100*Math.abs(diff)/baseline).toFixed(2)+"% "+(diff>0?"below":"above")+" large first";
+  $("detail").textContent = fmt(test.fixed)+" fixed + "+fmt(bill-test.fixed)+" on rejected challengers";
+  moves.forEach(b=>b.setAttribute("aria-pressed",preset[b.dataset.order].every((v,i)=>v===order[i])));
+  const stops = new Array(8).fill(0);
+  let changed=0, gain, loss, different;
+  for (const r of rejects) {
+    r.current=trace(r.row,order);
+    const delta=r.delta=r.large.paid-r.current.paid;
+    ++stops[r.current.first];
+    if (r.large.first!==r.current.first) {
+      ++changed;
+      if (!different || Math.abs(delta)>Math.abs(different.delta)) different=r;
+    }
+    if (delta>0 && (!gain || delta>gain.delta)) gain=r;
+    if (delta<0 && (!loss || delta<loss.delta)) loss=r;
+  }
+  $("blocked").textContent = "Share of the "+rejects.length+" rejections explained first";
+  $("changes").textContent = "Compared with large first, "+changed+(changed===1?" rejection changes":" rejections change")+" the first failure reported. All 524 verdicts agree.";
+  for (const [id,rec] of [["savingCase",gain],["lossCase",loss],["different",different]]) {
+    $(id).disabled = !rec;
+    $(id).onclick = rec ? ()=>selectCase(rec) : null;
+  }
+  logs();
+  sequence(stops);
+  chart(bill);
+  if (!$("offer").options.length) selectCase(gain || loss || rejects[0]);
+  else explainCase();
+}
+moves.forEach(b=>b.onclick=()=>{order=[...preset[b.dataset.order]]; render()});
+render();
+</script>
+</body>
+</html>

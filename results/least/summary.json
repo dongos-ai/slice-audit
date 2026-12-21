@@ -1,0 +1,71 @@
+{
+  "runs": 18,
+  "checkpoints": 518,
+  "offers": 500,
+  "policies": {
+    "fresh": {
+      "paths": 576,
+      "paid": 147885268,
+      "reuse": 65237372,
+      "false_clear": 1,
+      "false_block": 0,
+      "other_reference": 1,
+      "any_error": 1,
+      "wrong_final": 0,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "wins": 0
+    },
+    "words": {
+      "paths": 576,
+      "paid": 130591307,
+      "reuse": 82797625,
+      "false_clear": 0,
+      "false_block": 0,
+      "other_reference": 0,
+      "any_error": 0,
+      "wrong_final": 0,
+      "mean": 0.11297632417257916,
+      "lo": 0.09813290209440596,
+      "hi": 0.12610920714991256,
+      "min": 0.025414706132658615,
+      "max": 0.16152213202815469,
+      "wins": 18
+    },
+    "least": {
+      "paths": 576,
+      "paid": 129858918,
+      "reuse": 83382322,
+      "false_clear": 0,
+      "false_block": 0,
+      "other_reference": 0,
+      "any_error": 0,
+      "wrong_final": 0,
+      "mean": 0.11779639873628514,
+      "lo": 0.10318945999946591,
+      "hi": 0.13091926516839747,
+      "min": 0.03339012776993511,
+      "max": 0.17026433117724682,
+      "wins": 18
+    },
+    "shared": {
+      "paths": 576,
+      "paid": 129968229,
+      "reuse": 83510779,
+      "false_clear": 0,
+      "false_block": 0,
+      "other_reference": 0,
+      "any_error": 0,
+      "wrong_final": 0,
+      "mean": 0.1172808916159653,
+      "lo": 0.10240808389832966,
+      "hi": 0.1306047647531484,
+      "min": 0.031922743188835034,
+      "max": 0.16737206210435418,
+      "wins": 18
+    }
+  }
+}

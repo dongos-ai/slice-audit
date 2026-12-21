@@ -179,8 +179,11 @@ def benchmarks():
 
 if __name__ == "__main__":
     for path in (ROOT / "docs").glob("*.sha256"):
-        digest, name = path.read_text().strip().split()
-        check(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name)
+        records = path.read_text().strip().splitlines()
+        check(bool(records), path.name)
+        for row in records:
+            digest, name = row.split()
+            check(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name)
     data = read("summary.json")
     decisions(data, *outcomes(data))
     transfer()

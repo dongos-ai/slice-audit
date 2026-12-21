@@ -1,4 +1,7 @@
 .venv/
+.harness/
+*.bin
+*.tmp
 __pycache__/
 *.pyc
 cache/
@@ -8,3 +11,6 @@ cache/
 rerun/
 *.tar.gz
 .DS_Store
+dist/
+build/
+*.egg-info/

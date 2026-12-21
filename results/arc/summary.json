@@ -1,0 +1,144 @@
+{
+  "all_net": {
+    "candidates": 7,
+    "blocked": 0,
+    "fixed": {
+      "questions": 1974.982142857143,
+      "choices": 7897.5625,
+      "calls_per_eligible": 0.5566466017071993,
+      "false_clears": 0,
+      "false_blocks": 0
+    },
+    "paired": {
+      "questions": 1105.4285714285713,
+      "choices": 4420.8125,
+      "calls_per_eligible": 0.31156385891447896,
+      "false_clears": 0,
+      "false_blocks": 0
+    },
+    "pooled": {
+      "questions": 1030.8392857142858,
+      "choices": 4122.535714285715,
+      "calls_per_eligible": 0.29054094862296664,
+      "false_clears": 0,
+      "false_blocks": 0
+    },
+    "routed": {
+      "questions": 1085.361607142857,
+      "choices": 4340.397321428572,
+      "calls_per_eligible": 0.3059080065227895,
+      "false_clears": 0,
+      "false_blocks": 0
+    },
+    "uniform": {
+      "questions": 1783.142857142857,
+      "choices": 7130.571428571428,
+      "calls_per_eligible": 0.5025769044934773,
+      "false_clears": 0,
+      "false_blocks": 0
+    }
+  },
+  "all_retention": {
+    "candidates": 7,
+    "blocked": 4,
+    "fixed": {
+      "questions": 899.9598214285714,
+      "choices": 3599.7276785714284,
+      "calls_per_eligible": 0.509974803691411,
+      "false_clears": 0,
+      "false_blocks": 0
+    },
+    "focused": {
+      "questions": 634.0,
+      "choices": 2535.495535714286,
+      "calls_per_eligible": 0.3592649558811625,
+      "false_clears": 0,
+      "false_blocks": 0
+    },
+    "ranked": {
+      "questions": 907.8571428571429,
+      "choices": 3630.839285714286,
+      "calls_per_eligible": 0.5144499311908038,
+      "false_clears": 0,
+      "false_blocks": 0
+    },
+    "uniform": {
+      "questions": 756.6517857142857,
+      "choices": 3026.4776785714284,
+      "calls_per_eligible": 0.428767303489031,
+      "false_clears": 0,
+      "false_blocks": 0
+    }
+  },
+  "late_net": {
+    "candidates": 5,
+    "blocked": 0,
+    "fixed": {
+      "questions": 1927.25,
+      "choices": 7706.69375,
+      "calls_per_eligible": 0.5431933483652762,
+      "false_clears": 0,
+      "false_blocks": 0
+    },
+    "paired": {
+      "questions": 974.0,
+      "choices": 3895.15,
+      "calls_per_eligible": 0.27452085682074406,
+      "false_clears": 0,
+      "false_blocks": 0
+    },
+    "pooled": {
+      "questions": 915.975,
+      "choices": 3663.19375,
+      "calls_per_eligible": 0.2581665727170237,
+      "false_clears": 0,
+      "false_blocks": 0
+    },
+    "routed": {
+      "questions": 955.03125,
+      "choices": 3819.0,
+      "calls_per_eligible": 0.2691745349492672,
+      "false_clears": 0,
+      "false_blocks": 0
+    },
+    "uniform": {
+      "questions": 1717.2,
+      "choices": 6866.85,
+      "calls_per_eligible": 0.48399098083427283,
+      "false_clears": 0,
+      "false_blocks": 0
+    }
+  },
+  "late_retention": {
+    "candidates": 5,
+    "blocked": 2,
+    "fixed": {
+      "questions": 1051.91875,
+      "choices": 4207.28125,
+      "calls_per_eligible": 0.595920433945162,
+      "false_clears": 0,
+      "false_blocks": 0
+    },
+    "focused": {
+      "questions": 785.2,
+      "choices": 3139.89375,
+      "calls_per_eligible": 0.44482211647405395,
+      "false_clears": 0,
+      "false_blocks": 0
+    },
+    "ranked": {
+      "questions": 1174.1,
+      "choices": 4695.50625,
+      "calls_per_eligible": 0.6651370949467482,
+      "false_clears": 0,
+      "false_blocks": 0
+    },
+    "uniform": {
+      "questions": 911.2875,
+      "choices": 3644.7625,
+      "calls_per_eligible": 0.5162516995241332,
+      "false_clears": 0,
+      "false_blocks": 0
+    }
+  }
+}

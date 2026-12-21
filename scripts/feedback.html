@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can one extra number change? · Slice Audit</title>
+<style>
+:root{
+  --paper:#f6f7f3;--ink:#112b2a;--muted:#45625d;--rule:#cad7d1;--green:#006e58;
+  --blue:#3866ae;--clay:#b2411e;--red:#973a1f;--light:#e0eee8;--mint:#a7efcf;
+  --peach:#ffb48b;--mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1190px,92%);margin:auto}
+header,footer,.row,.brand,nav,.group,.legend,.inspector{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer,.row{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--rule)}
+.brand{gap:10px;font-weight:700;font-size:21px;letter-spacing:-.65px}
+.brand small{border-left:1px solid var(--rule);padding-left:13px;margin-left:3px;font-size:15px;font-weight:500;letter-spacing:0}
+nav,footer{font-size:14px;font-weight:600}
+nav{gap:18px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--red)}
+section,footer{padding:36px 0;border-top:1px solid var(--rule)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:normal clamp(34px,4vw,48px)/1.06 var(--serif);letter-spacing:-.042em;text-wrap:balance}
+h1{font-size:clamp(49px,5.6vw,73px);margin:14px 0 20px}
+em{color:var(--green)}
+h3{font-size:20px;letter-spacing:-.025em;line-height:1.25}
+p+p{margin-top:10px}
+small,.note{color:var(--muted);font-size:14px}
+.eyebrow{font:600 12px/1.5 var(--mono);color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px}
+.hero,.replay,.limits{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(22px,3.6vw,52px)}
+.hero{align-items:center;border:0;padding:36px 0}
+.lede{font-size:clamp(17px,1.55vw,20px);max-width:53ch}
+.panel{padding:clamp(17px,2.1vw,27px);border:1px solid var(--rule);border-radius:15px;background:white}
+.dark{background:var(--ink);color:white;border-color:var(--ink)}
+.dark .eyebrow{color:var(--mint);margin-bottom:5px}
+.dark .note{color:#c7ddd6}
+.bounds{margin:16px 0}
+.bound+.bound{margin-top:10px}
+.bound .row{font-size:14px;gap:2px 6px}
+.bound b{font:600 15px/1.4 var(--mono);color:var(--peach)}
+.bound:first-child b{color:var(--mint)}
+.track{position:relative;background:#34504d;border-radius:2px;margin-top:5px;height:9px}
+.track::after{content:"";position:absolute;inset:-2px auto -2px 41.66667%;width:1px;background:white}
+.track i{display:block;background:var(--peach);height:100%;border-radius:2px}
+.bound:first-child i{background:var(--mint);width:41.66667%}
+button,input{font:600 14px/1.3 "Segoe UI",Arial,sans-serif;color:var(--ink);border:1px solid #a9bdb4;border-radius:7px;background:white;padding:9px 13px;min-height:42px}
+button{cursor:pointer;touch-action:manipulation}
+button:enabled:hover{background:var(--light)}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--green);color:white;border-color:var(--green)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ec7f26;outline-offset:3px}
+.group{gap:6px}
+.intro{margin:14px 0 22px;max-width:86ch}
+.replay{grid-template-columns:1.34fr 1fr;gap:18px;align-items:start}
+.legend{gap:6px 15px;margin:13px 0 17px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.done{background:var(--blue)}
+.later{border:1.5px solid var(--blue)}
+.legend i.miss{background:var(--clay);border-radius:50%}
+.legend i.found{background:#65257b;border-radius:50%;box-shadow:0 0 0 2px #65257b inset;border:2px solid white;outline:1px solid #65257b}
+#map{display:grid;grid-template-columns:1fr 1fr;gap:12px;user-select:none;cursor:crosshair}
+#map svg{display:block;width:100%;aspect-ratio:1;overflow:visible}
+.bank{font:500 12px/1.4 var(--mono);color:var(--muted)}
+.bank svg{margin:6px 0 0}
+.bank svg .cursor{fill:none;stroke:var(--ink);stroke-width:1.7}
+.bank svg .halo{fill:none;stroke:white;stroke-width:4}
+.inspector{margin:19px 0 9px;gap:8px}
+.inspector label{font-weight:600;font-size:14px}
+.inspector input{width:87px;font:600 16px/1.2 var(--mono);padding:7px}
+.inspector button{font-size:13px;padding:8px 10px}
+#item{font-size:15px;font-weight:600}
+#item.error{color:var(--red)}
+#item.found,.grid-list button.found{color:#65257b;font-weight:700}
+.grid-list button.found{border-color:#65257b}
+figcaption{margin-top:8px}
+.rounds{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 17px}
+.rounds button{padding:8px 0;min-height:42px;font-size:16px}
+.rounds button:first-child,.rounds button:last-child{font-size:20px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.readout>div{padding:12px 14px;background:#edf2f8;border-radius:9px}
+.readout>div+div{background:#f9ece3}
+.readout b{display:block;font:normal clamp(29px,3vw,39px)/1.1 var(--serif);letter-spacing:-.04em;margin:4px 0;color:#2a558e}
+.readout>div+div b{color:var(--red)}
+.readout small{display:block;font-weight:600}
+.readout span{font-size:14px}
+#crossing{font-size:15px;margin-top:13px}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--green);font-size:14px;font-weight:600}
+details p,details ol{margin:9px 0 0;font-size:14px}
+details ol{padding-left:19px}
+hr{margin:19px 0;border:none;border-top:1px solid var(--rule)}
+.message{font:600 13px/1.45 var(--mono);letter-spacing:.07em;background:var(--light);color:var(--green);padding:5px 9px;border-radius:5px}
+#mechanism{margin-top:9px;font-size:15px}
+.limits{gap:28px;grid-template-columns:1fr 1fr}
+.limits h2{font-size:clamp(32px,3.5vw,43px);margin-bottom:17px}
+.limits h3{margin:19px 0 7px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{border-bottom:1px solid var(--rule);text-align:right;padding:8px 4px}
+th:first-child{text-align:left;padding-left:0}
+tbody th{font-weight:400}
+tbody tr.selected{background:var(--light)}
+#counts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;list-style:none;padding:0}
+#counts li{font:500 13px/1.4 var(--mono);text-align:center;background:var(--paper);border-radius:4px;padding:5px 2px}
+#counts li.chosen{background:var(--green);color:white}
+.grid-list{margin-top:10px;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}
+.grid-list button{font-size:13px;padding:6px 0;min-height:35px}
+.idlists{border-top:1px solid var(--rule);padding-top:13px;margin-top:16px}
+.idlists summary{font-size:15px}
+.idlists h3{font-size:16px;margin:19px 0 6px}
+@media(max-width:940px){
+  .replay{grid-template-columns:1.12fr 1fr}
+  .panel{padding:17px}
+  .hero{gap:23px}
+  .brand small{display:none}
+  .inspector button{padding:6px 8px}
+}
+@media(max-width:790px){
+  .hero,.limits,.replay{grid-template-columns:1fr}
+  .hero,section,footer{padding:26px 0}
+  h1{max-width:18ch}
+  .lede{max-width:none}
+  .replay aside{grid-row:1}
+  .inspector{margin-top:15px}
+  .group{width:100%}
+  .group button{flex:1}
+  nav{gap:13px}
+}
+@media(max-width:470px){
+  header{padding:16px 0}
+  .panel{padding:14px}
+  .dark .eyebrow{font-size:11px}
+  .bound b{font-size:14px}
+  .bound .row{font-size:13px}
+  .readout{gap:7px}
+  .readout>div{padding:10px}
+  .readout b{font-size:28px}
+  .readout small,.readout span{font-size:12px}
+  .group button{padding:8px 3px;font-size:13px}
+  .replay{gap:12px}
+  #map{grid-template-columns:1fr;gap:15px}
+  .bank{max-width:320px;width:100%;margin:auto}
+  .inspector{display:grid;grid-template-columns:1fr 1fr}
+  .inspector input{width:100%}
+  .inspector button{font-size:14px}
+  table{font-size:13px}
+  th,td{padding:8px 2px}
+}
+@media print{
+  .group,.rounds,.inspector,nav,footer,.idlists{display:none}
+  .panel,.hero{break-inside:avoid}
+  .dark{color:var(--ink);background:white}
+  .dark .note,.dark .eyebrow,.bound b,.bound:first-child b{color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="8" fill="#112b2a"/><path d="M7 10h18M7 16h13M7 22h8" stroke="white" stroke-width="2.2"/><circle cx="24" cy="22" r="3" fill="#a7efcf"/>
+  </svg> Slice Audit <small>Decision feedback</small></div>
+  <nav aria-label="Contents"><a href="#replay">Replay</a><a href="#limits">Limits</a><a href="docs/FEEDBACK.md">Proof ↗</a></nav>
+</header>
+<main>
+  <noscript>For examples without JavaScript, <a href="results/feedback/figure.svg">view the static figure</a> or <a href="docs/FEEDBACK.md">read the proof</a>.</noscript>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Mathematical examples · Two audits</div>
+      <h1>What can <em>one extra number</em> change?</h1>
+      <p class="lede">An audit can reuse a random question order when the next model is chosen from pass or block alone. Give the chooser one more number about the sample and the next model can pass despite 62 new errors.</p>
+      <p class="note">One task. 2,048 questions. A loss of more than three percentage points requires a block. Here the reference is perfect, so 61 errors pass and 62 fail.</p>
+    </div>
+    <div class="panel dark">
+      <div class="eyebrow">Same order · Unchanged thresholds</div>
+      <h3>Chance of any wrong verdict</h3>
+      <div class="bounds">
+        <div class="bound"><div class="row"><span>Verdicts alone</span><b>At most 2.50%</b></div><div class="track" aria-hidden="true"><i></i></div></div>
+        <div class="bound"><div class="row"><span>+ 5 bits · Group</span><b id="risk5"></b></div><div class="track" aria-hidden="true"><i id="bar5"></i></div></div>
+        <div class="bound"><div class="row"><span>+ 7 bits · Menu</span><b id="risk7"></b></div><div class="track" aria-hidden="true"><i id="bar7"></i></div></div>
+        <div class="bound"><div class="row"><span>+ 11 bits · Gap</span><b id="risk11"></b></div><div class="track" aria-hidden="true"><i id="bar11"></i></div></div>
+      </div>
+      <p class="note">The white mark is the 2.5% budget. Each orange bar shows a proven lower bound for a particular message, calculated over all random orders.</p>
+    </div>
+  </section>
+
+  <section id="replay">
+    <div class="eyebrow">01 / Inspect the second audit</div>
+    <div class="row">
+      <h2>Where are the 62 errors?</h2>
+      <div class="group" role="group" aria-label="Choose a message">
+        <button id="strata" type="button" aria-pressed="true">5 bits · Group</button>
+        <button id="menu" type="button" aria-pressed="false">7 bits · Menu</button>
+        <button id="gap" type="button" aria-pressed="false">11 bits · Gap</button>
+      </div>
+    </div>
+    <p class="intro">Audit 1 compares two perfect models and passes after 256 questions. An observer sees those IDs and sends one integer. It fixes the third model’s answers before audit 2 begins. Follow the second audit in batches of 64.</p>
+    <div class="replay">
+      <figure class="panel">
+        <div class="row"><h3>All 2,048 questions</h3><small id="seed"></small></div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="done"></i><span id="seen"></span></span>
+          <span><i class="later"></i><span id="later"></span></span>
+          <span id="overlap"><i class="found"></i>1 error seen</span>
+          <span><i class="miss"></i><span id="missed"></span></span>
+        </div>
+        <div id="map" tabindex="0" role="slider" aria-label="Inspect question ID" aria-valuemin="0" aria-valuemax="2047" aria-valuenow="0" aria-describedby="help">
+          <div class="bank">IDs 0 – 1,023<svg data-bank="0" viewBox="0 0 320 320" aria-hidden="true"></svg></div>
+          <div class="bank">IDs 1,024 – 2,047<svg data-bank="1" viewBox="0 0 320 320" aria-hidden="true"></svg></div>
+        </div>
+        <div class="inspector">
+          <label for="itemId">Question ID</label>
+          <input id="itemId" type="number" inputmode="numeric" min="0" max="2047" step="1" value="0">
+          <button id="nextError" type="button">Next error</button>
+          <button id="nextSample" type="button">Next draw</button>
+        </div>
+        <p id="item" aria-live="polite" aria-atomic="true"></p>
+        <figcaption class="note" id="help">Select any mark or enter an ID. Use arrow keys to move on the map. Each row holds 32 IDs. Gray marks are other correct answers. The audit uses only the answers sampled so far.</figcaption>
+      </figure>
+      <aside class="panel" aria-label="Round and message details">
+        <div class="row"><h3 id="roundTitle"></h3><small>64 per round</small></div>
+        <div class="rounds" role="group" aria-label="Round controls">
+          <button id="prev" type="button" aria-label="Previous round">←</button>
+          <button type="button" data-round="1" aria-label="Round 1">1</button>
+          <button type="button" data-round="2" aria-label="Round 2">2</button>
+          <button type="button" data-round="3" aria-label="Round 3">3</button>
+          <button type="button" data-round="4" aria-label="Round 4">4</button>
+          <button id="next" type="button" aria-label="Next round">→</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="readout">
+            <div><small>Sampled audit</small><b id="verdict"></b><span id="sampleLoss"></span></div>
+            <div><small>Full census</small><b>Block</b><span>62 errors in 2,048</span></div>
+          </div>
+          <p id="crossing"></p>
+        </div>
+        <details>
+          <summary>How does the audit stop?</summary>
+          <p>The test starts with one unit of evidence for a pass. Matching answers increase it in these examples. An error reduces it. After a whole batch the audit may pass at 80 units. The count alone cannot yet settle the result.</p>
+          <p id="exact"></p>
+          <p><a href="docs/DIFFERENCE.md">Integer update rule</a></p>
+        </details>
+        <hr>
+        <div class="eyebrow">Message after audit 1</div>
+        <div class="row"><h3 id="number"></h3><span class="message" id="bits"></span></div>
+        <p id="mechanism"></p>
+        <details>
+          <summary>How does the integer select the errors?</summary>
+          <p id="decode"></p>
+        </details>
+        <details id="coverage">
+          <summary>Compare all 32 group counts</summary>
+          <p>Group ID · questions in the first sample. The highlighted group has the fewest.</p>
+          <ol id="counts"></ol>
+        </details>
+      </aside>
+    </div>
+    <details class="idlists">
+      <summary>Inspect the four batches and the full list of errors</summary>
+      <p class="note">Both audits ask the same questions in this order. Select an ID to locate it on the map.</p>
+      <div id="batches"></div>
+    </details>
+  </section>
+
+  <section class="limits" id="limits">
+    <div>
+      <div class="eyebrow">02 / The guarantee</div>
+      <h2>Why can the verdict travel alone?</h2>
+      <p>Imagine telling the chooser the correct full-suite decision each time. Until the first mistake, the real chooser follows exactly that path. Two chances of error, each at most 1 in 80, give a total risk of at most 1 in 40.</p>
+      <p>The proof assumes fixed answers per question and a hidden random order. The chooser cannot use question IDs, cost, timing, cache state or scorer logs.</p>
+      <h3>One message creates more paths</h3>
+      <p>Budget for every possible value of the extra integer by multiplying the second pass and block thresholds by the number of choices.</p>
+      <table>
+        <thead><tr><th scope="col">Feedback</th><th scope="col">Choices</th><th scope="col">Audit 2 threshold</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Verdict only</th><td>1</td><td>80×</td></tr>
+          <tr id="policy5"><th scope="row">+ 5 bits</th><td>32</td><td>2,560×</td></tr>
+          <tr id="policy7"><th scope="row">+ 7 bits</th><td>128</td><td>10,240×</td></tr>
+          <tr id="policy11"><th scope="row">+ 11 bits</th><td>2,048</td><td>163,840×</td></tr>
+        </tbody>
+      </table>
+      <p class="note">This sufficient correction restores the 2.5% guarantee. The examples above keep both thresholds at 80×. The <a href="docs/DECISIONS.md">cost study</a> reserves eleven bits without sending a message.</p>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">03 / Interpretation</div>
+      <h2>Three ways to pass</h2>
+      <p>These are constructed answer sets. The selected seeds illustrate false passes. The bounds come from counting possible samples across all orders.</p>
+      <h3>5 bits · The least sampled group</h3>
+      <p>Count samples by the smallest group size they contain. Even one observed loss in the first round can earn a pass at 256. A later loss followed by a clean fifth round can pass at 320. <a href="docs/STRATA.md">Check the five-bit proof</a>.</p>
+      <h3>7 bits · A menu of patterns</h3>
+      <p>Any two patterns share at most four errors. Add the 128 probabilities of missing one pattern, then subtract an upper bound on all pairwise overlaps. The result exceeds the budget.</p>
+      <h3>11 bits · A gap on a circle</h3>
+      <p>Count all samples that leave at least 62 consecutive IDs unseen, wrapping from 2,047 to 0. Every such gap permits a false pass. Other paths can pass too.</p>
+      <hr>
+      <p id="fresh"></p>
+      <p class="note" id="six"></p>
+      <p><a href="docs/FEEDBACK.md">Read the counting arguments ↗</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Slice Audit · Offline mathematical exhibit</span>
+  <nav aria-label="Related evidence"><a href="chains.html">Shared orders</a><a href="scripts/five_bits.py">Group counts</a><a href="scripts/eleven_bits.py">Menu and gap</a><a href="tests/test_five_bits.py">Group tests</a><a href="tests/test_eleven_bits.py">Other tests</a><a href="results/feedback/figure.svg">Static figure</a></nav>
+</footer>
+<script id="data" type="application/json">__FEEDBACK__</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const data = JSON.parse(el("data").textContent);
+const number = n => n.toLocaleString("en-US");
+const banks = [...document.querySelectorAll("[data-bank]")];
+const controls = [...document.querySelectorAll("[data-round]")];
+const methods = [el("strata"),el("menu"),el("gap")];
+const svgNS = banks[0].namespaceURI;
+const map = el("map");
+const field = el("itemId");
+let example, errors, rank, round = 4, current;
+
+for(const c of data.cases){
+  el("risk"+c.bits).textContent = "At least "+c.lower;
+  el("bar"+c.bits).style.width = (parseFloat(c.lower)/6*100)+"%";
+}
+el("fresh").textContent = `With a fresh independent second order, the chance of missing all 62 errors in the first 256 draws is about ${data.fresh}. That covers one route to a false pass.`;
+el("six").textContent = `For any fixed six-bit menu, missing every error on a failing model in 256 shared draws has probability at most ${data.six}. The five-bit result also counts paths with an observed error. These examples establish no minimum number of bits.`;
+
+function mark(svg, type, attrs){
+  const node = document.createElementNS(svgNS,type);
+  for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+  svg.append(node);
+}
+
+function drawMap(count){
+  for(const svg of banks){
+    const first = Number(svg.dataset.bank)*1024;
+    svg.replaceChildren();
+    for(let i=0;i<1024;i++){
+      const id = first+i, x = i%32*10, y = Math.floor(i/32)*10;
+      const position = rank.get(id);
+      if(errors.has(id) && position && position<=count){
+        mark(svg,"circle",{cx:x+5,cy:y+5,r:5,fill:"#65257b"});
+        mark(svg,"circle",{cx:x+5,cy:y+5,r:2,fill:"white"});
+      }else if(errors.has(id)){
+        mark(svg,"circle",{cx:x+5,cy:y+5,r:4.8,fill:"#b2411e"});
+      }else if(position && position<=count){
+        mark(svg,"rect",{x:x+1,y:y+1,width:8,height:8,rx:1,fill:"#3866ae"});
+      }else if(position){
+        mark(svg,"rect",{x:x+2,y:y+2,width:6,height:6,rx:1,fill:"white",stroke:"#3866ae","stroke-width":1.3});
+      }else{
+        mark(svg,"rect",{x:x+2,y:y+2,width:6,height:6,rx:1,fill:"#d5dfda"});
+      }
+    }
+    for(const cls of ["halo","cursor"])mark(svg,"circle",{class:cls,r:8});
+  }
+}
+
+function inspect(id, syncField=true){
+  current = id;
+  if(syncField)field.value = id;
+  for(const svg of banks){
+    for(const circle of svg.querySelectorAll(".cursor,.halo")){
+      circle.style.display = Math.floor(id/1024)===+svg.dataset.bank?"":"none";
+      circle.setAttribute("cx",id%32*10+5);
+      circle.setAttribute("cy",Math.floor(id%1024/32)*10+5);
+    }
+  }
+  const pos = rank.get(id);
+  let status = "Correct · Never sampled";
+  if(errors.has(id))status="New error · Never sampled";
+  if(pos)status=`${errors.has(id)?"New error":"Correct"} · Draw ${pos} in round ${Math.ceil(pos/64)}${pos>round*64?" (later)":""}`;
+  const text = `ID ${number(id)} · ${status}`;
+  el("item").textContent = text;
+  el("item").classList.toggle("error",errors.has(id));
+  el("item").classList.toggle("found",errors.has(id) && pos<=round*64);
+  map.setAttribute("aria-valuenow",id);
+  map.setAttribute("aria-valuetext",text);
+}
+
+function showRound(selected){
+  round = selected;
+  const {count,stake,wealth} = example.rounds[round-1];
+  const losses = example.sampled.slice(0,count).filter(id=>errors.has(id)).length;
+  const pass = wealth>=data.limit;
+  el("prev").disabled=round===1;
+  el("next").disabled=round===4;
+  controls.forEach(btn=>btn.setAttribute("aria-pressed",String(+btn.dataset.round===round)));
+  el("roundTitle").textContent = `Round ${round} of 4`;
+  el("seen").textContent = `${count-losses} correct`;
+  el("later").textContent = `${256-count} later`;
+  el("overlap").hidden=losses===0;
+  el("missed").textContent = `${62-losses} unseen errors`;
+  el("verdict").textContent = pass?"Pass":"Continue";
+  el("sampleLoss").textContent = `${losses} error${losses===1?"":"s"} in ${count}`;
+  const units=(wealth/data.scale).toFixed(2);
+  const why=losses?"The audit saw one error and missed 61.":"All 62 errors lie outside the sample.";
+  el("crossing").textContent = pass?
+    `A false pass. Evidence reaches ${units}× the starting value, above the 80× threshold. ${why}`:
+    `Evidence reaches ${units}× the starting value. The audit needs 80× to pass, so it asks for 64 more answers.`;
+  el("exact").textContent = `This round uses a stake of ${stake}/256. Exact evidence is ${number(wealth)} ticks, against a threshold of ${number(data.limit)}. One unit is ${number(data.scale)} ticks.`;
+  drawMap(count);
+  inspect(current);
+}
+
+function batches(){
+  const list=el("batches");
+  list.replaceChildren();
+  function group(label,ids){
+    const h=document.createElement("h3");
+    h.textContent=label;
+    const grid=document.createElement("div");
+    grid.className="grid-list";
+    for(const id of ids){
+      const b=document.createElement("button");
+      b.type="button";
+      b.textContent=id;
+      const overlap=errors.has(id)&&rank.has(id);
+      b.classList.toggle("found",overlap);
+      b.setAttribute("aria-label",`Locate question ${id}${overlap?", sampled error":""}`);
+      b.onclick=()=>{inspect(id);map.focus();map.scrollIntoView({block:"center"})};
+      grid.append(b);
+    }
+    list.append(h,grid);
+  }
+  for(let j=0;j<4;j++)group("Round "+(j+1),example.sampled.slice(64*j,64*j+64));
+  group("All 62 errors in ID order",example.errors);
+}
+
+function choose(index){
+  example = data.cases[index];
+  errors = new Set(example.errors);
+  rank = new Map(example.sampled.map((id,i)=>[id,i+1]));
+  methods.forEach((btn,i)=>btn.setAttribute("aria-pressed",String(index===i)));
+  const {bits,message,seed} = example;
+  el("seed").textContent = `Seed ${seed} · ${bits} bits`;
+  el("bits").textContent = message.toString(2).padStart(bits,"0")+"₂";
+  for(const c of data.cases)el("policy"+c.bits).classList.toggle("selected",bits===c.bits);
+  el("coverage").hidden=bits!==5;
+  if(bits===5){
+    current=example.sampled.find(id=>errors.has(id));
+    el("number").textContent = "Group "+message;
+    el("mechanism").textContent = "Split the questions into 32 equal groups. Send the index of the least sampled group. Audit 1 asked only ID 202 in group 3. The next model gets that question wrong.";
+    el("decode").textContent = "Groups start at 0. Break count ties by smallest index. Each model misses the first 62 IDs of its group. Group 3 spans IDs 192 through 255, so the model misses IDs 192 through 253.";
+    const counts=Array(32).fill(0);
+    for(const id of example.sampled)counts[Math.floor(id/64)]++;
+    el("counts").replaceChildren(...counts.map((count,i)=>{
+      const li=document.createElement("li");
+      li.textContent=`${i} · ${count}`;
+      if(i===message)li.className="chosen";
+      return li;
+    }));
+  }else if(bits===7){
+    current=example.errors[0];
+    el("number").textContent = "Menu entry "+message;
+    el("mechanism").textContent = "Choose from 128 fixed patterns of 62 errors. Send the first entry with no errors on the initial sample, or 0 if none qualifies. Here entry 92 draws two matching diagonals.";
+    el("decode").textContent = "Divide 92 by 32. The quotient 2 gives the step and the remainder 28 gives the starting column. In each half, start at column 28 in row 0. Move right two columns per row, wrapping at 32. Stop after 31 rows.";
+  }else{
+    current=message;
+    el("number").textContent = "Start at ID "+number(message);
+    el("mechanism").textContent = "Send the start of the longest unsampled gap on a circle. This gap holds 66 IDs. The next model misses its first 62, wrapping from ID 2,047 to 0.";
+    el("decode").textContent = "Break equal lengths by taking the smallest starting ID. The chooser receives only 2,040 and makes errors on IDs 2,040 through 2,047 and 0 through 53. The next four IDs in the gap remain correct.";
+  }
+  batches();
+  showRound(round);
+}
+
+methods.forEach((btn,i)=>{
+  btn.onclick=()=>choose(i);
+  btn.onkeydown=event=>{
+    if(["ArrowLeft","ArrowRight"].includes(event.key)){
+      event.preventDefault();
+      const next=(i+(event.key==="ArrowLeft"?-1:1)+methods.length)%methods.length;
+      choose(next);
+      methods[next].focus();
+    }
+  };
+});
+controls.forEach(btn=>btn.onclick=()=>showRound(+btn.dataset.round));
+el("prev").onclick=()=>showRound(round-1);
+el("next").onclick=()=>showRound(round+1);
+document.querySelector(".rounds").onkeydown=event=>{
+  const target={ArrowLeft:round-1,ArrowRight:round+1,Home:1,End:4}[event.key];
+  if(target===undefined)return;
+  event.preventDefault();
+  showRound(Math.max(1,Math.min(4,target)));
+  controls[round-1].focus();
+};
+map.onkeydown=event=>{
+  const moves={ArrowLeft:-1,ArrowRight:1,ArrowUp:-32,ArrowDown:32,PageUp:-1024,PageDown:1024,Home:-current,End:2047-current};
+  if(!Object.hasOwn(moves,event.key))return;
+  event.preventDefault();
+  inspect((current+moves[event.key]+2048)%2048);
+};
+for(const svg of banks){
+  svg.onclick=event=>{
+    const box=svg.getBoundingClientRect();
+    const cell=z=>Math.max(0,Math.min(31,Math.floor(32*z)));
+    inspect(1024*(+svg.dataset.bank)+32*cell((event.clientY-box.top)/box.height)+cell((event.clientX-box.left)/box.width));
+  };
+}
+field.oninput=()=>{if(field.validity.valid && field.value!=="")inspect(field.valueAsNumber,false)};
+field.onchange=()=>inspect(current);
+el("nextError").onclick=()=>inspect(example.errors.find(id=>id>current)??example.errors[0]);
+el("nextSample").onclick=()=>inspect(example.sampled[(rank.get(current)??0)%256]);
+choose(0);
+</script>
+</body>
+</html>

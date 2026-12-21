@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 475" role="img" aria-labelledby="title desc">
+<title id="title">Three Pythia exports share the final checkpoint’s numerical weights</title>
+<desc id="desc">100k · 120k · 140k share a file. Compared with 143k the sole learned bit difference is the sign of zero at bias index 201.</desc>
+<rect width="1160" height="475" fill="#f6f7f3"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#112b2a">
+<text x="36" y="42" font-size="16" fill="#006e58" font-weight="bold" letter-spacing="2">SLICE AUDIT  /  PYTHIA-2.8B</text>
+<text x="1124" y="42" font-size="17" text-anchor="end" fill="#45625d">8 distinct originals  ·  6 export files  ·  5 numerical export states</text>
+<text x="36" y="94" font-size="39" font-family="Georgia,serif">Three export labels. One file. A single sign bit from 143k.</text>
+<rect x="36" y="126" width="423" height="273" rx="14" fill="#ffffff" stroke="#cad7d1"/>
+<text x="58" y="167" font-size="23" font-weight="bold">100k · 120k · 140k</text>
+<text x="58" y="199" font-size="17" fill="#45625d">File SHA-256  ·  ab496f1c3fd79e3c…</text>
+<path d="M58 223 H437" stroke="#cad7d1"/>
+<text x="58" y="256" font-size="16">Matching learned tensor digests</text>
+<text x="58" y="300" font-size="19">vs. own original</text>
+<text x="434" y="300" text-anchor="end" font-size="23" fill="#973a1f" font-weight="bold">0 / 388</text>
+<text x="58" y="348" font-size="19">vs. 143k original</text>
+<text x="434" y="348" text-anchor="end" font-size="23" fill="#006e58" font-weight="bold">387 / 388</text>
+<rect x="477" y="126" width="647" height="273" rx="14" fill="#112b2a"/>
+<g fill="#ffffff">
+<text x="501" y="167" font-size="21" font-weight="bold">Layer 8  ·  Input layer norm bias  ·  Index 201</text>
+<g fill="#bdd6cd" font-size="15" text-anchor="middle"><text x="634" y="207">Sign</text><text x="725" y="207">Exponent</text><text x="945" y="207">Fraction</text></g>
+<text x="501" y="250" font-size="19">100k  +0.0</text>
+<rect x="622" y="224" width="24" height="38" rx="4" fill="#a7efcf"/><text x="634" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#112b2a">0</text>
+<rect x="658" y="224" width="24" height="38" rx="4" fill="#34504d"/><text x="670" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="686" y="224" width="24" height="38" rx="4" fill="#34504d"/><text x="698" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="714" y="224" width="24" height="38" rx="4" fill="#34504d"/><text x="726" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="742" y="224" width="24" height="38" rx="4" fill="#34504d"/><text x="754" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="770" y="224" width="24" height="38" rx="4" fill="#34504d"/><text x="782" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="806" y="224" width="24" height="38" rx="4" fill="#34504d"/><text x="818" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="834" y="224" width="24" height="38" rx="4" fill="#34504d"/><text x="846" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="862" y="224" width="24" height="38" rx="4" fill="#34504d"/><text x="874" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="890" y="224" width="24" height="38" rx="4" fill="#34504d"/><text x="902" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="918" y="224" width="24" height="38" rx="4" fill="#34504d"/><text x="930" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="946" y="224" width="24" height="38" rx="4" fill="#34504d"/><text x="958" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="974" y="224" width="24" height="38" rx="4" fill="#34504d"/><text x="986" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="1002" y="224" width="24" height="38" rx="4" fill="#34504d"/><text x="1014" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="1030" y="224" width="24" height="38" rx="4" fill="#34504d"/><text x="1042" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="1058" y="224" width="24" height="38" rx="4" fill="#34504d"/><text x="1070" y="250" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<text x="501" y="309" font-size="19">143k  -0.0</text>
+<rect x="622" y="283" width="24" height="38" rx="4" fill="#a7efcf"/><text x="634" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#112b2a">1</text>
+<rect x="658" y="283" width="24" height="38" rx="4" fill="#34504d"/><text x="670" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="686" y="283" width="24" height="38" rx="4" fill="#34504d"/><text x="698" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="714" y="283" width="24" height="38" rx="4" fill="#34504d"/><text x="726" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="742" y="283" width="24" height="38" rx="4" fill="#34504d"/><text x="754" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="770" y="283" width="24" height="38" rx="4" fill="#34504d"/><text x="782" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="806" y="283" width="24" height="38" rx="4" fill="#34504d"/><text x="818" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="834" y="283" width="24" height="38" rx="4" fill="#34504d"/><text x="846" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="862" y="283" width="24" height="38" rx="4" fill="#34504d"/><text x="874" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="890" y="283" width="24" height="38" rx="4" fill="#34504d"/><text x="902" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="918" y="283" width="24" height="38" rx="4" fill="#34504d"/><text x="930" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="946" y="283" width="24" height="38" rx="4" fill="#34504d"/><text x="958" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="974" y="283" width="24" height="38" rx="4" fill="#34504d"/><text x="986" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="1002" y="283" width="24" height="38" rx="4" fill="#34504d"/><text x="1014" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="1030" y="283" width="24" height="38" rx="4" fill="#34504d"/><text x="1042" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<rect x="1058" y="283" width="24" height="38" rx="4" fill="#34504d"/><text x="1070" y="309" text-anchor="middle" font-size="19" font-family="monospace" fill="#ffffff">0</text>
+<text x="501" y="367" font-size="18" fill="#a7efcf">Different FP16 words, equal numerical values.</text></g><text x="36" y="445" font-size="18">The archived comparison covers 2,775,208,960 learned values. It cannot establish training history or identical behavior.</text></g></svg>

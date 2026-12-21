@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a smaller model pass? · Slice Audit</title>
+<style>
+:root{
+ --paper:#f6f7f3;--ink:#112b2a;--muted:#45625d;--rule:#cad7d1;--green:#006e58;
+ --rust:#983b20;--clay:#bb6038;--pale:#e0eee8;--mint:#a7efcf;--blue:#92bbc5;
+ --uniform:#38659a;--neither:#dfE6e3;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1190px,92%);margin:auto}
+header,nav,.brand,footer,.line,.tools,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+header,.line,footer{justify-content:space-between}
+header{padding:23px 0;border-bottom:1px solid var(--rule)}
+.brand{gap:10px;font-weight:700;letter-spacing:-.65px;font-size:21px}
+.brand small{font-weight:500;color:var(--muted);font-size:15px;letter-spacing:0;border-left:1px solid var(--rule);padding-left:13px;margin-left:3px}
+nav{gap:20px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--rust)}
+nav,footer{font-size:14px;font-weight:600}
+section,footer{padding:38px 0;border-top:1px solid var(--rule)}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+p+p{margin-top:12px}
+h1,h2,.large{font:normal clamp(35px,4vw,51px)/1.04 var(--serif);letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(45px,5.6vw,73px);margin:16px 0 20px}
+em,.pass{color:var(--green)}
+.block{color:var(--rust)}
+h3{font-size:21px;letter-spacing:-.03em;line-height:1.25}
+.kicker{font:600 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+.hero,.split{display:grid;gap:clamp(16px,3vw,40px);grid-template-columns:.92fr 1.15fr}
+.hero{align-items:center;border:0;padding:46px 0}
+.split{grid-template-columns:1fr 1.08fr;gap:17px;margin-top:20px}
+.lede{font-size:clamp(17px,1.55vw,20px);max-width:54ch}
+.subtle,small,figcaption,dt{color:var(--muted);font-size:14px}
+.panel{border:1px solid var(--rule);border-radius:15px;padding:clamp(17px,2.2vw,28px);background:white}
+.dark{background:var(--ink);color:white;border-color:var(--ink)}
+.dark .kicker,.dark strong,.dark .large{color:var(--mint)}
+.dark .subtle,.dark small,.dark dt{color:#c7ddd6}
+.explain{margin-top:14px;max-width:86ch}
+select,button{font:600 14px/1.35 "Segoe UI",Arial,sans-serif;color:var(--ink);border:1px solid #a9bdb4;border-radius:7px;padding:9px 12px;background:white;cursor:pointer}
+button:hover:enabled{background:var(--pale)}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--green);border-color:var(--green);color:white}
+button:disabled{opacity:.54;cursor:default}
+:focus-visible{outline:3px solid #df7622;outline-offset:3px}
+.tools{gap:7px}
+label{font-weight:600;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}
+th,td{text-align:right;padding:8px 0 8px 5px;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left;padding-left:0}
+tbody th{font-weight:500}
+thead{font-size:13px}
+.dark th,.dark td{border-color:#3c5955}
+.dark thead{color:#c7ddd6}
+.legend{gap:6px 14px;font-size:14px;color:var(--muted);margin:10px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+.board{display:grid;grid-template-columns:54px 1fr 1fr 56px;gap:10px;align-items:center;padding:8px}
+.board.head{font-size:13px;font-weight:600;text-align:center;color:var(--muted);margin-top:11px}
+.board.head span:first-child{text-align:left}
+#models button{width:100%;position:relative;background:white;text-align:left;font-size:15px;border:1px solid transparent;border-top-color:var(--rule);border-radius:0}
+#models button[aria-pressed=true],#models button:hover{border-radius:7px;color:var(--ink);background:var(--pale)}
+#models button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 3px 0 var(--green)}
+#models button[aria-pressed=true]+button{border-top-color:transparent}
+.board span:last-child{text-align:right}
+.margin{text-align:center;color:var(--green);font:600 15px var(--mono)}
+.margin.block{color:var(--rust)}
+.axis{display:block;height:9px;position:relative;background:#ecf0ee;margin-top:5px;border-radius:2px}
+.axis:after{position:absolute;content:"";left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink)}
+.axis i{position:absolute;display:block;top:0;height:100%;background:var(--green)}
+.block .axis i{background:var(--clay)}
+#selection{margin-top:17px}
+#readback{background:var(--pale);padding:12px 15px;border-radius:8px;margin-top:15px}
+#verdict{margin-top:7px}
+#order{margin-top:15px}
+#times{margin-top:20px}
+.timing+.timing{margin-top:18px}
+.timing .line{gap:6px}
+.timing b{font-size:17px}
+.timing .clock{font:600 18px var(--mono)}
+.timing .track{height:17px;margin:7px 0;background:#35514e;border-radius:3px;overflow:hidden}
+.track span{display:block;height:100%;background:var(--blue)}
+.track .census{background:#acbab7}
+.track .routed{background:var(--mint)}
+.dark .wrong{color:#ffc197;font-weight:700}
+#difference{padding:15px 0 0;margin-top:20px;border-top:1px solid #496361}
+#same,.large{font-size:clamp(30px,3.3vw,41px);margin:10px 0}
+#flips{margin:15px 0}
+.pilot{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:15px;font-size:14px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.pilot b{font-family:var(--mono)}
+.pilot span:last-child{display:flex;gap:10px}
+.pilot span:last-child:before{content:"→";color:var(--muted)}
+.mapLine{margin-top:16px;gap:4px 10px;font-size:14px}
+.mapLine span{font:13px var(--mono);color:var(--muted)}
+.map{display:block;width:100%;margin-top:6px}
+#maps[data-focus=true] .common,#maps[data-focus=true] .skip{opacity:.18}
+#focus{font-size:13px;padding:6px 9px}
+#overlap{margin:12px 0}
+#inspect{margin-top:18px}
+#inspect .legend{margin-bottom:0}
+#groups{margin-top:14px}
+#headline{font-size:clamp(37px,4.5vw,57px);margin:18px 0 8px}
+#totals th,#totals td{vertical-align:top}
+#totals small{font:12px var(--mono);display:block;margin-top:4px}
+#errors td{font:15px var(--mono)}
+#errors th{max-width:24ch}
+#draws .split{align-items:start}
+#draws table{table-layout:fixed}
+#draws tr>*:first-child{width:24%}
+#draws td,#draws th{vertical-align:top;overflow-wrap:anywhere}
+#draws small{display:block;font-size:13px}
+#draws .tools{margin:13px 0}
+#drawNote{border-left:3px solid var(--green);padding:8px 12px;background:var(--pale);font-size:15px}
+#drawNote.changed{border-color:var(--rust);background:#fff1e9}
+#drawLog{background:white;padding:14px 18px;border:1px solid var(--rule);border-radius:12px}
+#allChoices tr.active{background:var(--pale)}
+#allChoices td,#allChoices th{padding-inline:7px}
+#draws .block{font-weight:600}
+@media(min-width:760px){
+ #allChoices small{display:inline;margin-left:10px}
+}
+details{margin-top:15px}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+details p{margin-top:8px}
+@media(max-width:950px){
+ .hero,.split{grid-template-columns:1fr}
+ .hero{padding:32px 0}
+ .lede{max-width:none}
+ section,footer{padding:28px 0}
+ .brand small{display:none}
+ .board{grid-template-columns:65px 1fr 1fr 60px}
+}
+@media(max-width:560px){
+ nav{gap:10px 14px}
+ .tools{gap:5px}
+ .tools button,select{padding:9px 8px;font-size:13px}
+ .panel{padding:15px}
+ table,thead{font-size:13px}
+ th,td{padding:7px 0 7px 3px}
+ .legend{gap:5px 10px;font-size:13px}
+ .line{gap:8px}
+ .board{grid-template-columns:45px 1.16fr .9fr 39px;gap:5px;padding:9px 5px}
+ .board.head{font-size:12px}
+ .board.head span:first-child{padding-left:1px}
+ #models button,.margin{font-size:13px}
+ .pilot{font-size:13px;gap:8px}
+ .pilot span:last-child{gap:5px}
+ #errors td{font-size:13px}
+ #totals small{font-size:11px}
+ #draws small{font-size:12px}
+ #drawLog{padding:12px}
+ #allChoices td,#allChoices th{padding-inline:3px}
+}
+@media(max-width:380px){
+ .controls{gap:8px}
+ .board{grid-template-columns:41px 1.17fr .83fr 37px;gap:4px}
+ .board.head{font-size:11px}
+ .panel{padding:13px}
+ .subtle,small,figcaption{font-size:13px}
+ .pilot{grid-template-columns:1fr 1fr}
+ .pilot span:last-child{align-items:center}
+ #groups button{padding-inline:7px}
+ #totals{font-size:12px}
+}
+@media(forced-colors:active){
+ #models button[aria-pressed=true],button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+ .track span,.axis i,.axis:after{background:CanvasText}
+ .map,.legend i{forced-color-adjust:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#112b2a"/><path d="M7 10h18M7 16h13M7 22h8" stroke="white" stroke-width="2.2"/><circle cx="24" cy="22" r="3" fill="#a7efcf"/></svg>Slice Audit <small>Model replacement</small></div>
+ <nav aria-label="Contents"><a href="#pair">Timed pair</a><a href="#screen">Whole screen</a><a href="#draws">32 draws</a><a href="docs/SCALE-RESULTS.md">Results ↗</a></nav>
+</header>
+<main>
+ <noscript>Enable JavaScript to inspect the measured trials or read the <a href="docs/SCALE-RESULTS.md">results</a>.</noscript>
+ <section class="hero" aria-labelledby="title">
+  <div>
+   <div class="kicker">Pythia / Step 143,000 · Two ARC tasks</div>
+   <h1 id="title">How small can<br>the model <em>go?</em></h1>
+   <p class="lede" id="smallest"></p>
+   <p class="subtle">Each candidate can lose up to 35 correct answers on Challenge and 71 on Easy against the fully scored 2.8B reference. Both tasks must pass. All five models face all 3,548 questions in the full check.</p>
+   <p class="subtle" id="baseline"></p>
+  </div>
+  <div class="panel">
+   <div class="kicker">Full check / Five candidates</div>
+   <h3 id="boardTitle">Answers above or below the pass line</h3>
+   <div class="board head" aria-hidden="true"><span>Model</span><span>Challenge</span><span>Easy</span><span>Result</span></div>
+   <div id="models" role="group" aria-labelledby="boardTitle" aria-describedby="marginKey"></div>
+   <p class="subtle explain" id="marginKey">Zero passes. Both columns use the same scale. Negative numbers show the shortfall. Select a model to inspect its live trials.</p>
+  </div>
+ </section>
+ <section id="pair">
+  <div class="kicker">01 / Measured requests · Three cycles per model</div>
+  <h2>Did routing change the test?</h2>
+  <div class="line controls" id="selection">
+   <div class="tools"><label for="size">Candidate</label><select id="size"></select></div>
+   <div class="tools" id="cycles" role="group" aria-label="Measured cycle">
+    <button data-rep="0">Cycle 0</button><button data-rep="1">Cycle 1</button><button data-rep="2">Cycle 2</button>
+   </div>
+  </div>
+  <div id="readback">
+   <strong id="correct"></strong>
+   <p id="verdict"></p>
+  </div>
+  <div class="split">
+   <div class="panel dark">
+    <div class="kicker" id="trial"></div>
+    <h3>Elapsed time on the GPU host</h3>
+    <p class="subtle" id="order"></p>
+    <div id="times"></div>
+    <div id="difference">
+     <h3 class="large" id="same"></h3>
+     <p id="timingNote"></p>
+    </div>
+    <p class="subtle explain">Each trial starts with the candidate already loaded and an empty answer cache. Time covers the audit, tokenization, scoring and final GPU synchronization. After timing, the scorer checks every prediction against the separate census.</p>
+   </div>
+   <div class="panel">
+    <h3>Two pilots of 64 questions</h3>
+    <p class="subtle explain">A flip means one model answers correctly and the other misses. Seven flips or fewer let the <strong>other task</strong> split its remaining questions by reference correctness. With eight or more, that task keeps one uniform order.</p>
+    <div id="flips"></div>
+    <p id="routeNote" class="subtle"></p>
+    <figure id="inspect">
+     <div class="line">
+      <h3>Who scored each question?</h3>
+      <button type="button" id="focus" aria-pressed="false" aria-controls="maps">Differences only</button>
+     </div>
+     <div id="maps" data-focus="false"></div>
+     <div class="legend" id="key"></div>
+     <p id="overlap"></p>
+     <figcaption>One tile per question in dataset order. Both methods pay for every question they request, including the ones they have in common.</figcaption>
+    </figure>
+   </div>
+  </div>
+  <p class="sr" role="status" id="announce"></p>
+ </section>
+ <section id="screen">
+  <div class="kicker">02 / Five models · 45 timed trials</div>
+  <h2>What changed across the screen?</h2>
+  <p class="explain" id="pairRate"></p>
+  <div class="split">
+   <div class="panel">
+    <h3>Routed time compared with uniform</h3>
+    <div class="tools" id="groups" role="group" aria-label="Subset by full check outcome">
+     <button data-group="all">All five</button><button data-group="ship">Passed</button><button data-group="block">Blocked</button>
+    </div>
+    <div id="headline" class="large" aria-live="polite"></div>
+    <p class="subtle" id="contrast"></p>
+    <table aria-label="Total time and paid questions for each measured cycle">
+     <thead><tr><th scope="col">Cycle</th><th scope="col">Census</th><th scope="col">Uniform</th><th scope="col">Routed</th></tr></thead>
+     <tbody id="totals"></tbody>
+    </table>
+    <p class="subtle">Each cell shows seconds above paid questions. For each cycle, sum the seconds across the selected models before taking the ratio. The headline uses the median of those three percentage changes.</p>
+   </div>
+   <div class="panel">
+    <div class="kicker">Same five candidates / 32 replay draws</div>
+    <h3>How often did the screen get it wrong?</h3>
+    <table aria-label="Incorrect decisions over 32 screens">
+     <thead><tr><th scope="col">Disagreement</th><th scope="col">Uniform</th><th scope="col">Routed</th></tr></thead>
+     <tbody id="errors"></tbody>
+    </table>
+    <p class="subtle">Each method makes 160 candidate decisions. A wrong decision on a larger model can leave the smallest passing model unchanged. With no passing candidate the screen keeps 2.8B.</p>
+    <p class="subtle">Only draws 0, 1 and 2 were timed. The other draws reuse recorded predictions. The same models and questions appear throughout.</p>
+    <details>
+     <summary>What does this establish?</summary>
+     <p class="subtle">This exploratory study measures agreement with a full evaluation on two fixed tasks. With fresh private uniform draws, the <a href="docs/SCALE.md">protocol</a> budgets a 2.5% chance of any decision error in one five-model screen per method. The guarantee does not extend across these 32 public replay seeds.</p>
+     <p class="subtle">The timed comparison uses one GPU host and serial questions. Multiple choices for one question run together. A smaller model name alone tells us neither serving cost nor performance on other tasks.</p>
+    </details>
+   </div>
+  </div>
+ </section>
+ <section id="draws" aria-labelledby="drawTitle">
+  <div class="kicker">03 / Selection record · All five candidates</div>
+  <h2 id="drawTitle">Which model did each draw choose?</h2>
+  <p class="explain" id="drawBaseline"></p>
+  <div class="split">
+   <div class="panel">
+    <h3>One screen per method</h3>
+    <div class="tools">
+     <label for="draw">Draw</label>
+     <select id="draw" aria-controls="drawBill drawVotes"></select>
+     <button type="button" id="firstError" hidden>First error</button>
+    </div>
+    <table aria-label="Choice and full five-candidate bill">
+     <thead><tr><th scope="col">Method</th><th scope="col">Selected</th><th scope="col">Paid</th></tr></thead>
+     <tbody id="drawBill"></tbody>
+    </table>
+    <p role="status" aria-atomic="true" id="drawNote"></p>
+    <p class="subtle">The reference was already scored. Each method pays for every question it requests on every candidate, including candidates larger than its first pass.</p>
+   </div>
+   <div class="panel">
+    <h3 id="drawLabel"></h3>
+    <table aria-labelledby="drawLabel">
+     <thead><tr><th scope="col">Full check</th><th scope="col">Uniform</th><th scope="col">Routed</th></tr></thead>
+     <tbody id="drawVotes"></tbody>
+    </table>
+    <p class="subtle">Each question contributes all its answer choices to the bill. A false pass accepts a failing candidate. A false block rejects one that meets both limits.</p>
+   </div>
+  </div>
+  <details id="drawLog">
+   <summary>All 32 selections and bills</summary>
+   <p class="subtle">Each row uses the same draw index for both methods. Draws 0–2 include measured trials. Draws 3–31 replay stored answers. The highlighted row is the draw inspected above.</p>
+   <table aria-label="Every model selection, bill and candidate error">
+    <thead><tr><th scope="col">Draw</th><th scope="col">Uniform</th><th scope="col">Routed</th></tr></thead>
+    <tbody id="allChoices"></tbody>
+   </table>
+   <p class="subtle">Rebuild this table offline with <code>python -S verify_scale.py --exact --draws</code>.</p>
+  </details>
+ </section>
+</main>
+<footer>
+ <span>Slice Audit · Recorded ARC trials</span>
+ <nav aria-label="Evidence"><a href="arc.html">Model switching</a><a href="docs/SCALE.md">Protocol</a><a href="docs/SCALE-RESULTS.md">Findings</a><a href="verify_scale.py">Verifier</a><a href="paper/manuscript.pdf">Paper</a></nav>
+</footer>
+<script>
+"use strict";
+const data = __DATA__;
+const {reference,smallest,models,rates,totals,draws}=data;
+const $=id=>document.getElementById(id);
+const put=(id,text)=>{$(id).textContent=text};
+const el=(tag,text,cls)=>{
+ const node=document.createElement(tag);
+ if(text!=null)node.textContent=text;
+ if(cls)node.className=cls;
+ return node;
+};
+const fmt=n=>n.toLocaleString("en-US");
+const signed=n=>n>0?"+"+fmt(n):n<0?"−"+fmt(-n):"0";
+const name=s=>s.toUpperCase();
+const vote=v=>v==="ship"?"Pass":"Block";
+const plural=(n,noun)=>fmt(n)+" "+noun+(n===1?"":"s");
+const median=a=>[...a].sort((x,y)=>x-y)[1];
+const percent=n=>Math.abs(n)<.00005&&n!==0?"<0.01%":(Math.abs(n)*100).toFixed(2)+"%";
+const change=n=>n===0?"Equal time":percent(n)+(n>0?" less time":" more time");
+const arms=["census","uniform","routed"];
+const titles={census:"Census",uniform:"Uniform",routed:"Routed"};
+const taskNames=["Challenge","Easy"], limits=[35,71], sizes=[1172,2376];
+const setPressed=(node,active)=>node.setAttribute("aria-pressed",String(active));
+const passCount=models.filter(m=>m.decision==="ship").length;
+const maxMargin=Math.max(1,...models.flatMap(m=>m.slack.map(Math.abs)));
+const allPairs=models.flatMap(m=>m.reps);
+const sameCount=allPairs.filter(r=>r.same).length;
+const eligible=allPairs.filter(r=>r.split).length;
+let selected=smallest==="2.8b"?models[models.length-1]:models.find(m=>m.size===smallest);
+let rep=0;
+put("smallest",smallest==="2.8b"?"None of the five candidates clears both limits. The screen keeps Pythia-2.8B.":
+ "Pythia-"+name(smallest)+" is the smallest candidate that passes both tasks. "+
+ (passCount===1?"It is the only one that qualifies.":passCount+" of the five qualify."));
+put("baseline","The reference gets "+fmt(reference[0])+" of 1,172 correct on Challenge and "+
+ fmt(reference[1])+" of 2,376 on Easy. The pass lines are "+fmt(reference[0]-35)+" and "+fmt(reference[1]-71)+".");
+function margin(value){
+ const outer=el("span",signed(value),"margin"+(value<0?" block":""));
+ const axis=el("span",null,"axis"), bar=el("i");
+ axis.setAttribute("aria-hidden","true");
+ bar.style.width=50*Math.abs(value)/maxMargin+"%";
+ bar.style[value<0?"right":"left"]="50%";
+ axis.append(bar);
+ outer.append(axis);
+ return outer;
+}
+function choose(size){
+ selected=models.find(m=>m.size===size);
+ $("size").value=size;
+ for(const b of $("models").children)setPressed(b,b.dataset.size===size);
+ renderPair();
+}
+for(const model of models){
+ const button=el("button",null,"board");
+ button.dataset.size=model.size;
+ button.setAttribute("aria-label",name(model.size)+". "+taskNames.map((task,g)=>
+  task+" margin "+signed(model.slack[g])).join(", ")+". "+vote(model.decision)+". Inspect trials.");
+ button.append(el("span",name(model.size)),...model.slack.map(margin),
+  el("span",vote(model.decision),model.decision==="ship"?"pass":"block"));
+ button.addEventListener("click",()=>choose(model.size));
+ $("models").append(button);
+ $("size").append(new Option("Pythia-"+name(model.size),model.size));
+}
+$("size").addEventListener("change",event=>choose(event.target.value));
+for(const button of $("cycles").children){
+ button.addEventListener("click",()=>{rep=Number(button.dataset.rep);renderPair()});
+}
+function renderTimes(row){
+ const order=arms.slice(rep).concat(arms.slice(0,rep));
+ put("order","Run order · "+order.map(arm=>titles[arm]).join(" → "));
+ const max=Math.max(...arms.map(arm=>row[arm].seconds));
+ const times=$("times");
+ times.replaceChildren();
+ for(const arm of arms){
+  const r=row[arm];
+  const panel=el("div",null,"timing"), line=el("div",null,"line");
+  line.append(el("b",titles[arm]),el("span",r.seconds.toFixed(3)+" s","clock"));
+  const track=el("div",null,"track"), bar=el("span",null,arm);
+  bar.style.width=(100*r.seconds/max)+"%";
+  track.append(bar);
+  const text=el("div",null,"line");
+  const wrong=r.decision!==selected.decision;
+  text.append(el("small",fmt(r.questions)+" questions · "+fmt(r.choices)+" choices"),
+   el("small",wrong?(r.decision==="ship"?"False pass":"False block"):vote(r.decision)+" · correct",wrong?"wrong":""));
+  panel.append(line,track,text);
+  times.append(panel);
+ }
+ const saved=row.uniform.questions-row.routed.questions;
+ const exclusive=row.uniform.questions+row.routed.questions-2*row.shared;
+ const same=row.same?"Identical requests":!exclusive?"Same set, different requests":
+  saved===0?"Equal counts, different questions":fmt(Math.abs(saved))+(saved>0?" fewer":" more")+" routed questions";
+ put("same",same);
+ const delta=1-row.routed.seconds/row.uniform.seconds;
+ put("timingNote",change(delta)+" for routed compared with uniform. "+
+  (row.same?"Both scored exactly the same batches in the same order. A clock difference here can reflect policy overhead or timing noise.":
+   saved===0?"There was no reduction in question count. The timing alone cannot explain why the clocks differ.":
+   "Question lengths and choice counts vary. The time comparison includes both scoring and policy work."));
+}
+const states=[
+ ["B","Both","var(--green)","common"],
+ ["U","Uniform only","var(--uniform)","unique"],
+ ["R","Routed only","var(--clay)","unique"],
+ [".","Neither","var(--neither)","skip"]
+];
+const count=(mask,key)=>mask.split(key).length-1;
+function mapTask(mask,title){
+ const columns=88;
+ const ns="http://www.w3.org/2000/svg";
+ const svg=document.createElementNS(ns,"svg");
+ svg.setAttribute("viewBox","0 0 "+columns+" "+Math.ceil(mask.length/columns));
+ svg.setAttribute("class","map");
+ svg.setAttribute("role","img");
+ const paths={B:"",U:"",R:"",".":""};
+ for(let i=0;i<mask.length;i++){
+  paths[mask[i]]+="M"+(i%columns)+" "+Math.floor(i/columns)+"h.82v.82h-.82Z";
+ }
+ for(const [key,,color,cls] of states){
+  if(!paths[key])continue;
+  const path=document.createElementNS(ns,"path");
+  path.setAttribute("d",paths[key]);
+  path.setAttribute("fill",color);
+  path.setAttribute("class",cls);
+  svg.append(path);
+ }
+ svg.setAttribute("aria-label",title+". "+states.map(([k,label])=>label+" "+count(mask,k)).join(", "));
+ const line=el("div",null,"line mapLine");
+ line.append(el("strong",title),el("span",fmt(count(mask,"U")+count(mask,"R"))+" different / "+fmt(mask.length)));
+ $("maps").append(line,svg);
+}
+function renderMap(row){
+ const maps=$("maps");
+ maps.replaceChildren();
+ mapTask(row.mask.slice(0,sizes[0]),"Challenge");
+ mapTask(row.mask.slice(sizes[0]),"Easy");
+ const key=$("key");
+ key.replaceChildren();
+ for(const [ch,label,color] of states){
+  const span=el("span"), swatch=el("i");
+  swatch.style.background=color;
+  span.append(swatch,label+" "+fmt(count(row.mask,ch)));
+  key.append(span);
+ }
+ const matching=row.uniform.questions===row.shared&&row.routed.questions===row.shared;
+ $("focus").disabled=matching;
+ if(matching)setPressed($("focus"),false);
+ maps.dataset.focus=$("focus").getAttribute("aria-pressed");
+ put("overlap","Both requested "+plural(row.shared,"question")+". Their first "+
+  fmt(row.bothPrefix)+" requests match in order.");
+}
+$("focus").addEventListener("click",()=>{
+ const on=$("focus").getAttribute("aria-pressed")!=="true";
+ setPressed($("focus"),on);
+ $("maps").dataset.focus=String(on);
+});
+function renderPair(){
+ const model=selected,row=model.reps[rep];
+ for(const b of $("cycles").children)setPressed(b,Number(b.dataset.rep)===rep);
+ put("correct","Pythia-"+name(model.size)+" · "+vote(model.decision)+" on the full check");
+ put("verdict",taskNames.map((task,g)=>task+" "+fmt(model.correct[g])+" correct ("+
+  signed(model.correct[g]-reference[g])+" vs 2.8B, "+signed(model.slack[g])+" vs pass line)").join(" · "));
+ put("trial",name(model.size)+" / Cycle "+rep);
+ $("flips").replaceChildren();
+ for(const [g,task] of taskNames.entries()){
+  const target=1-g;
+  const split=row.split.includes("CE"[target]);
+  const line=el("div",null,"pilot");
+  const pilot=el("span",task+" ");
+  pilot.append(el("b",row.flips[g]+"/64"));
+  line.append(pilot,el("span",taskNames[target]+(split?" splits":" stays uniform")));
+  $("flips").append(line);
+ }
+ put("routeNote",row.split?
+  "A split lets the audit choose separate batches from questions the reference got right and those it missed.":
+  "Neither task splits. The routed audit follows the same question order and stopping rule as uniform.");
+ renderTimes(row);
+ renderMap(row);
+ put("announce",$("correct").textContent+". Cycle "+rep+". "+$("same").textContent+
+  ". Uniform "+row.uniform.seconds.toFixed(3)+" seconds. Routed "+row.routed.seconds.toFixed(3)+" seconds.");
+}
+function groupModels(group){
+ return group==="all"?models:models.filter(m=>m.decision===group);
+}
+function renderGroup(group){
+ const subset=groupModels(group);
+ for(const b of $("groups").children)setPressed(b,b.dataset.group===group);
+ const savings=[];
+ const body=$("totals");
+ body.replaceChildren();
+ for(let i=0;i<3;i++){
+  const row=el("tr"), head=el("th",i);
+  head.scope="row";
+  row.append(head);
+  const clocks={};
+  for(const arm of arms){
+   const sum=field=>subset.reduce((total,m)=>total+m.reps[i][arm][field],0);
+   const seconds=group==="all"?totals[i][arm]:sum("seconds");
+   clocks[arm]=seconds;
+   const cell=el("td",seconds.toFixed(2)+" s");
+   cell.append(el("small",fmt(sum("questions"))+" q"));
+   row.append(cell);
+  }
+  savings.push(1-clocks.routed/clocks.uniform);
+  body.append(row);
+ }
+ const effect=median(savings);
+ put("headline",change(effect));
+ $("headline").className="large"+(effect>0?" pass":effect<0?" block":"");
+ const wins=savings.filter(v=>v>0).length;
+ put("contrast",plural(subset.length,"candidate")+" · Routed took less time in "+wins+" of 3 cycles. "+
+  "Cycle savings "+savings.map(s=>(s<0?"−":s>0?"+":"")+percent(s)).join(", ")+".");
+}
+for(const b of $("groups").children){
+ const group=b.dataset.group;
+ b.disabled=!groupModels(group).length;
+ b.addEventListener("click",()=>renderGroup(group));
+}
+for(const [key,label,n] of [
+ ["false_clear","False passes",160],["false_block","False blocks",160],
+ ["error_screens","Any wrong decision",32],["wrong_selection","Wrong final choice",32]
+]){
+ const row=el("tr"), head=el("th",label);
+ head.scope="row";
+ row.append(head);
+ for(const method of arms.slice(1))row.append(el("td",rates[method][key]+" / "+n));
+ $("errors").append(row);
+}
+put("pairRate","Uniform and routed issued identical batches in "+sameCount+" of "+allPairs.length+
+ " measured pairs. At least one task qualified for a split in "+plural(eligible,"pair")+
+ ". Group the timings by full-check result below. Error counts always cover all five models.");
+
+const methods=arms.slice(1);
+put("drawBaseline","The full check selects "+name(smallest)+". Each screen picks the smallest passing model or keeps 2.8B if none qualifies. The timing filters above do not affect this record.");
+function errorText(row){
+ const errors=[];
+ if(row.false_clear.length)errors.push("falsely passed "+row.false_clear.map(name).join(", "));
+ if(row.false_block.length)errors.push("falsely blocked "+row.false_block.map(name).join(", "));
+ return errors.join(" and ");
+}
+function charged(row){
+ const cost=el("span");
+ cost.append(el("small",fmt(row.questions)+" questions"),el("small",fmt(row.choices)+" choices"));
+ return cost;
+}
+function selectionCell(row){
+ const wrong=row.selected!==smallest;
+ const cell=el("td");
+ cell.append(el("strong",name(row.selected)),el("small",wrong?"Wrong choice":"Same choice",wrong?"block":""));
+ return cell;
+}
+function showDraw(index){
+ $("draw").value=String(index);
+ $("drawBill").replaceChildren();
+ $("drawVotes").replaceChildren();
+ Array.from($("allChoices").children).forEach((row,i)=>row.classList.toggle("active",i===index));
+ put("drawLabel","Draw "+index+" · "+(index<3?"Timed trials":"Stored answers"));
+ const issues=[];
+ for(const method of methods){
+  const data=draws[method][index], row=el("tr"), label=el("th",titles[method]);
+  label.scope="row";
+  const bill=el("td");
+  bill.append(charged(data));
+  row.append(label,selectionCell(data),bill);
+  $("drawBill").append(row);
+  const errors=errorText(data);
+  if(errors)issues.push(titles[method]+" "+errors+". "+
+    (data.selected===smallest?"The choice stayed the same.":"The choice changed to "+name(data.selected)+"."));
+ }
+ for(const model of models){
+  const row=el("tr"), label=el("th",name(model.size));
+  label.scope="row";
+  label.append(el("small",vote(model.decision)));
+  row.append(label);
+  for(const method of methods){
+   const candidate=draws[method][index].candidates[model.size];
+   const wrong=candidate.decision!==model.decision;
+   const cell=el("td");
+   const result=wrong?(candidate.decision==="ship"?"False pass":"False block"):vote(candidate.decision);
+   cell.append(el("span",result,wrong?"block":""),charged(candidate));
+   row.append(cell);
+  }
+  $("drawVotes").append(row);
+ }
+ $("drawNote").classList.toggle("changed",issues.length>0);
+ put("drawNote","Draw "+index+". "+(issues.length?issues.join(" "):
+  "Both methods agreed with all five full checks and selected "+name(smallest)+"."));
+}
+let firstError=-1;
+for(const i of draws.uniform.keys()){
+ const row=el("tr"), label=el("th",i);
+ label.scope="row";
+ row.append(label);
+ let failed=false;
+ for(const method of methods){
+  const record=draws[method][i], cell=selectionCell(record), errors=errorText(record);
+  cell.append(charged(record));
+  if(errors){
+   failed=true;
+   cell.append(el("small",errors[0].toUpperCase()+errors.slice(1),"block"));
+  }
+  row.append(cell);
+ }
+ if(failed&&firstError<0)firstError=i;
+ $("allChoices").append(row);
+ $("draw").append(new Option(i+(i<3?" · timed":" · replay")+(failed?" · error":""),String(i)));
+}
+$("draw").addEventListener("change",event=>showDraw(Number(event.target.value)));
+if(firstError>=0){
+ $("firstError").hidden=false;
+ $("firstError").addEventListener("click",()=>showDraw(firstError));
+}
+showDraw(0);
+choose(selected.size);
+renderGroup("all");
+</script>
+</body>
+</html>

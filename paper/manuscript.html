@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One question order for a chain of checkpoints · Slice Audit</title>
+<style>
+@page{size:letter;margin:0}
+:root{--ink:#1b203a;--sub:#47516f;--accent:#503bb3;--lake:#006b68;--risk:#9b3d22;--rule:#d3d6e5;--paper:#f4f3fc;--a:Arial,sans-serif;--s:Georgia,"Times New Roman",serif;--m:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15.7px/1.333 var(--s);font-variant-numeric:tabular-nums;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.page{width:8.5in;height:11in;position:relative;padding:40px 60px 78px;break-after:page;break-inside:avoid;background:#fff}
+.page:last-child{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between}
+header{height:36px;border-bottom:1.5px solid var(--ink);padding-bottom:13px;font:700 11px/1 var(--a);letter-spacing:1.45px;color:var(--sub);text-transform:uppercase}
+header b{display:inline-flex;align-items:center;gap:11px;color:var(--ink);font-size:12px;letter-spacing:1.7px}
+footer{position:absolute;bottom:32px;left:60px;right:60px;padding-top:10px;border-top:1px solid var(--rule);font:12px/1.25 var(--a);color:var(--sub)}
+article{padding-top:22px}
+h1,h2,h3,h4,p,ul,figure{margin:0}
+h1,h2{font:normal 37px/1.08 var(--s);letter-spacing:-1.35px;margin-bottom:15px}
+h1{font-size:46px;letter-spacing:-1.85px;line-height:1.02;margin-top:9px}
+h3{font:700 18px/1.2 var(--a);letter-spacing:-.42px;margin:17px 0 7px}
+h4,.label{font:700 11.6px/1.3 var(--a);letter-spacing:1.15px;color:var(--accent);text-transform:uppercase;margin:0 0 7px}
+p+p{margin-top:9px}
+.lead{font:18.3px/1.37 var(--a);color:var(--sub);letter-spacing:-.25px}
+.lead strong{color:var(--ink)}
+.cols{display:grid;gap:24px;grid-template-columns:1fr 1fr;margin-top:18px}
+.cols h3:first-child{margin-top:0}
+figcaption,.caption{font:13px/1.37 var(--a);color:var(--sub);margin-top:8px}
+figure{margin-top:17px}
+figure svg,figure img{display:block;width:100%;height:auto}
+table{border-collapse:collapse;width:100%;font:14.1px/1.28 var(--a);margin-top:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;font-weight:600;color:var(--sub);background:#f4f6fa;border-top:1px solid var(--rule)}
+tr.focus{font-weight:bold;background:var(--paper);color:#392987}
+strong,.violet{color:#44309b}.green{color:var(--lake)}.risk{color:var(--risk)}
+aside{padding:13px 16px;border-left:3px solid var(--accent);font:15.3px/1.4 var(--a);background:var(--paper);margin-top:16px}
+aside.warn{border-color:var(--risk);background:#fcf4ee}
+aside.warn strong{color:var(--risk)}
+.eq{margin:12px 0;background:#f5f6fa;padding:11px 16px;font:19px/1.42 "Cambria Math",serif;text-align:center}
+.eq+.eq{margin-top:-12px;padding-top:0}
+sup,sub{line-height:0;font-size:70%}
+.mono,code,pre{font-family:var(--m);font-size:90%}
+pre{padding:12px 15px;background:#f5f6fb;line-height:1.44;color:#27325d;white-space:pre-wrap;margin:10px 0}
+a{color:var(--accent);text-underline-offset:2px}
+.compact td,.compact th{padding:5px 8px}
+.refs{font:13.8px/1.32 var(--a);list-style:none;padding:0;margin:9px 0}
+.refs li{border-top:1px solid var(--rule);padding:7px 0;display:grid;grid-template-columns:28px 1fr;gap:3px}
+.refs li>span:first-child{color:var(--sub);font:13px var(--m)}
+.exp article{padding-top:18px}.exp{font-size:15.1px;line-height:1.318}.exp h3{margin-top:14px}.exp .lead{font-size:17.6px}.exp figure{margin-top:13px}.exp figure img{width:97%;margin-inline:auto}.exp h2{font-size:35px}.end .refs{font-size:13.3px}.end .refs li{padding-block:5px}.end h3{margin-top:13px}.end{font-size:15px}.end .lead{font-size:17.6px}.end article{padding-top:18px}.end h2{margin-bottom:11px}
+.page:first-of-type article{padding-top:17px}.page:first-of-type figure img{width:96.5%;margin:auto}.page:first-of-type aside{font-size:14px}.page:first-of-type h1{margin-bottom:11px}.page:first-of-type h3{margin-top:15px}
+.exp td,.exp th{padding-block:6px}
+@media screen{body{background:#e3e5ee}.page{box-shadow:0 1px 18px #13183e10;margin:18px auto}}
+</style>
+</head>
+<body>
+<section class="page">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Sequential evaluation &nbsp; / &nbsp; Machine learning systems</span></header>
+<article><h4>A finite benchmark &nbsp;·&nbsp; a fixed sequence of models</h4>
+<h1>One question order for a<br>chain of checkpoints</h1>
+<p class="lead">A checkpoint challenges its predecessor and serves as the reference for its successor. <strong>Can one answer serve both comparisons?</strong></p>
+<figure><img src="../results/chains/figure.svg" alt="Paid, reused and requested scores for a checkpoint that participates in two comparisons.">
+<figcaption><b>Figure 1.</b> A real interior checkpoint. Reusing the random order makes the shorter request a subset of the longer one within each task. Fresh orders also get credit for every cache hit.</figcaption></figure>
+<h3>More requests, fewer purchases</h3>
+<p>The 18 AI2 runs cover 542 checkpoints. Advance even on rejection. Pay once per model and question. Start both methods empty, with the same stopping rule. Sharing orders saved <strong>14.01% of paid evaluations</strong> on average across runs. The 95% run interval was 13.52% to 14.54%.</p>
+<table aria-label="Pooled evaluations over 576 chains per policy"><thead><tr><th>Across 576 replays per policy</th><th>Requested</th><th>Reused</th><th>Paid</th></tr></thead>
+<tbody><tr><td>Fresh order for each pair</td><td>225,119,708</td><td>56,583,771</td><td>168,535,937</td></tr>
+<tr class="focus"><td>Shared order per task</td><td>225,551,582</td><td>80,634,608</td><td>144,916,974</td></tr></tbody></table>
+<p class="caption">Pooled counts weight longer chains more heavily. Sharing raised requests by 0.19% and produced 24,050,837 extra cache hits, saving 23,618,963 paid scores.</p>
+<aside><strong>Scope.</strong> One replay missed a regression. Five disclosed bits can break the 2.5% guarantee. Pages 16–24 ask what exact decisions cost when the team can tolerate no mistakes.</aside></article>
+<footer><span>01 &nbsp; / &nbsp; Main result &nbsp; · &nbsp; archived DataDecide scores</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 01 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Method &nbsp; / &nbsp; decision risk</span></header>
+<article><h2>What does a clearance promise?</h2>
+<p class="lead">Block a model if any task loses more than three percentage points of accuracy. A recovery offsets a loss, even on a different question.</p>
+<h3>Compare both models on the same items</h3>
+<p>Fix a trajectory with <i>E</i> comparisons and <i>G</i> tasks. On a task of size <i>N</i>, write <i>D</i> for the old correctness bit minus the new one. A loss gives +1, a recovery −1, and two matching bits give 0. The first failing total is <i>k</i> = ⌊3<i>N</i>/100⌋ + 1. Draw a uniform permutation per task. Ask for up to 64 items per active task per round. Pay for the full round.</p>
+<table><thead><tr><th>To take this action</th><th>Signed observation X</th><th>Null ∑X ≥ B</th><th>Wealth required</th></tr></thead><tbody>
+<tr><td>Clear a task</td><td>D</td><td>B = k</td><td>40 E S</td></tr>
+<tr><td>Block a comparison</td><td>−D</td><td>B = 1 − k</td><td>40 E G S</td></tr>
+</tbody></table>
+<h3>Update two integer accounts</h3>
+<p>Reset each side on each edge to <i>S</i> = 2<sup>40</sup>. After <i>t</i> draws let <i>m</i> be the signed sum, <i>h</i> the number of changes, <i>R</i> = <i>N</i> − <i>t</i> and <i>L</i> = <i>B</i> − <i>m</i>. At the start of a batch set <i>u</i> = <i>L</i>/<i>R</i>, <i>v</i> = <i>m</i>/(<i>t</i> + 32) and <i>q</i> = (<i>h</i> + 4)/(<i>t</i> + 32) − <i>v</i>². Choose a stake from information already observed.</p>
+<div class="eq">a = clip<sub>[0,230]</sub> ⌊ 256 (u − v)(1 − u) / [q + (u − v)²] ⌋</div>
+<p>For every draw <i>x</i>, keep <i>a</i> fixed and refresh <i>L</i> and <i>R</i>. Update only if −<i>R</i> ≤ <i>L</i> &lt; <i>R</i>.</p>
+<div class="eq">W′ = ⌊ W [1 + a (L − R x) / (256 (R − L))] ⌋</div>
+<p>At batch ends first check the raw sum <i>M</i> of <i>D</i>. Block if <i>M</i> − <i>R</i> ≥ <i>k</i>, clear if <i>M</i> + <i>R</i> &lt; <i>k</i>. Test for a block before retiring cleared tasks. Stop on a block or when all tasks clear.</p>
+<h3>Why an entire chain costs one risk budget</h3>
+<p>Under the null, given this task’s own prefix, the next signed observation has mean at least <i>L</i>/<i>R</i>. The multiplier is positive and its expected value is at most one. Rounding down preserves this. Stopping at the first crossing or exhaustion gives expected wealth at most <i>S</i>. The crossing probability at <i>cS</i> is at most 1/<i>c</i>.</p>
+<p>A false clearance requires clearing a particular failing task. On a passing edge, sum the false-block bounds over <i>G</i> tasks. Either truth gives error at most 1/(40<i>E</i>). Each fixed edge retains its marginal permutation law. Summing across edges gives <strong>1/40</strong>, without conditioning on earlier transcripts or assuming independent edges.</p></article>
+<footer><span>02 &nbsp; / &nbsp; Full derivation in docs/DIFFERENCE.md</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 02 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Cost &nbsp; / &nbsp; transfer across runs</span></header>
+<article><h2>The cost of changing depth</h2>
+<p class="lead">Each task has its own random order. On a fixed chain, the exact number of paid responses depends on how far two adjacent comparisons travel down that order.</p>
+<figure>
+<svg viewBox="0 0 696 151" role="img" aria-label="Comparison A and B uses 384 items, B and C uses 640 items. For model B, the 384 initial responses are reused and only 256 new responses are required.">
+<rect width="696" height="151" rx="5" fill="#f5f6fb"/>
+<g font-family="Arial" font-size="14" fill="#273252"><text x="21" y="32">A vs. B</text><text x="21" y="69">B vs. C</text><text x="21" y="117" font-weight="bold">Paid by B</text></g>
+<g fill="#503bb3"><rect x="129" y="14" width="285" height="24" rx="3"/><rect x="129" y="51" width="285" height="24" rx="3"/><rect x="129" y="98" width="285" height="24" rx="3"/></g>
+<g fill="#006b68"><rect x="414" y="51" width="190" height="24" rx="3"/><rect x="414" y="98" width="190" height="24" rx="3"/></g>
+<path d="M129 86H604" stroke="#a1aac2"/>
+<g font-family="Arial" font-size="14" fill="#253057"><text x="425" y="31">384</text><text x="614" y="68">640</text><text x="614" y="115" font-weight="bold">640</text><text x="272" y="68" text-anchor="middle" fill="white">384 hits</text><text x="507" y="68" text-anchor="middle" fill="white">256 new</text><text x="129" y="141" font-size="12">Same ordered question IDs within one task</text></g>
+</svg>
+<figcaption><b>Figure 2.</b> Illustrative depths. Either edge may stop first. Only one copy of each distinct answer from B is purchased. A and C incur their own costs.</figcaption></figure>
+<h3>A path identity</h3>
+<p>Let <i>d</i><sub>e</sub> be the number of questions sampled on edge <i>e</i> for one task. Append zero at both ends, <i>d</i><sub>0</sub> = <i>d</i><sub>E+1</sub> = 0. With no lookahead, the paid cost including both endpoint models is</p>
+<div class="eq">C = ∑<sub>j=0</sub><sup>E</sup> max(d<sub>j</sub>, d<sub>j+1</sub>) = ∑<sub>e=1</sub><sup>E</sup> d<sub>e</sub> + ½ ∑<sub>j=0</sub><sup>E</sup> |d<sub>j+1</sub> − d<sub>j</sub>|.</div>
+<p>The second term charges variation in stopping depths. Fresh orders pay for the actual union of item IDs. Treating their observed depths as if they were fixed in advance can bias the overlap estimate because the responses determine when to stop.</p>
+<h3>How much headroom remains?</h3>
+<p>For every task and edge, sort the 32 shared depths and align equal ranks across neighbors. Uncrossing a pair of ranks can only reduce the sum of maxima. Every union contains the larger set. This gives a relaxed lower bound of <b>139,847,958</b> scores at those empirical depth marginals. The observed shared total is <strong>3.62% above</strong> that floor. The relaxation can break dependence between tasks. A different test can change the depths themselves.</p>
+<table><thead><tr><th>Training mixture</th><th>Runs</th><th>Mean saving</th><th>95% descriptive interval</th></tr></thead><tbody>
+<tr><td>Dolma 1.7 without code</td><td>6</td><td>13.73%</td><td>13.09% to 14.30%</td></tr>
+<tr><td>Falcon</td><td>6</td><td>14.45%</td><td>13.51% to 15.53%</td></tr>
+<tr><td>FineWeb-Pro</td><td>6</td><td>13.86%</td><td>13.03% to 14.70%</td></tr>
+</tbody></table>
+<p class="caption">Within every run, the costliest shared draw beat even the cheapest fresh draw. The narrowest margin was 4.36% on Falcon 750M seed 15. At step 25k on its draw 13, sharing cost 2,333 extra scores.</p></article>
+<footer><span>03 &nbsp; / &nbsp; DataDecide · 524 adjacent comparisons · 13,598 items</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 03 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Failure analysis &nbsp; / &nbsp; replay 11</span></header>
+<article><h2>The first 192 questions misled the audit</h2>
+<p class="lead">The FineWeb-Pro 750M model appeared to gain 19 BoolQ answers at step 48,750. The full task revealed a loss of 120. Both observations describe the same checkpoint transition.</p>
+<figure>
+<svg viewBox="0 0 696 201" role="img" aria-label="Net losses at 64, 128 and 192 observations are minus 4, minus 11 and minus 19. Total loss at census reaches 120, over the blocking threshold of 99.">
+<rect width="696" height="201" fill="#f7f8fc" rx="6"/>
+<g font-family="Arial" font-size="13" fill="#47516f">
+<text x="21" y="23" font-weight="bold">NET LOSSES ON OBSERVED ITEMS</text>
+<path d="M39 135H670" stroke="#838ba8"/><path d="M415 16V188" stroke="#c3c9da" stroke-dasharray="3,5"/>
+<path d="M455 53H657" stroke="#a94122" stroke-dasharray="5,3"/>
+<g fill="#5239aa"><rect x="62" y="135" width="66" height="3.3"/><rect x="175" y="135" width="66" height="9.1"/><rect x="288" y="135" width="66" height="15.7"/></g>
+<rect x="553" y="35.6" width="69" height="99.4" fill="#a94122"/>
+<g text-anchor="middle" font-size="14" font-weight="bold" fill="#503bb3"><text x="95" y="154">−4</text><text x="208" y="160">−11</text><text x="321" y="166">−19</text><text x="588" y="28" fill="#a94122">+120</text></g>
+<g text-anchor="middle"><text x="95" y="186">64</text><text x="208" y="186">128</text><text x="321" y="186">192 · clear</text><text x="588" y="186">3,270 · census</text></g>
+<text x="37" y="62">Clearance evidence relative to initial wealth</text>
+<g font-size="19" fill="#503bb3" font-weight="bold" text-anchor="middle"><text x="95" y="90">3.15×</text><text x="208" y="90">63.49×</text><text x="321" y="90">6,406×</text></g>
+<text x="458" y="45" fill="#993918">Block ≥ 99</text><text x="19" y="139">0</text>
+</g>
+</svg>
+<figcaption><b>Figure 3.</b> FineWeb-Pro, 750M, seed 2, step 47,500 to 48,750. The first three batches retired BoolQ at a clearance threshold of 2,000×. The full score is shown separately. The census boundary applies to a complete task.</figcaption>
+</figure>
+<h3>One false clearance from a fixed trajectory</h3>
+<p>Of 524 pairs, 122 failed. Across 32 replays per run, the shared policy incorrectly cleared one of 3,904 failing comparisons and incorrectly blocked none of 12,864 passing comparisons. Fresh orders made neither error. The single failure affected one of 576 complete chain audits. Repeated samples share questions and model histories. The observed difference does not establish that either policy has lower error probability.</p>
+<h3>A different failure can be made certain</h3>
+<p>Take three models and one task of 2,048 questions. Let the first two models get everything right. Under the two-edge risk budget, the first audit always clears after 256 draws of zero difference. Its wealth crosses 80× at the fourth batch.</p>
+<p>Now choose the third model after learning which question IDs were used. Give it exactly 62 new mistakes, all outside that prefix. Reusing the order reproduces all 256 zero differences and the same decision. The full gate blocks at 62. <strong>The second audit now fails for every initial order.</strong> No knowledge of the random seed is needed.</p>
+<aside class="warn"><strong>Operational rule.</strong> If model selection sees the sampled IDs, draw a fresh private order after disclosure. Verdicts alone permit a more economical policy. The following pages show the distinction.</aside></article>
+<footer><span>04 &nbsp; / &nbsp; Exact witnesses in results/chains and tests/test_difference_exact.py</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 04 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Adaptive choices &nbsp; / &nbsp; Information flow</span></header>
+<article><h2>Five bits can break the guarantee</h2>
+<p class="lead">A controller may select the next challenger from previous verdicts alone. Learning which group was sampled least can invalidate the bound.</p>
+<h3>Follow the path of the first wrong verdict</h3>
+<p>Fix the items, the controller’s outside randomness and each model’s answer function. Give the controller the correct census verdict at every comparison. This defines one deterministic path of at most <i>E</i> pairs. The actual run matches it until the first error. That error implies a mistake on one fixed pair along the census path. Apply the single-pair bound and sum over that path. The chance of <em>any</em> error stays at most 1/40, without conditioning on earlier verdicts.</p>
+<figure><img src="../results/feedback/figure.svg" alt="Three leaks expose enough information to choose a failing model. A five-bit leak reveals which group was sampled least."><figcaption><b>Figure 4.</b> Three constructed disclosures. Each picture shows one reproducible draw. The probability lower bounds count events across uniform random orders. None estimates the behavior of an actual release team.</figcaption></figure>
+<h3>How much does a coverage report reveal?</h3>
+<p>Reuse one order for two comparisons with denominator 80. Split 2,048 items into 32 groups of 64. First compare two perfect models. The audit passes after 256 draws for every order. Reveal only the index of the least sampled group, breaking ties by earliest index. Select a fixed model that misses the first 62 items of that group. Every such model fails the census.</p>
+<p>Condition on the smallest group count <i>m</i>. Inside the chosen group the sample is still uniform. With no observed loss the second audit passes at 256. With one loss among the first 256 draws, it passes at 256 if that loss falls in batch one. Otherwise it passes at 320 if draws 257–320 are clean. Count these cases with group-occupancy coefficients and a hypergeometric probability. They give <strong>at least 2.7248%</strong>, even with uniform tie breaking, above 2.5%.</p>
+<p class="caption">The proof uses ideal uniform orders and fixed responses. The exact script checks all 256 single-error positions. Public seeds illustrate the mechanism. The bound gives no conditional guarantee among approvals or completed runs.</p>
+</article>
+<footer><span>05 &nbsp; / &nbsp; Finite constructions &nbsp; · &nbsp; STRATA.md and FEEDBACK.md</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 05 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Release simulation &nbsp; / &nbsp; Persistent reference</span></header>
+<article><h2>The incumbent survived thirteen rejections</h2>
+<p class="lead">If a challenger fails, keep its opponent and all the answers already purchased for it. In a separate panel, 168 of 500 candidates failed the census rule.</p>
+<figure><img src="../results/decisions/figure.svg" alt="Order sharing saves scores in all 18 runs. Protecting against an extra 11-bit message costs more than fresh orders in all 18."><figcaption><b>Figure 5.</b> Thirty-two draws per training run. Each column compares two reuse policies against fresh orders with exact cache hits. The controller sees only verdicts. The limited policy reserves room for a message.</figcaption></figure>
+<h3>How expensive is an extra message?</h3>
+<p>Allow <i>B</i> possible reports after the first offer. Force each report into a census run. There is one initial pair and at most <i>B</i>(<i>E</i> − 1) continuation pairs. Keep the first denominator at 40<i>E</i> and multiply later ones by <i>B</i>. The union bound still gives 1/40. With <i>B</i> = 2,048, this protection cost 7.56% more scores than fresh orders, on average. Shared with verdicts alone saved <strong>11.73%</strong> [10.24%, 13.06%].</p>
+<table class="compact"><thead><tr><th>Across 576 paths per policy</th><th>Paid scores</th><th>Cache hits</th><th>Error paths</th><th>Wrong final model</th></tr></thead>
+<tbody><tr><td>Fresh</td><td>147,885,268</td><td>65,237,372</td><td>1</td><td>0</td></tr>
+<tr class="focus"><td>Shared</td><td>129,968,229</td><td>83,510,779</td><td>0</td><td>0</td></tr>
+<tr><td>Limited disclosure</td><td>158,792,503</td><td>117,427,845</td><td>0</td><td>0</td></tr></tbody></table>
+<h3>Does a mistaken promotion explain the saving?</h3>
+<p>Fresh mistakenly accepted step 65,000 of Falcon-with-CC 1B seed 5. Its BoolQ sample gained 18, while the full task lost 101. The next offer restored the correct incumbent. The two paths still held different cached answers. Forcing both policies to follow the full census changed the estimated saving from 11.7281% to 11.7293%. The incorrect promotion lowered the fresh bill by 2,001 scores.</p>
+</article>
+<footer><span>06 &nbsp; / &nbsp; 518 checkpoints &nbsp; · &nbsp; 500 offers &nbsp; · &nbsp; 18 additional training runs</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 06 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Disclosure &nbsp; / &nbsp; A practical control</span></header>
+<article><h2>Keep the answers, change the order</h2>
+<p class="lead">Engineers often need the full record of a failure. A new private order allows the next comparison to react to everything in that record.</p>
+<h3>Release transcripts between groups</h3>
+<p>Fix group lengths up front. Within a group disclose only verdicts. At each boundary release the transcript, then draw independent orders. Reuse a response when the new order asks for that exact model and item. Each comparison starts a new evidence calculation.</p>
+<div class="eq">Pr(any wrong verdict) ≤ ∑<sub>groups</sub> &nbsp; group length / (40<i>E</i>) = 1/40</div>
+<p>Given completed groups, the new orders are independent of the disclosed history. Apply the first-error argument within the next group using the original run length. Average over histories and sum across groups. The budget stays fixed.</p>
+<table class="compact"><thead><tr><th>Release rule</th><th>Paid scores</th><th>Saved vs Fresh</th><th>95% run interval</th><th>Runs cheaper</th></tr></thead><tbody>
+<tr><td>Fresh every time</td><td>147,885,268</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Every two offers</td><td>139,766,657</td><td>5.29%</td><td>4.48% to 6.08%</td><td>18 / 18</td></tr>
+<tr><td>Every four offers</td><td>135,106,695</td><td>8.35%</td><td>7.10% to 9.51%</td><td>18 / 18</td></tr>
+<tr><td>Every eight offers</td><td>132,412,049</td><td>10.16%</td><td>8.91% to 11.32%</td><td>18 / 18</td></tr>
+<tr class="focus"><td>After offer one</td><td>130,890,906</td><td>11.02%</td><td>9.46% to 12.40%</td><td>18 / 18</td></tr>
+<tr><td>Verdicts only</td><td>129,968,229</td><td>11.73%</td><td>10.24% to 13.06%</td><td>18 / 18</td></tr>
+<tr><td>Eleven-bit correction</td><td>158,792,503</td><td>−7.56%</td><td>−10.24% to −5.58%</td><td>0 / 18</td></tr>
+</tbody></table>
+<p class="caption">One full disclosure retained 93.96% of the mean saving. The first four policies missed the same regression on the same draw. They shared the order at the 25th offer (index 24). No final model changed. These replays measure permission to disclose. The archive never reacted to a message.</p>
+<h3>A local tolerance can accumulate</h3>
+<p>Even a perfect audit only enforces the stated rule. Of 332 challengers accepted on the census path, 13 were more than three points below the initial model on some task. Against each task’s previous best accepted score, 44 had such a deficit. These are valid local approvals.</p>
+<aside class="warn"><strong>BoolQ lost 7.68 points from its earlier high.</strong> Falcon-with-CC 750M seed 2 once answered 2,033 of 3,270 items correctly. Step 58,750 got 1,849. Its successor got 1,782. Losing 67 answers cleared the local test. The peak-to-current loss was 251.</aside>
+<p class="caption">Enforcing an anchor can change the path. A sampled anchor test needs its own error budget.</p>
+</article>
+<footer><span>07 &nbsp; / &nbsp; Disclosure experiment &nbsp; · &nbsp; RESTART-PROOF.md</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 07 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Planned coverage &nbsp; / &nbsp; Conditional randomization</span></header>
+<article><h2>Disclose the plan for each group</h2>
+<p class="lead">Suppose the team needs to see test coverage. Can it see a planned sequence of group labels and still reuse the answers it paid for?</p>
+<h3>Keep a private queue inside every group</h3>
+<p>Fix groups of items before the first draw. Give each group a uniform random order, retained for the run. For each offer shuffle the group labels independently, with each label appearing as many times as its group size. Scan the labels from the beginning and take the next item from the corresponding queue. Reset the queue positions at each new offer.</p>
+<p>Every item order decomposes uniquely into a label sequence and within-group orders. Given only the <em>previous</em> label sequences, the next order is uniform. On the hypothetical census path these earlier sequences determine the next pair. The first-error argument therefore still holds. Report a fixed planned window on every task. Actual stopping depths can reveal more.</p>
+<figure><img src="../results/coverage/figure.svg" alt="A constructed coverage report and the measured saving across six partitions on 18 archived training runs."><figcaption><b>Figure 6.</b> The constructed run refreshes the label positions. Group 3 goes from one to twelve planned slots. The selected model goes from an incorrect pass to a correct block. Right, planned coverage on the incumbent panel. The model sequence is unchanged.</figcaption></figure>
+<h3>How many answers can stay?</h3>
+<p>Within each group, repeated requests form nested prefixes. At fixed group counts the cache achieves the smallest possible union. For two independent plans of 256 draws from 32 groups of 64, it reuses 209.30 answers in expectation. Fully fresh orders reuse 32.</p>
+<p>With 32 groups, renewing the plan saved <strong>11.31%</strong> [9.85%, 12.59%] against fresh orders. Every run cost less. This retained 96.43% of the verdict-only mean saving. These balanced ranges can differ by one item. Page 9 uses equal groups with a separate remainder. The comparison measures disclosure cost on the same 518 checkpoints.</p>
+<p class="caption">Sample overlap has a long history in <a href="https://www150.statcan.gc.ca/n1/pub/12-001-x/2018002/article/54953/01-eng.htm">coordinated surveys</a>. Here each stopping depth depends on answers, and earlier reports can influence which models are compared next.</p></article>
+<footer><span>08 &nbsp; / &nbsp; Coverage disclosure &nbsp; · &nbsp; COVERAGE-PROOF.md</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 08 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Five bits &nbsp; / &nbsp; Minimum cost</span></header>
+<article><h2>Swap only two group names</h2>
+<p class="lead">A reviewer needs just one group with the fewest planned slots. Revealing its name can break the audit. A small change to the next order restores the guarantee.</p>
+<h3>Carry a mark through a change of labels</h3>
+<p>Draw a uniform item order. In a prefix of length <i>b</i>, mark one least represented eligible group, breaking ties uniformly. Eligible groups have equal size <i>s</i>. Release only the mark <i>J</i> after the verdict. Keep the minimum count, actual stopping depth and all item identities private.</p>
+<p>Draw a fresh label <i>K</i> uniformly from all eligible groups, including <i>J</i>. Swap the two names throughout the plan, keeping each group’s private list of items. Carry <i>K</i> as the new mark. Never redraw a tie. An optional residual group, excluded from the lottery, stays in place.</p>
+<div class="eq">Pr(word <i>w</i>, mark <i>j</i>) = 1{<i>j</i> minimizes <i>w</i>} / (number of words × number of ties in <i>w</i>)</div>
+<p>Relabeling preserves this law. Swapping <i>j</i> and <i>k</i> takes the word distribution conditional on mark <i>j</i> to that conditional on <i>k</i>. Mixing uniformly over <i>k</i> restores the marked law given all earlier marks. The first-error proof applies on the census path for each history of earlier marks.</p>
+<h3>Why nobody can buy fewer at two fixed depths</h3>
+<p>Consider two consecutive planned prefixes of length <i>b</i> on a common model, starting empty. The old cache has <i>M</i> items in group <i>J</i>, the minimum. A new order uniform given the earlier marks asks for <i>bs/N</i> in that group on average. Thus at least <i>bs/N</i> − E[<i>M</i>] new answers are needed on average. Under the swap exactly the old count of <i>K</i> minus <i>M</i> are new. This attains the bound.</p>
+<table class="compact"><thead><tr><th>256 of 2,048 twice</th><th>Expected hits</th><th>New answers</th><th>Report after verdict</th></tr></thead><tbody>
+<tr><td>Fresh</td><td>32.00</td><td>224.00</td><td>Transcript</td></tr>
+<tr><td>Renew label plan</td><td>209.30</td><td>46.70</td><td>Planned labels</td></tr>
+<tr class="focus"><td>Exchange</td><td>251.05</td><td>4.95</td><td>One group index</td></tr>
+<tr><td>Unchanged</td><td>256.00</td><td>0.00</td><td>None</td></tr>
+</tbody></table>
+<h3>With early stopping the gain was modest</h3>
+<p>Exchange bought 129,858,918 scores. Renewing the whole plan bought 130,591,307. Within runs, exchange saved <strong>0.5425%</strong> [0.4315%, 0.6540%], with 18 of 18 cheaper. Both used 32 equal groups plus any leftover items. Neither missed a verdict. The optimum above concerns fixed depths only.</p>
+<p class="caption">The 518-checkpoint experiment allows five bits on each of eight tasks per offer. In the one-task constructed failure on page 5, exchange reduces the false-approval upper bound to 1.25% because the first comparison cannot err. See LEAST-PROOF.md for the derivation.</p></article>
+<footer><span>09 &nbsp; / &nbsp; Optimal overlap &nbsp; · &nbsp; LEAST-RESULTS.md</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 09 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Repeated reports &nbsp; / &nbsp; The cost of one surviving model</span></header>
+<article><h2>Which order should survive a rejection?</h2>
+<p class="lead">Exchange on the original plan of the reference model. Keep that plan through a rejection. When a challenger wins, save the full plan from its winning comparison.</p>
+<p>The saved word still has its original law conditional on the saved mark and earlier reports. On the path of correct verdicts the decision to replace that word depends on the reported history alone. The exchange proof on page 9 therefore applies at each offer.</p>
+<h3>Try the four offers</h3>
+<p>Buy four items from three groups of two each. Each time report a least represented group. Start with counts (1, 2, 1) and mark A. Give the same reports to both policies. Each column of counts is in group order A, B, C. Paid counts are cumulative.</p>
+<table class="compact"><thead><tr><th>Report</th><th>Swap on last</th><th>Paid</th><th>Swap on first</th><th>Paid</th></tr></thead><tbody>
+<tr><td>A</td><td>1 &nbsp; 2 &nbsp; 1</td><td>4</td><td>1 &nbsp; 2 &nbsp; 1</td><td>4</td></tr>
+<tr><td>B</td><td>2 &nbsp; 1 &nbsp; 1</td><td>5</td><td>2 &nbsp; 1 &nbsp; 1</td><td>5</td></tr>
+<tr><td>C</td><td>2 &nbsp; 1 &nbsp; 1</td><td>5</td><td>1 &nbsp; 2 &nbsp; 1</td><td>5</td></tr>
+<tr class="focus"><td>A</td><td>1 &nbsp; 1 &nbsp; 2</td><td>6</td><td>1 &nbsp; 2 &nbsp; 1</td><td>5</td></tr></tbody></table>
+<p>In column two, the third exchange leaves the counts unchanged and moves the mark. One exchange later, group C needs its second item. Exchanging on the original plan never needs it.</p>
+<h3>Why the first plan is optimal under a common minimum</h3>
+<p>Fix the number of equal prefixes of a single model in advance. The cache starts empty. Require the two conditional uniformity rules on page 9. For now require the same minimum count <i>M</i> on every prefix of a path. Let <i>H</i> be the largest final count of any label reported before the final offer. The union must contain at least the following number of distinct items.</p>
+<div class="eq">Total bill ≥ prefix length + <i>H</i> − <i>M</i></div>
+<p>Take the earlier prefix where that label was minimal. It contains only <i>M</i> of the final <i>H</i>. In expectation the bound is fixed. Earlier reports are independent uniform labels and the last word is uniform given them. The first minimum has a known distribution.</p>
+<p>Exchanging on the first plan attains equality. Only the first marked group can grow beyond its initial length. Its largest count equals <i>H</i>. In the final word the first group carries the last mark’s original count, and the other earlier marks keep theirs unless marked again on the last draw.</p>
+<p class="caption">This is a fixed-use calculation. Selecting references by how long they survived would condition on the outcomes. For a complete proof and the exact recurrence, see docs/ANCHOR-PROOF.md.</p></article>
+<footer><span>10 &nbsp; / &nbsp; Repeated uses &nbsp; · &nbsp; least.html#repeat</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 10 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Changing minima &nbsp; / &nbsp; Theory and replay</span></header>
+<article><h2>When a cheaper plan is possible</h2>
+<p class="lead">For one model sampled 128 times, the first plan buys 266.78 answers on average. Let the minimum count change and a construction brings this below 266.38. Both policies keep the reported information the same.</p>
+<h3>Allow two different minima</h3>
+<p>For example, take sorted counts (1, 2, 3, 4). Secretly rename the groups uniformly once. Depending on the reported name, use (1, 2, 3, 4), (2, 1, 3, 4), (3, 2, 1, 4) or (3, 2, 3, 2). The last row raises the minimum. At most 12 different items are needed. For the same mix of sorted profiles the previous policy needs 12.5 on average in the limit.</p>
+<p>The full construction pays for the last row out of the probability of (2, 2, 3, 3) in a uniform subset. It sends unused probability back to the original policy. This keeps the conditional law of the marked sample unchanged. It applies to every eligible sorted profile with unique extremes at least three apart.</p>
+<p>For a lower bound, suppose the union costs <i>d</i> beyond a full prefix. An earlier marked count cannot exceed the smallest union count. By the same comparison as on page 10 the smallest union count is at least <i>H</i> − <i>d</i>. Extend the final counts <i>x</i> to that level.</p>
+<div class="eq">∑<sub>i</sub> max(0, <i>H</i> − <i>d</i> − <i>x</i><sub>i</sub>) ≤ <i>d</i></div>
+<p>Average the smallest feasible integer <i>d</i> over uniform subsets and earlier marks. The resulting lower bound and the construction leave a gap. Here each prefix uses 256 items from 32 groups of 64.</p>
+<table class="compact"><thead><tr><th>Prefixes</th><th>Lower bound</th><th>Feasible upper</th><th>First plan</th><th>Last plan</th></tr></thead><tbody>
+<tr><td>2</td><td>260.94</td><td>260.95</td><td>260.95</td><td>260.95</td></tr>
+<tr class="focus"><td>128</td><td>264.46</td><td>266.38</td><td>266.78</td><td>347.79</td></tr>
+<tr><td>Limit</td><td>264.48</td><td>266.39</td><td>266.81</td><td>443.46</td></tr>
+</tbody></table>
+<p class="caption">Bounds rounded outward. At two prefixes the proof on page 9 gives equality at 260.94896… . The multi-prefix construction is an analytical comparison. Run <code>python -S scripts/anchor_menu.py</code>.</p>
+<h3>When the test can stop early</h3>
+<p>All 16,000 comparisons agreed with the census under both exchanges. First saved 0.028% on average across runs (interval −0.090% to +0.127%). Pooled, it cost 17,256 more answers. At either recorded set of depths it would have saved fewer than 1,800. Changes in stopping depth dominated the improvement in overlap. Only 2,208 of 16,576 model and draw pairs reached a third use.</p></article>
+<footer><span>11 &nbsp; / &nbsp; Changing minima &nbsp; · &nbsp; ANCHOR-MENU.md</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 11 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Companion experiment &nbsp; / &nbsp; full references</span></header>
+<article><h2>What if the old model is already scored?</h2>
+<p class="lead">On three other mixtures, a gain of <strong>6.33%</strong> fell to <strong>0.61%</strong> when each intermediate model had to become a fully scored reference.</p>
+<h3>A paid pilot chooses the test</h3>
+<p>Sample 64 items per task. For each task, measure the rate of changed correctness on <em>all other tasks’</em> pilots. At or below 12%, split draws by prior correctness and adapt the allocation. Otherwise keep one uniform order. Charge every pilot response.</p>
+<p>Condition on the other pilots, which always run in full. This fixes the branch and prior. In the split branch, conditioning on the old-correctness sequence leaves two independent uniform orders within the cells. Both pilot prefixes count toward the test.</p>
+<div class="eq">Evidence for rejecting H = mixture likelihood / max<sub>θ ∈ H</sub> likelihood(θ)</div>
+<p>Here θ gives the total errors in each cell and <i>H</i> constrains their sum. Ordered sampling without replacement supplies the likelihood. Under any true θ in <i>H</i>, this ratio is bounded by the mixture likelihood divided by the true likelihood, a nonnegative supermartingale on supported histories. Integer comparisons implement the thresholds 40 and 40<i>G</i>. This budget is <em>per candidate</em>. The chain study budgets over all comparisons.</p>
+<table class="compact"><thead><tr><th>Adjacent pairs, scored reference</th><th>Mean questions</th><th>False clears</th><th>False blocks</th></tr></thead><tbody>
+<tr><td>Six predetermined looks</td><td>6,989</td><td>5</td><td>8</td></tr>
+<tr><td>Anytime uniform</td><td>5,899</td><td>3</td><td>0</td></tr>
+<tr><td>Always split by past correctness</td><td>6,222</td><td>0</td><td>0</td></tr>
+<tr><td>Split with other-task priors</td><td>5,758</td><td>0</td><td>0</td></tr>
+<tr class="focus"><td>Route from the other pilots</td><td>5,481</td><td>3</td><td>0</td></tr>
+</tbody></table>
+<p class="caption">543 checkpoints, 525 pairs, 106 failing. Per policy there were 3,392 failing and 13,408 passing trials. Of 426 anchored comparisons, 114 reuse identical adjacent-pair draws. Across both schedules, 152,160 trials cover 837 distinct pairs.</p>
+<h3>Where the average breaks down</h3>
+<p>Routing saved 6.33% against anytime uniform (3.59% to 8.92%, whole-run bootstrap). Every 1B run improved, averaging 10.98%. Only four of nine 750M runs improved, averaging 1.67%. One passing update cost 2,074 extra questions under routing.</p>
+<p>If every model needs a full report, the saving is exactly zero. One complete reference per block of up to four challengers saved 3.06%, with larger gaps between models.</p></article>
+<footer><span>12 &nbsp; / &nbsp; DataDecide · DCLM baseline, Dolma 1.7 and FineWeb-Edu</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 12 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Input integrity &nbsp; / &nbsp; Pythia-2.8B</span></header>
+<article><h2>Eight names, five numerical states</h2>
+<p class="lead">The first 100k and 120k ARC runs returned exactly the same choices and margins on all 3,548 questions. Each file passed its checksum. Comparing files across revisions exposed the problem.</p>
+<figure><svg viewBox="0 0 696 176" role="img" aria-label="Pythia-2.8B revision steps 100k,120k and 140k have duplicate stale monolithic exports that numerically match 143k. The original PyTorch objects distinguish all eight revisions.">
+<rect width="696" height="176" rx="5" fill="#f6f6fc"/>
+<g font-family="Arial" font-size="13" fill="#39425e"><text x="15" y="28">Training step</text><text x="15" y="67">Export</text><text x="15" y="109">Original</text><text x="15" y="154">First word</text></g>
+<g text-anchor="middle" font-family="Arial" font-size="14" fill="#222947">
+<text x="159" y="28">100k</text><rect x="132" y="45" width="54" height="31" rx="5" fill="#f7dfcb"/><text x="159" y="66" font-weight="bold" fill="#973e21">143k*</text><rect x="132" y="88" width="54" height="31" rx="5" fill="#dbeeea"/><text x="159" y="109" fill="#00655e">100k</text><text x="159" y="154" font-family="Consolas">208a</text><text x="227" y="28">120k</text><rect x="200" y="45" width="54" height="31" rx="5" fill="#f7dfcb"/><text x="227" y="66" font-weight="bold" fill="#973e21">143k*</text><rect x="200" y="88" width="54" height="31" rx="5" fill="#dbeeea"/><text x="227" y="109" fill="#00655e">120k</text><text x="227" y="154" font-family="Consolas">2038</text><text x="295" y="28">138k</text><rect x="268" y="45" width="54" height="31" rx="5" fill="#e7e4fa"/><text x="295" y="66" font-weight="bold" fill="#433395">138k</text><rect x="268" y="88" width="54" height="31" rx="5" fill="#dbeeea"/><text x="295" y="109" fill="#00655e">138k</text><text x="295" y="154" font-family="Consolas">2006</text><text x="363" y="28">139k</text><rect x="336" y="45" width="54" height="31" rx="5" fill="#e7e4fa"/><text x="363" y="66" font-weight="bold" fill="#433395">139k</text><rect x="336" y="88" width="54" height="31" rx="5" fill="#dbeeea"/><text x="363" y="109" fill="#00655e">139k</text><text x="363" y="154" font-family="Consolas">200a</text><text x="431" y="28">140k</text><rect x="404" y="45" width="54" height="31" rx="5" fill="#f7dfcb"/><text x="431" y="66" font-weight="bold" fill="#973e21">143k*</text><rect x="404" y="88" width="54" height="31" rx="5" fill="#dbeeea"/><text x="431" y="109" fill="#00655e">140k</text><text x="431" y="154" font-family="Consolas">2001</text><text x="499" y="28">141k</text><rect x="472" y="45" width="54" height="31" rx="5" fill="#e7e4fa"/><text x="499" y="66" font-weight="bold" fill="#433395">141k</text><rect x="472" y="88" width="54" height="31" rx="5" fill="#dbeeea"/><text x="499" y="109" fill="#00655e">141k</text><text x="499" y="154" font-family="Consolas">1ff6</text><text x="567" y="28">142k</text><rect x="540" y="45" width="54" height="31" rx="5" fill="#e7e4fa"/><text x="567" y="66" font-weight="bold" fill="#433395">142k</text><rect x="540" y="88" width="54" height="31" rx="5" fill="#dbeeea"/><text x="567" y="109" fill="#00655e">142k</text><text x="567" y="154" font-family="Consolas">2002</text><text x="635" y="28">143k</text><rect x="608" y="45" width="54" height="31" rx="5" fill="#fbe8d9"/><text x="635" y="66" font-weight="bold" fill="#973e21">143k</text><rect x="608" y="88" width="54" height="31" rx="5" fill="#dbeeea"/><text x="635" y="109" fill="#00655e">143k</text><text x="635" y="154" font-family="Consolas">1ffd</text>
+</g></svg>
+<figcaption><b>Figure 7.</b> Numerical matches among the eight selected revisions. The starred exports differ from 143k in the sign of one zero. Hexadecimal words give the first value of the layer 8 input normalization bias in each original file.</figcaption></figure>
+<h3>One bit out of 2,775,208,960 learned values</h3>
+<p>The monolithic safetensors exports at 100k, 120k and 140k were identical. Each matched <b>387 of 388</b> learned tensor digests at 143k. A byte comparison of the remaining 2,560-element bias vector found just one difference. At zero-based index 201, 0x0000 became 0x8000. Both encode numerical zero.</p>
+<p>At index 0 of the <em>same</em> tensor, the original PyTorch files give eight different finite values. A single differing coordinate proves numerical separation. The equality claim required checking every learned parameter. Revision IDs and object digests alone answer neither question.</p>
+<h3>Retraction and correction</h3>
+<p>Both initial runs were withdrawn and retained as diagnostics. The amended design kept all eight commits, tasks, prompts and rules. Each original file was hash-checked, read on CPU with a restricted loader and converted to verified FP16 tensor storage. The scorer streams one parameter at a time. Each answer archive is bound to its corrected source record.</p>
+<aside><strong>Small independent check.</strong> Two HTTP range reads totaling 10 KiB verify the sign-bit difference. Eight more, totaling 40 KiB, verify the numerical separation. Both checks matched the full conversion records. The upstream duplicate reports predate this audit [6].</aside>
+<p class="caption">The full procedure checks the weights used for inference. It cannot certify the publisher’s training history. No model files or benchmark prompts accompany this note.</p></article>
+<footer><span>13 &nbsp; / &nbsp; Reproduction in docs/IDENTITY.md</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 13 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Hardware &nbsp; / &nbsp; two evaluation workloads</span></header>
+<article><h2>Does the cache save wall time?</h2>
+<p class="lead">Pythia-2.8B supplies a direct check on one RTX 5070 Ti. Within a question all answer choices form one batch. Questions run serially, so every strategy evaluates a given item the same way.</p>
+<h3>One candidate and a scored reference</h3>
+<p>Use 1,172 ARC Challenge and 2,376 ARC Easy items, zero-shot. Highest log likelihood per answer character wins. Direct teacher forcing checks 12 questions at each step.</p>
+<table class="compact"><thead><tr><th>142k → 143k, warm</th><th>Rep 0, s</th><th>Rep 1, s</th><th>Rep 2, s</th><th>Median, s</th><th>Median questions</th></tr></thead><tbody>
+<tr><td>Census</td><td>107.86</td><td>110.84</td><td>118.67</td><td>110.84</td><td>3,548</td></tr>
+<tr><td>Six fixed looks</td><td>37.87</td><td>81.01</td><td>55.64</td><td>55.64</td><td>1,792</td></tr>
+<tr><td>Anytime uniform</td><td>61.43</td><td>52.99</td><td>62.41</td><td>61.43</td><td>1,920</td></tr>
+<tr class="focus"><td>Routed</td><td>23.07</td><td>25.71</td><td>37.40</td><td>25.71</td><td>832</td></tr></tbody></table>
+<p class="caption">The online check found no discrepancy in 24,660 predictions. Only trial totals and mismatch counts remain. Selection, tokenization and stopping count. Initial loading is excluded and statistical profiles can be reused. Median paired saving over uniform was 51.47%. All 12 decisions passed.</p>
+<h3>One resident model</h3>
+<p>Use six steps, empty answer caches and weights on disk. Both sequential methods can buy up to 512 reference answers per active task in advance. Every unused answer and every parameter reload counts. After timing, replay checks every model, item, choice and submission boundary against a separate census.</p>
+<table class="compact"><thead><tr><th>Six models</th><th>Draw 0, s</th><th>Draw 1, s</th><th>Draw 2, s</th><th>Median questions</th><th>Loads by draw</th></tr></thead><tbody>
+<tr><td>Census</td><td>706.68</td><td>706.24</td><td>702.11</td><td>21,288</td><td>6 / 6 / 6</td></tr>
+<tr><td>Fresh</td><td>340.31</td><td>407.68</td><td>467.50</td><td>10,748</td><td>10 / 14 / 16</td></tr>
+<tr class="focus"><td>Shared</td><td>370.40</td><td>415.23</td><td>368.75</td><td>9,536</td><td>16 / 18 / 14</td></tr></tbody></table>
+<p class="caption">Same three draws under both orders. On draw 1, sharing saved 380 questions and cost four extra reloads. Loading took 19.66 seconds more. Other work took 12.12 seconds less. The run was 7.54 seconds slower.</p>
+<aside class="warn"><strong>Sharing beat fresh orders on one of three draws.</strong> The paired time savings were -8.84%, -1.85%, +21.12%. Dividing the two separate medians suggests a 9.15% saving. The median paired change is a <b>1.85% slowdown</b>. Both methods beat a full sweep three times. All five updates passed. See docs/ARC-RESTART.md for a failed load.</aside>
+</article>
+<footer><span>14 &nbsp; / &nbsp; One GPU &nbsp; · &nbsp; closed, fixed multiple-choice suite</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 14 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Model replacement &nbsp; / &nbsp; Pythia on ARC</span></header>
+<article><h2>Can a smaller model replace the reference?</h2>
+<p class="lead">All five candidates failed. Routing took less total time in each of three draws on an RTX 5070 Ti. Twelve of 15 pairs asked for identical batches.</p>
+<h3>Hold the reference fixed and test all five</h3>
+<p>The 2.8B release at step 143,000 answered 387 Challenge and 1,397 Easy questions correctly. The three-point tolerances permit losing 35 and 71. The table gives the candidate counts minus the passing thresholds. A negative slack on either task blocks a replacement. The last columns count candidate questions across 32 paired draws.</p>
+<table><thead><tr><th>Candidate</th><th>Challenge slack</th><th>Easy slack</th><th>Uniform</th><th>Routed</th><th>Fewer</th></tr></thead><tbody>
+<tr><td>70M</td><td>−94</td><td>−497</td><td>5,632</td><td>5,632</td><td>0</td></tr>
+<tr><td>160M</td><td>−71</td><td>−387</td><td>8,192</td><td>8,192</td><td>0</td></tr>
+<tr><td>410M</td><td>−63</td><td>−240</td><td>13,696</td><td>14,508</td><td>−812</td></tr>
+<tr><td>1B</td><td>−36</td><td>−160</td><td>21,696</td><td>24,062</td><td>−2,366</td></tr>
+<tr class="focus"><td>1.4B</td><td>−17</td><td>−44</td><td>68,672</td><td>59,716</td><td>8,956</td></tr>
+</tbody></table>
+<h3>Wall time across all five, in seconds</h3>
+<p>Each measurement starts with the candidate resident and both score and statistical caches empty. Rotate the order of methods. The candidate may stratify one task when the pilot on the other has at most seven correctness flips in 64 questions. Four of fifteen pairs met the condition.</p>
+<table><thead><tr><th>Timed policy</th><th>Draw 0</th><th>Draw 1</th><th>Draw 2</th><th>Questions</th><th>Choices</th></tr></thead><tbody>
+<tr><td>Census</td><td>298.10</td><td>299.52</td><td>294.32</td><td>53,220</td><td>212,820</td></tr>
+<tr><td>Uniform</td><td>52.78</td><td>72.46</td><td>85.62</td><td>10,688</td><td>42,738</td></tr>
+<tr class="focus"><td>Routed</td><td>44.98</td><td>62.37</td><td>85.30</td><td>9,896</td><td>39,571</td></tr>
+</tbody></table>
+<p class="caption">Times sum trials within a draw, excluding loading. Questions and choices sum all three draws. Every one of 73,804 predictions from 45 trials agreed with its census record. Peak recorded CUDA allocation was 2.86 GiB. The other 29 draws replay stored responses.</p>
+<aside class="warn"><strong>One model carried the result.</strong> Routed saved 4.90% of questions on the 32 screens. Remove only the 1.4B charges and it costs 6.46% more. Neither method made a wrong decision. With every candidate failing, the study cannot measure false blocks of acceptable replacements.</aside>
+<p class="caption">The three paired timing reductions were 14.77%, 13.92% and 0.37%. Only 1.4B saved questions on the timed trials. The third round had identical question and choice counts. Such a small time difference can arise without a reduction in work.</p></article>
+<footer><span>15 &nbsp; / &nbsp; Replacement screen &nbsp; · &nbsp; verify_scale.py --exact</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 15 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Exact decisions &nbsp; / &nbsp; Evaluation across releases</span></header>
+<article><h2>Why a sequence of passes can be a problem</h2>
+<p class="lead">An audit can be correct on every step and still permit a slow decline. Compare each proposed model with the best approved count on each task. The strongest reference can now be different for every task.</p>
+<p>In the earlier incumbent panel, all 332 census approvals satisfied the local check. Thirteen fell more than three percentage points below the first model on at least one task. Measured against the best earlier approvals, 44 did so across 14 of the 18 runs. Count each update once, however many tasks fell.</p>
+<h3>A 62-answer decline or a 143-answer decline?</h3>
+<p>On a development run, the approved model at step 47,500 got 1,952 correct on BoolQ. The challenger at 48,750 got 1,890. The threshold allows losing 98. On this task the challenger passes locally. An earlier approval had 2,033 correct, which makes the current hurdle 1,935. Against that history the same candidate fails.</p>
+<table><thead><tr><th>Falcon with CC · 750M · seed 2</th><th>Step</th><th>Correct of 3,270</th><th>Margin for challenger</th></tr></thead><tbody>
+<tr><td>Local incumbent</td><td>47,500</td><td>1,952</td><td class="green">+36</td></tr>
+<tr class="focus"><td>Best approved on BoolQ</td><td>12,500</td><td>2,033</td><td class="risk">−45</td></tr></tbody></table>
+<h3>Change the rule, then demand exact decisions</h3>
+<p>On task <i>t</i> let <i>n</i> be its size and <i>P</i> its peak. Require at least <i>q</i> correct answers, where <i>q</i> = max(0, <i>P</i> − ⌊.03<i>n</i>⌋). Promote only after all tasks pass. Only promotions update the peaks. This time the verdict must agree with the full census on every possible completion of the missing answers.</p>
+<p>Use 515 checkpoints from 17 further runs. One singleton could supply no comparisons. The local and peak policies each follow their own promotion paths over the same 498 candidates. Local approves 354. Peak approves 309. All 45 disagreements are local-only approvals here.</p>
+<h3>Do we need to score every approval completely?</h3>
+<p>After seeing <i>h</i> hits and <i>u</i> misses the score lies in [<i>h</i>, <i>n</i> − <i>u</i>]. Commit scores each approval completely and skips later tasks on a rejection. Lazy retains intervals for earlier approvals. It can return to an older model when a narrower peak interval might settle the current vote.</p>
+<aside><strong>Smaller gain, more switching.</strong> Starting with small tasks, Lazy used 6,152,777 answers versus 6,186,443 for Commit. It saved work on all 17 runs. Mean saving was 0.5188% [0.4076%, 0.6314%], short of 2%. The number of switches climbed from 498 to 10,293.</aside>
+<p class="caption">The bounds depend only on the bits seen. The change to exact peak decisions is a different contract from the sequential guarantee on page 2. Any later model choices in this comparison are fixed by the supplied trajectory.</p></article>
+<footer><span>16 &nbsp; / &nbsp; Cumulative regressions &nbsp; · &nbsp; peaks.html &nbsp; · &nbsp; verify_peaks.py --exact</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 16 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Proof sizes &nbsp; / &nbsp; Counting the evidence</span></header>
+<article><h2>Eight answers, five different prices</h2>
+<p class="lead">What does it cost to prove a decision? That depends on whether the auditor must name the first failure, respect the order of questions or buy an entire batch.</p>
+<h3>A complete example small enough to enumerate</h3>
+<p>Read entries left to right. A one is correct. Start with task X. These tasks have zero tolerance after integer rounding. The challenger matches X but loses one hit on Y.</p>
+<table><thead><tr><th>Model</th><th>Task X</th><th>Task Y</th><th>Decision</th></tr></thead><tbody>
+<tr><td>Initial</td><td>1</td><td>011</td><td>Accepted</td></tr>
+<tr><td>Challenger</td><td>1</td><td>001</td><td>Reject at Y</td></tr></tbody></table>
+<p>Suppose the analyst can see the complete table. A proof must still force the same result for every filling of the hidden bits. On Y, reveal two initial hits and two challenger misses. These four answers force rejection. To name Y as the first failure, also show the challenger hit on X. There is no need to reveal the initial X bit. The cost rises to five.</p>
+<p>When requiring prefixes, the second initial hit on Y is third in line. Pay six. Batch all of Y and pay seven. Lazy also reads initial X and pays eight. Testing Y first instead gives the sequence 4, 4, 5, 6, 6. Exhaustive tests enumerate subsets and completions.</p>
+<h3>The same accounting on the 17-run panel</h3>
+<table><thead><tr><th>Requirement</th><th>Small first</th><th>Increment</th><th>Large first</th></tr></thead>
+<tbody><tr><td>All verdicts</td><td>4,298,786</td><td>—</td><td>4,298,786</td></tr>
+<tr><td>Also identify the first failure</td><td>4,979,339</td><td>680,553</td><td>4,613,620</td></tr>
+<tr><td>Read the original prefixes</td><td>6,041,099</td><td>1,061,760</td><td>5,245,702</td></tr>
+<tr><td>Buy batches of up to 64</td><td>6,111,978</td><td>70,879</td><td>5,300,128</td></tr>
+<tr class="focus"><td>Pay for the online Lazy policy</td><td>6,152,777</td><td>40,799</td><td>5,353,708</td></tr></tbody></table>
+<p class="caption">Increment is over the preceding small-first row. The first four lines are independently optimized offline. For the first-failure contract, each task has a known list of obligations. Disjoint hidden bits let us sum the separate minima.</p>
+<aside><strong>Which optimization matters?</strong> Under the first-failure, prefix and batch constraints, even perfect online selection could remove at most 40,799 answers (about 0.663% of Lazy’s small-first cost). Reversing the task priority removed 12.99% on the same panel. This also changes what a reviewer can learn about the failure.</aside></article>
+<footer><span>17 &nbsp; / &nbsp; Independent minima &nbsp; · &nbsp; ORDER-PROOF.md &nbsp; · &nbsp; verify_order.py --exact</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 17 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Serving constraints &nbsp; / &nbsp; Returning to a checkpoint</span></header>
+<article><h2>How much is another visit worth?</h2>
+<p class="lead">Lazy may return to a model. Record must close each model before seeing the next. Committing enough information to continue can cost less than scoring a whole approval.</p>
+<h3>The cheapest way to retire a checkpoint</h3>
+<p>Let the hurdle be <i>q</i>, the tolerance <i>d</i>, and the current score interval [<i>h</i>, <i>n</i> − <i>u</i>]. A pass requires <i>h</i> ≥ <i>q</i>. A failure requires <i>n</i> − <i>u</i> &lt; <i>q</i>. Reject on the first failure in order. On promotion, the next hurdle is max(<i>q</i>, score − <i>d</i>). Close a task as soon as both endpoints imply the same hurdle.</p>
+<p>Why is this necessary? If the two possible hurdles differ, a future candidate can achieve the lower count and pass all other tasks. One history approves and the other rejects. For fixed item prefixes, batch boundaries and first-failure order, Record buys the shortest necessary prefix on every model and task. It must be ready for any fresh next offer.</p>
+<p>On 65 questions take <i>q</i> = 50 and <i>d</i> = 1. A batch yields 50 hits and 14 misses. Both 50 and 51 pass and leave the next hurdle at 50. Skip the last question even if this model is promoted.</p>
+<table><thead><tr><th>Small first · 17 runs</th><th>Paid answers</th><th>Switches</th><th>Reloads with 3 slots</th></tr></thead><tbody>
+<tr><td>Commit</td><td>6,186,443</td><td>498</td><td>0</td></tr>
+<tr class="focus"><td>Record</td><td>6,171,930</td><td>498</td><td>0</td></tr>
+<tr><td>Lazy, least recently used</td><td>6,152,777</td><td>10,293</td><td>173</td></tr>
+<tr><td>Lazy, optimal eviction</td><td>6,152,777</td><td>10,293</td><td>54</td></tr>
+</tbody></table>
+<h3>Which loads can be avoided?</h3>
+<p>With equal-size slots, a cold start and demand loading, a hit requires keeping the model resident across the intervening requests. At capacity <i>k</i>, at most <i>k</i> − 1 such intervals may span a request. When capacity is exceeded, discard the interval ending latest. Exchanging a later end for an earlier one can only free capacity in the future. These offline minima condition on the same requests. With two slots the measured visit sequence gives 464 reloads for least recently used versus 272 with hindsight.</p>
+<aside><strong>Break-even.</strong> Lazy saves 19,153 answers but needs 9,795 extra switches. Even free loads cannot help if a switch costs more than 1.9554 answers. At one unit per switch and 100 per load with three slots, Lazy loses 7,942 units under least recently used and saves 3,958 with optimal eviction.</aside>
+<p class="caption">These are assumed prices. The charge includes initial answers and continuing after the last approval. If the end is announced, Record could omit 2,686 answers on this panel.</p></article>
+<footer><span>18 &nbsp; / &nbsp; One visit &nbsp; · &nbsp; verify_record.py &nbsp; · &nbsp; verify_residency.py</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 18 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Fixed order &nbsp; / &nbsp; A transfer test</span></header>
+<article><h2>Can the first failure be found sooner?</h2>
+<p class="lead">Changing which task goes first can save more answers than changing how checkpoints are stored. Fix one order using 35 earlier trajectories. Then open three other mixtures.</p>
+<h3>Frequent failures can be redundant</h3>
+<p>Take three one-item tasks A, B and C. The initial model gets all three right. Two challengers fail both A and B and pass C. A third fails only C. Checking A then B then C takes 1, 1 and 3 questions. A then C then B takes 1, 1 and 2. Including the three initial answers, the totals are 8 and 7. After testing A, the other frequent failure is useless on the surviving offer.</p>
+<h3>A subset recurrence</h3>
+<p>For a rejected offer <i>i</i>, let <i>F</i><sub>i</sub> be the set of failed tasks and <i>d</i><sub>it</sub> the price of deciding task <i>t</i> if reached. The remaining charge after visiting the set <i>S</i> depends only on which failures could still stop the review. Set the value at the full set to zero and work backwards.</p>
+<div class="eq">V(S) = min<sub>t ∉ S</sub> [ V(S ∪ {t}) + ∑<sub>i : Fᵢ ∩ S = ∅</sub> d<sub>it</sub> ]</div>
+<p>Include the fixed fees for initialization and approvals once. Break ties by task index. The 256 subset values yield the same minimum as checking all 40,320 permutations. Fix one of the two training optima before acquiring the three transfer archives.</p>
+<table><thead><tr><th>Order</th><th>Training answers</th><th>Transfer answers</th><th>Saved by fitting</th></tr></thead>
+<tbody><tr><td>Small first</td><td>12,647,433</td><td>7,000,222</td><td>1,442,893</td></tr>
+<tr><td>Large first</td><td>10,360,080</td><td>5,631,183</td><td>73,854</td></tr>
+<tr><td>Failures per answer</td><td>9,888,562</td><td>5,574,545</td><td>17,216</td></tr>
+<tr class="focus"><td>Fitted training optimum</td><td>9,882,405</td><td>5,557,329</td><td>—</td></tr></tbody></table>
+<aside class="warn"><strong>Missed the 2% threshold.</strong> Versus Large, fitting saved 1.424% across 18 transfer runs, with a descriptive 95% interval of 0.562% to 2.568%. The lower endpoint needed to exceed 2%. Nine runs improved and nine tied. Removing the DCLM mixture drops the mean to 0.541%.</aside>
+<p class="caption">All four orders gave 351 promotions, 173 rejections and 524 switches. BoolQ came first for the last three rules and explained 160 rejections. On transfer 534 orders cost less than the trained one. A restart test restored all 2,168 state snapshots, including the 72 initial ones. The largest occupied 823 bytes.</p></article>
+<footer><span>19 &nbsp; / &nbsp; Order search &nbsp; · &nbsp; verify_ordering.py &nbsp; · &nbsp; scripts/restart_session.py</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 19 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Missing answers &nbsp; / &nbsp; Learning from early stops</span></header>
+<article><h2>What if the training log stops early?</h2>
+<p class="lead">The full training table gives the price of any task order. An auditor following Large never collects that table. When BoolQ fails first, no one knows how expensive the other tasks would have been.</p>
+<h3>What the log establishes</h3>
+<p>On 35 training histories observe each Large bill, first blocker, per-task prefix depths and post-offer hurdles. Keep proposals fixed, even if a different first failure would be reported. A skipped answer may be right or wrong independently of every other missing bit. Find a fixed order minimizing the largest possible charge on this history. The log remains the only training input for this choice.</p>
+<h3>One completion makes every order as costly as possible</h3>
+<p>Keep each logged failure and all observed passes. Make each skipped positive-hurdle task pass on its last item. This both maximizes that task’s charge and lets the review continue. A zero hurdle passes for free. All orders still encounter a known failure on a rejection. Approvals have the same price in any order. Because a rejected proposal never raises a peak, future thresholds stay fixed.</p>
+<p>Thus a single completion attains every order’s upper price simultaneously. It also makes a randomized mixture pay at least the best fixed worst-case price. Even choosing a fixed order after seeing the missing answers cannot lower the worst case. This claim concerns aggregate price on a supplied history.</p>
+<table><thead><tr><th>Training · 998 offers</th><th>Least possible</th><th>Actual</th><th>Most possible</th><th>New first failures</th></tr></thead>
+<tbody><tr><td>Logged Large</td><td>10,360,080</td><td>10,360,080</td><td>10,360,080</td><td>0 / 0</td></tr>
+<tr class="focus"><td>Minimax</td><td>9,841,866</td><td>9,888,562</td><td>9,942,059</td><td>15 / 24</td></tr>
+<tr><td>Preserve first failure</td><td>10,243,618</td><td>10,243,618</td><td>10,243,618</td><td>0 / 0</td></tr>
+<tr><td>Assume free passes</td><td>8,727,397</td><td>12,647,433</td><td>13,111,296</td><td>29 / 391</td></tr></tbody></table>
+<p class="caption">First failures changed relative to Large, actual / greatest possible. The three new choices use only the incomplete log. This retrospective simulation uses known answers to check actual costs. Endpoints range over possible completions.</p>
+<aside><strong>418,021 answers saved in the worst case.</strong> Requiring exactly the same first failure under every completion leaves only five eligible orders, yet still saves 116,462. Minimax selects the same order as the full-data failure-rate rule. This is a cheaper way to obtain that order on these data.</aside>
+<p class="caption">Treating skipped tasks as free predicted a bill of 9,596,422. It incurred 2,287,353 more than the logging order. That shortcut did save work starting from a Small log. Both histories appear in ordering.html.</p></article>
+<footer><span>20 &nbsp; / &nbsp; Incomplete logs &nbsp; · &nbsp; verify_censored.py &nbsp; · &nbsp; CENSORED-PROOF.md</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 20 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Information costs &nbsp; / &nbsp; An exact stopping rule</span></header>
+<article><h2>From a guarantee to a precise price</h2>
+<p class="lead">A minimax order costs no extra training answers. To know the actual winner and its exact bill, the reviewer can purchase missing batches. It may be wasteful to learn all 40,320 prices.</p>
+<h3>When every price really does require every vote</h3>
+<p>Each purchase extends one model-task prefix by a whole batch of up to 64. Charge one per answer. Consider a skipped task of size <i>n</i> with a positive hurdle <i>q</i>. Suppose the purchased prefix has <i>h</i> hits below <i>q</i> and <i>u</i> misses at most <i>n</i> − <i>q</i>. Append <i>q</i> − 1 − <i>h</i> hits and <i>n</i> − <i>q</i> − <i>u</i> misses. One answer remains. Both final-bit choices pay for all <i>n</i> items. One passes and the other fails.</p>
+<p>Put this task first and the logged failure second. Only a pass must pay for the failure. The other offers can stay the same. Even one unresolved positive hurdle therefore leaves a pooled bill ambiguous. Conversely, buying through the first decisive batch of every skipped task suffices to simulate all orders. On Large training, that cost 3,296,406 new answers across 2,443 cells. Filling all the way to a census would cost 3,686,654.</p>
+<h3>Identify a winner without identifying every price</h3>
+<p>Let ρ round a positive count up to a whole batch, capped at task size. An undecided prefix requires at least ρ(<i>q</i> + <i>u</i>) purchases in total to pass and ρ(<i>n</i> − <i>q</i> + 1 + <i>h</i>) to fail. Both are attainable. For a rejection, read each order backwards. Start from an empty suffix of cost zero.</p>
+<table><thead><tr><th>Next task, moving left</th><th>New minimum suffix price from price V</th></tr></thead>
+<tbody><tr><td>Known failure at depth d</td><td>d</td></tr><tr><td>Known pass at depth d</td><td>d + V</td></tr>
+<tr><td>Undecided, cheapest pass p and failure f</td><td>min(f, p + V)</td></tr></tbody></table>
+<p>Sum the minima for each permutation and add fixed charges. Take the first order with the smallest lower bound. If every cell it visits through the first failure is resolved, its exact price attains the bound. No other order can be cheaper, and no earlier order can tie, on any remaining completion.</p>
+<aside><strong>One batch can be enough.</strong> A needs 2,037 of 2,100 hits. B needs one of 64 and fails with 64 misses. A wins ties by index. After one batch of 64 hits, A can no longer fail as cheaply as B. Starting with B wins. Waiting to resolve A on all hits would cost 2,048 answers instead of the necessary 64.</aside>
+<p class="caption">This is a constructed case. The next page compares two ways of acquiring evidence on the measured histories.</p></article>
+<footer><span>21 &nbsp; / &nbsp; What one bit can change &nbsp; · &nbsp; ACQUISITION-PROOF.md</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 21 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Purchase policies &nbsp; / &nbsp; Measuring the gap</span></header>
+<article><h2>How close is the search to the minimum?</h2>
+<p class="lead">A sweep resolves the optimistic leader on every rejection. A second rule buys just one batch and reconsiders. It cuts additional purchases by 39.40% to 51.85% across the four logs.</p>
+<figure><img src="../results/batches/figure.svg" alt="As a fraction of identifying all prices, a batch search uses 42.25% to 53.52%, a sweep 69.71% to 99.34%. Each row also shows an instance-specific lower bound."/>
+<figcaption><b>Figure 8.</b> Each experiment starts with the indicated incomplete log. A batch goes to the first unknown task on the selected rejection. Prioritize the widest attainable offer price range per unread answer on that task.</figcaption></figure>
+<h3>Price the rival orders too</h3>
+<p>On Large training the winner’s own missing cells cost only 36,552. To prove the lexicographically first winner and its exact bill, first resolve its visited cells. Moving a task earlier in the logging or winning order can then expose unknown cells only on that task. The rival’s cheapest possible bill must reach the winner’s cost, plus one for a rival winning a tie. For each relevant cell, plot the increase in its minimum bill against additional prefix depth. Relax to the upper concave hull. Buy segments in decreasing slope until the required increase is met, then round up to the next attainable sum of batch costs.</p>
+<p>Use the strongest bound per moved task, then sum across tasks whose hidden cells are disjoint. With mandatory purchases this gives <strong>1,672,648</strong> necessary answers. The search used <strong>1,764,124</strong>, 5.47% above this floor. This hindsight bound need not apply to a heuristic that only returns an order. A small counterexample needs three purchases where the floor gives two.</p>
+<aside><strong>Why did the bill fall?</strong> On Large training, rechecking after each complete task in log order saved 1,360,612 against a sweep. Prioritization saved a further 125,361. Rechecking after each batch then saved just 960. On Small transfer the chronological batch control beat the proposed rule by 1,984.</aside>
+<p class="caption">Search and controls are retrospective. The final certificates use only observed prefixes. A separate full-table replay verifies the prices and tie counts. Learning from a transfer log is a hindsight exercise. The next experiment keeps the earlier orders fixed.</p></article>
+<footer><span>22 &nbsp; / &nbsp; Search &nbsp; · &nbsp; batch_certificate.py &nbsp; · &nbsp; INSERTION-PROOF.md</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 22 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Size transfer &nbsp; / &nbsp; Measuring the return</span></header>
+<article><h2>Does the training proof pay for itself?</h2>
+<p class="lead">Keep the task orders determined on 750M and 1B models. Test them on 208 smaller training histories. All five orders give the correct verdict on all 6,164 offers. Only three runs cost more under Robust than under Large.</p>
+<h3>One bill for evidence, one for operations</h3>
+<p>Give everyone the Large training log. Robust, the minimax order on page 20, needs nothing more. Trained purchases the proof on page 22. Count the charge once against the entire new workload.</p>
+<figure><img src="../results/shift.svg" alt="Robust reduces average cost at all seven sizes. The overall 95 percent interval starts at 1.896 percent, below the required two."/>
+<figcaption><b>Figure 9.</b> For each run compute one minus Robust’s answer count divided by Large’s. Average first within each mixture, then across 16 mixtures. Each has 13 histories. All 6,372 smaller checkpoints have distinct correctness vectors. The questions and mixtures recur from earlier studies.</figcaption></figure>
+<aside class="warn"><strong>Missed the target.</strong> Robust saved 2.925% [1.896%, 4.163%]. It saved 1,715,866 answers out of 53,190,556. The ten mixtures outside fitting showed 66 wins, 64 ties and no losses. Neither model size nor mixture was randomly assigned.</aside>
+<h3>Only 107 offers could repay the proof</h3>
+<p>Robust and Trained start with BoolQ, CSQA and OpenBookQA. That settled 3,243 of 3,350 rejections. The 2,814 approvals cost the same. Moving WinoGrande earlier saved 210,496 on 97 other rejections. The last ten cost 7,884 more. No first failure changed between these two orders.</p>
+<p><strong>Trained saved 202,612 against Robust.</strong> Its proof cost 1,764,124. Net cost rose by 1,561,512. Even the best single order in hindsight saved only 219,168, far below the necessary evidence bound of 1,672,648.</p></article>
+<footer><span>23 &nbsp; / &nbsp; Smaller models &nbsp; · &nbsp; shift.html &nbsp; · &nbsp; verify_shift.py</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 23 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page exp">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Missing evidence &nbsp; / &nbsp; Two follow-up bounds</span></header>
+<article><h2>What could change the answer?</h2>
+<p class="lead">One test hides outcomes. The other gives the order selector foresight. Both use the same 208 smaller histories, after the primary result was known.</p>
+<h3>Could the skipped answers justify paying for Trained?</h3>
+<p>Suppose only the new Large log is available. The attainable bills for Robust range from 51,013,576 to 51,567,313. For Trained the range is 51,013,576 to 51,385,063. Separate subtraction bounds the saving between −371,487 and +553,737. Both rules must face the same hidden answers.</p>
+<p>Enumerate the first failure for each order on a rejected offer. It must be the logged failure or a skipped task reached earlier with a positive hurdle. Discard pairs that require one task both to pass and to fail. In every remaining pair, a task reached in both orders has identical status and cost. Cancel it.</p>
+<p>On a task visited only once, use its observed cost if known. Otherwise arrange the necessary hits or misses first for a short prefix, or delay the decisive answer to the last item. Use opposite extremes for subtracted terms. The missing bits can vary independently across tasks. A rejected model never raises the peak. Thus both endpoints add across offers.</p>
+<aside><strong>Sharp saving from one common completion at each endpoint.</strong> Trained could cost 38,486 more or save 270,832. The missing data can change the sign. No completion can pay for the proof.</aside>
+<h3>Could choosing different orders help?</h3>
+<p>Give the selector free access to all the scores. Still charge for an exact one-visit decision. Apply the subset recurrence separately within each group. At the finest resolution put a cheapest failing task first on each rejection. No cheaper prefix can prove rejection.</p>
+<table><thead><tr><th>One choice per</th><th>Minimum answers</th><th>Saving over Robust</th></tr></thead><tbody>
+<tr><td>Panel</td><td>51,255,522</td><td>219,168</td></tr>
+<tr><td>Size</td><td>51,127,298</td><td>347,392</td></tr>
+<tr><td>Mixture</td><td>51,093,992</td><td>380,698</td></tr>
+<tr><td>Size and mixture</td><td>50,639,646</td><td>835,044</td></tr>
+<tr><td>Run</td><td>50,440,538</td><td>1,034,152</td></tr>
+<tr class="focus"><td>Offer</td><td>49,510,472</td><td>1,964,218</td></tr>
+</tbody></table>
+<p class="caption">Only the last of these six choices clears the fee. None is a proposed online rule. A policy need not buy a proof to choose an order. The comparison assumes future proposals do not respond to the reported blocker.</p></article>
+<footer><span>24 &nbsp; / &nbsp; Follow-up &nbsp; · &nbsp; shared_log.py &nbsp; · &nbsp; shift_flex.py</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 24 &nbsp; / &nbsp; 25</span></footer>
+</section>
+
+<section class="page end">
+<header><b><svg width="34" height="16" aria-hidden="true" viewBox="0 0 34 16"><path d="M4 8H30" fill="none" stroke="#513BB3" stroke-width="2"/><g fill="white" stroke="#513BB3" stroke-width="2"><circle cx="5" cy="8" r="4"/><circle cx="29" cy="8" r="4"/></g><circle cx="17" cy="8" r="6" fill="#513BB3"/></svg> Slice Audit</b><span>Interpretation &nbsp; / &nbsp; sources</span></header>
+<article><h2>Where the result travels</h2>
+<p class="lead">A team that needs only a decision on each adjacent pair can stop early. If every checkpoint needs a full item report, filling in the missing scores erases the saving.</p>
+<div class="cols"><div><h3>What is supported</h3><p>The cache intervention holds the paired statistic and round size fixed. Both policies keep reusable responses. The no-cache comparison, overlap identity, recorded depths and item orders reconstructed from seeds identify the source of the saving.</p></div>
+<div><h3>What stays open</h3><p>Human ratings, stochastic decoding, changing item sets and adaptive training can violate the setup. A three-point rule may be unacceptable in a sensitive domain. A full score report still costs a census.</p></div></div>
+<h3>Scope of the evidence</h3>
+<p>The incumbent panel doubles as peak development. Both peak panels train the task orders. Transfer adds three mixtures. The size study reuses 16 mixtures at smaller scales. Primary intervals use 10,000 resamples of runs or, for size transfer, whole mixtures. Questions recur, including ARC. Local plans lack independent timestamps.</p>
+<h3>Relation to earlier work</h3>
+<p>Sequential tests and cache reuse are established ideas. Here paired audits, disclosure bounds, exact proof costs and the price of recovering missing answers are checked against the same kinds of finite tasks. There is no priority claim.</p>
+<ul class="refs">
+<li><span>01</span><span>Waudby-Smith and Ramdas, <a href="https://arxiv.org/abs/2006.04347">Confidence sequences for sampling without replacement</a>. Spertus, Sridhar and Stark, <a href="https://arxiv.org/abs/2409.06680">Sequential stratified inference for the mean</a>. Both address finite-population uncertainty.</span></li>
+<li><span>02</span><span>Gu et al., <a href="https://proceedings.mlr.press/v306/gu26l.html">SERPANT</a>, for sequential model ranking. Kuang and Xia, <a href="https://arxiv.org/abs/2611.37108">PACE</a>, for selective model queries. Polo et al., <a href="https://arxiv.org/abs/2402.14992">tinyBenchmarks</a>, for reducing evaluation sets. The decision here concerns a per-task change from a specific predecessor.</span></li>
+<li><span>03</span><span>Magnusson et al., <a href="https://arxiv.org/abs/2504.11393">DataDecide</a>. Y. Gu et al., <a href="https://arxiv.org/abs/2406.08446">OLMES</a>. Derived correctness tables use Allen Institute for AI <a href="https://huggingface.co/datasets/allenai/DataDecide-eval-instances">evaluation instances</a> under <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>.</span></li>
+<li><span>04</span><span>Biderman et al., <a href="https://arxiv.org/abs/2304.01373">Pythia</a>. <a href="https://huggingface.co/EleutherAI/pythia-2.8b">EleutherAI Pythia-2.8B</a> and the <a href="https://github.com/EleutherAI/lm-evaluation-harness">LM Evaluation Harness</a> supply the checkpoints and scoring interface for the local experiment.</span></li>
+<li><span>05</span><span>Allen Institute for AI, <a href="https://huggingface.co/datasets/allenai/ai2_arc">ARC Challenge and Easy</a>. The derived evaluation records use ordered labels and choices, with local model outputs added. ARC-derived data retain <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span></li>
+<li><span>06</span><span>Earlier file-level reports appear in <a href="https://huggingface.co/EleutherAI/pythia-2.8b/discussions/8">the model repository</a> and <a href="https://github.com/EleutherAI/pythia/issues/205">Pythia issue 205</a>. The archived tensor hashes and range checks address the exact eight revisions selected here.</span></li>
+<li><span>07</span><span>For the connection to adaptive inputs, see <a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol215-itcs2022/LIPIcs.ITCS.2022.37/LIPIcs.ITCS.2022.37.pdf#page=7">Adversarially Robust Coloring for Graph Streams</a> and <a href="https://arxiv.org/abs/1809.05596">The Generic Holdout</a>. Here the reference decision is a finite census.</span></li>
+</ul>
+<p class="caption">Codex generated and ran this work at the owner’s request. No external review or deployment is claimed. In the accompanying Slice Audit folder run <code>python -S verify_all.py</code>. See docs/RELATED.md for sample coordination.</p></article>
+<footer><span>25 &nbsp; / &nbsp; Slice Audit &nbsp; · &nbsp; research draft</span><span>Research note &nbsp; / &nbsp; December 2026 &nbsp; · &nbsp; 25 &nbsp; / &nbsp; 25</span></footer>
+</section>
+</body>
+</html>

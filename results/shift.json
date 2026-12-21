@@ -1,0 +1,6185 @@
+{
+  "orders": {
+    "large": [
+      2,
+      1,
+      6,
+      5,
+      7,
+      3,
+      0,
+      4
+    ],
+    "preserve": [
+      2,
+      1,
+      6,
+      7,
+      3,
+      0,
+      4,
+      5
+    ],
+    "robust": [
+      2,
+      3,
+      4,
+      1,
+      7,
+      6,
+      0,
+      5
+    ],
+    "small": [
+      4,
+      0,
+      3,
+      7,
+      5,
+      6,
+      1,
+      2
+    ],
+    "trained": [
+      2,
+      3,
+      4,
+      7,
+      1,
+      0,
+      5,
+      6
+    ]
+  },
+  "input_digest": "e78013bf8c27f24a7173e61cfc81297fb8d517c8f51872e8c94e78abb4a25e01",
+  "duplicates": {
+    "scope": "SHA-256 of ordered correctness bytes for every positive checkpoint, including C4. The prior singleton uses its ledger digest. Trajectories compare complete sequences of two or more vectors regardless of step labels. A match establishes identical hit patterns on this suite. Individual wrong choices and model weights can still differ. All observations retained.",
+    "new_runs": 208,
+    "old_runs": 95,
+    "new_checkpoints": 6372,
+    "old_checkpoints": 2842,
+    "old_hash_only": 1,
+    "old_hash_only_ids": [
+      "dolma1.7-no-math-no-code-1B-4@57500"
+    ],
+    "within_new": {
+      "matched_keys": 0,
+      "matched_new": 0,
+      "duplicate_entries": 0,
+      "pairs": 0,
+      "examples": []
+    },
+    "new_to_old": {
+      "matched_keys": 0,
+      "matched_new": 0,
+      "duplicate_entries": 0,
+      "pairs": 0,
+      "examples": [],
+      "matched_old": 0
+    },
+    "trajectories": {
+      "within_new": {
+        "matched_keys": 0,
+        "matched_new": 0,
+        "duplicate_entries": 0,
+        "pairs": 0,
+        "examples": []
+      },
+      "new_to_old": {
+        "matched_keys": 0,
+        "matched_new": 0,
+        "duplicate_entries": 0,
+        "pairs": 0,
+        "examples": [],
+        "matched_old": 0
+      }
+    }
+  },
+  "coverage": true,
+  "material": false,
+  "primary": {
+    "runs": 208,
+    "n_mixtures": 16,
+    "offers": 6164,
+    "rejections": 3350,
+    "paid": {
+      "large": 53190556,
+      "small": 77184692,
+      "robust": 51474690,
+      "preserve": 52662073,
+      "trained": 51272078
+    },
+    "wins": 108,
+    "ties": 97,
+    "losses": 3,
+    "saved": 1715866,
+    "mean": 0.029249892918870684,
+    "pooled": 0.03225884685243749
+  },
+  "interval": [
+    0.018955399623360125,
+    0.04162858280974349
+  ],
+  "above_2pct": false,
+  "mixtures": {
+    "c4": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 390,
+      "rejections": 269,
+      "paid": {
+        "large": 2753500,
+        "small": 4689328,
+        "robust": 2654903,
+        "preserve": 2726528,
+        "trained": 2649642
+      },
+      "wins": 7,
+      "ties": 6,
+      "losses": 0,
+      "saved": 98597,
+      "mean": 0.03340671710053053,
+      "pooled": 0.035807880878881426
+    },
+    "dclm-baseline": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 391,
+      "rejections": 187,
+      "paid": {
+        "large": 3631977,
+        "small": 4946306,
+        "robust": 3566123,
+        "preserve": 3603433,
+        "trained": 3544683
+      },
+      "wins": 8,
+      "ties": 5,
+      "losses": 0,
+      "saved": 65854,
+      "mean": 0.021206320235041903,
+      "pooled": 0.018131722750446933
+    },
+    "dclm-baseline-25p-dolma1.7-75p": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 390,
+      "rejections": 239,
+      "paid": {
+        "large": 3012480,
+        "small": 4832858,
+        "robust": 2936343,
+        "preserve": 2980626,
+        "trained": 2913879
+      },
+      "wins": 8,
+      "ties": 5,
+      "losses": 0,
+      "saved": 76137,
+      "mean": 0.02144828423074636,
+      "pooled": 0.02527386073932441
+    },
+    "dclm-baseline-top-10p": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 354,
+      "rejections": 147,
+      "paid": {
+        "large": 3493994,
+        "small": 4540803,
+        "robust": 3440028,
+        "preserve": 3479740,
+        "trained": 3441884
+      },
+      "wins": 7,
+      "ties": 4,
+      "losses": 2,
+      "saved": 53966,
+      "mean": 0.021842812452321152,
+      "pooled": 0.015445361382990354
+    },
+    "dclm-baseline-top-fw-10p": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 391,
+      "rejections": 98,
+      "paid": {
+        "large": 4645508,
+        "small": 5099974,
+        "robust": 4536665,
+        "preserve": 4604392,
+        "trained": 4507545
+      },
+      "wins": 9,
+      "ties": 4,
+      "losses": 0,
+      "saved": 108843,
+      "mean": 0.020691627338033206,
+      "pooled": 0.023429730397622823
+    },
+    "dolma1.7": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 390,
+      "rejections": 282,
+      "paid": {
+        "large": 2673809,
+        "small": 4426454,
+        "robust": 2478157,
+        "preserve": 2618915,
+        "trained": 2466496
+      },
+      "wins": 7,
+      "ties": 6,
+      "losses": 0,
+      "saved": 195652,
+      "mean": 0.04936820213643765,
+      "pooled": 0.07317351388973559
+    },
+    "dolma1.7-no-code": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 391,
+      "rejections": 252,
+      "paid": {
+        "large": 3150036,
+        "small": 4419388,
+        "robust": 2876072,
+        "preserve": 3070292,
+        "trained": 2848936
+      },
+      "wins": 10,
+      "ties": 3,
+      "losses": 0,
+      "saved": 273964,
+      "mean": 0.09839785978387239,
+      "pooled": 0.08697170445036184
+    },
+    "dolma1.7-no-flan": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 390,
+      "rejections": 200,
+      "paid": {
+        "large": 3400811,
+        "small": 5137178,
+        "robust": 3374187,
+        "preserve": 3388331,
+        "trained": 3362923
+      },
+      "wins": 6,
+      "ties": 7,
+      "losses": 0,
+      "saved": 26624,
+      "mean": 0.006933694813485664,
+      "pooled": 0.007828720855113677
+    },
+    "dolma1.7-no-math-no-code": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 358,
+      "rejections": 203,
+      "paid": {
+        "large": 3271272,
+        "small": 4069151,
+        "robust": 2956670,
+        "preserve": 3192931,
+        "trained": 2953636
+      },
+      "wins": 6,
+      "ties": 6,
+      "losses": 1,
+      "saved": 314602,
+      "mean": 0.05934741808340205,
+      "pooled": 0.09617115299492063
+    },
+    "dolma1.7-no-reddit": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 390,
+      "rejections": 247,
+      "paid": {
+        "large": 3080786,
+        "small": 4638985,
+        "robust": 2867756,
+        "preserve": 3020370,
+        "trained": 2852652
+      },
+      "wins": 8,
+      "ties": 5,
+      "losses": 0,
+      "saved": 213030,
+      "mean": 0.04199820542455342,
+      "pooled": 0.06914793822096049
+    },
+    "falcon": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 390,
+      "rejections": 231,
+      "paid": {
+        "large": 3047952,
+        "small": 5115429,
+        "robust": 3027357,
+        "preserve": 3040912,
+        "trained": 3023005
+      },
+      "wins": 4,
+      "ties": 9,
+      "losses": 0,
+      "saved": 20595,
+      "mean": 0.004991618078097827,
+      "pooled": 0.006756996173168082
+    },
+    "falcon-with-cc": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 390,
+      "rejections": 235,
+      "paid": {
+        "large": 3071438,
+        "small": 5024192,
+        "robust": 3030670,
+        "preserve": 3046478,
+        "trained": 3004750
+      },
+      "wins": 6,
+      "ties": 7,
+      "losses": 0,
+      "saved": 40768,
+      "mean": 0.010496521113935346,
+      "pooled": 0.01327326157975515
+    },
+    "falcon-with-cc-top-20p": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 387,
+      "rejections": 168,
+      "paid": {
+        "large": 3770716,
+        "small": 5007056,
+        "robust": 3676753,
+        "preserve": 3745884,
+        "trained": 3670097
+      },
+      "wins": 7,
+      "ties": 6,
+      "losses": 0,
+      "saved": 93963,
+      "mean": 0.026012583703975065,
+      "pooled": 0.024919140025395706
+    },
+    "falcon-with-cc-top-tulu-10p": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 387,
+      "rejections": 158,
+      "paid": {
+        "large": 3815737,
+        "small": 5141011,
+        "robust": 3762162,
+        "preserve": 3801419,
+        "trained": 3757618
+      },
+      "wins": 5,
+      "ties": 8,
+      "losses": 0,
+      "saved": 53575,
+      "mean": 0.01782752090147822,
+      "pooled": 0.014040537909190283
+    },
+    "fineweb-edu": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 387,
+      "rejections": 229,
+      "paid": {
+        "large": 3086301,
+        "small": 4950281,
+        "robust": 3025203,
+        "preserve": 3062959,
+        "trained": 3010931
+      },
+      "wins": 7,
+      "ties": 6,
+      "losses": 0,
+      "saved": 61098,
+      "mean": 0.028228624533815642,
+      "pooled": 0.019796513690660763
+    },
+    "fineweb-pro": {
+      "runs": 13,
+      "n_mixtures": 1,
+      "offers": 388,
+      "rejections": 205,
+      "paid": {
+        "large": 3284239,
+        "small": 5146298,
+        "robust": 3265641,
+        "preserve": 3278863,
+        "trained": 3263401
+      },
+      "wins": 3,
+      "ties": 10,
+      "losses": 0,
+      "saved": 18598,
+      "mean": 0.005800276772204515,
+      "pooled": 0.005662803468322495
+    }
+  },
+  "cohorts": {
+    "earlier": {
+      "runs": 91,
+      "n_mixtures": 7,
+      "offers": 2727,
+      "rejections": 1655,
+      "paid": {
+        "large": 21627814,
+        "small": 33693484,
+        "robust": 20893456,
+        "preserve": 21401902,
+        "trained": 20807094
+      },
+      "wins": 46,
+      "ties": 45,
+      "losses": 0,
+      "saved": 734358,
+      "mean": 0.03448565980571435,
+      "pooled": 0.033954333063896336
+    },
+    "fit": {
+      "runs": 78,
+      "n_mixtures": 6,
+      "offers": 2269,
+      "rejections": 1239,
+      "paid": {
+        "large": 19700686,
+        "small": 28113045,
+        "robust": 18908220,
+        "preserve": 19466029,
+        "trained": 18836898
+      },
+      "wins": 42,
+      "ties": 33,
+      "losses": 3,
+      "saved": 792466,
+      "mean": 0.030190970834822233,
+      "pooled": 0.04022529976874917
+    },
+    "transfer": {
+      "runs": 39,
+      "n_mixtures": 3,
+      "offers": 1168,
+      "rejections": 456,
+      "paid": {
+        "large": 11862056,
+        "small": 15378163,
+        "robust": 11673014,
+        "preserve": 11794142,
+        "trained": 11628086
+      },
+      "wins": 20,
+      "ties": 19,
+      "losses": 0,
+      "saved": 189042,
+      "mean": 0.015150947684332363,
+      "pooled": 0.015936697651739294
+    }
+  },
+  "sizes": {
+    "150M": {
+      "runs": 48,
+      "n_mixtures": 16,
+      "offers": 1443,
+      "rejections": 878,
+      "paid": {
+        "large": 11353448,
+        "small": 17680973,
+        "robust": 11074238,
+        "preserve": 11232450,
+        "trained": 10980900
+      },
+      "wins": 25,
+      "ties": 22,
+      "losses": 1,
+      "saved": 279210,
+      "mean": 0.023584765838983956,
+      "pooled": 0.02459252907134467,
+      "means": {
+        "c4": 0.014394625529571126,
+        "dclm-baseline": 0.061552140440475384,
+        "dclm-baseline-25p-dolma1.7-75p": 0.02885556994424796,
+        "dclm-baseline-top-10p": 0.02685351295851245,
+        "dclm-baseline-top-fw-10p": 0.02723447188247748,
+        "dolma1.7": 0.07010749579565605,
+        "dolma1.7-no-code": 0.0,
+        "dolma1.7-no-flan": 0.002517114658997333,
+        "dolma1.7-no-math-no-code": 0.022520050457050043,
+        "dolma1.7-no-reddit": 0.007024259074430394,
+        "falcon": 0.0035340201204465843,
+        "falcon-with-cc": 0.020381477456366794,
+        "falcon-with-cc-top-20p": 0.03714424127850708,
+        "falcon-with-cc-top-tulu-10p": 0.024411646675874185,
+        "fineweb-edu": 0.030825627151130425,
+        "fineweb-pro": 0.0
+      }
+    },
+    "20M": {
+      "runs": 16,
+      "n_mixtures": 16,
+      "offers": 186,
+      "rejections": 152,
+      "paid": {
+        "large": 1110693,
+        "small": 2379323,
+        "robust": 1087090,
+        "preserve": 1105509,
+        "trained": 1087090
+      },
+      "wins": 3,
+      "ties": 13,
+      "losses": 0,
+      "saved": 23603,
+      "mean": 0.018875889824307292,
+      "pooled": 0.02125069663714456,
+      "means": {
+        "c4": 0.08843296781039972,
+        "dclm-baseline": 0.0,
+        "dclm-baseline-25p-dolma1.7-75p": 0.0,
+        "dclm-baseline-top-10p": 0.0,
+        "dclm-baseline-top-fw-10p": 0.0,
+        "dolma1.7": 0.0,
+        "dolma1.7-no-code": 0.13247521308053575,
+        "dolma1.7-no-flan": 0.0,
+        "dolma1.7-no-math-no-code": 0.0,
+        "dolma1.7-no-reddit": 0.0,
+        "falcon": 0.0,
+        "falcon-with-cc": 0.0,
+        "falcon-with-cc-top-20p": 0.08110605629798123,
+        "falcon-with-cc-top-tulu-10p": 0.0,
+        "fineweb-edu": 0.0,
+        "fineweb-pro": 0.0
+      }
+    },
+    "300M": {
+      "runs": 48,
+      "n_mixtures": 16,
+      "offers": 1699,
+      "rejections": 954,
+      "paid": {
+        "large": 14104142,
+        "small": 21417622,
+        "robust": 13717271,
+        "preserve": 13984672,
+        "trained": 13673034
+      },
+      "wins": 28,
+      "ties": 20,
+      "losses": 0,
+      "saved": 386871,
+      "mean": 0.024175035063501656,
+      "pooled": 0.027429601885743917,
+      "means": {
+        "c4": 0.052395033280301845,
+        "dclm-baseline": 0.005772666562592149,
+        "dclm-baseline-25p-dolma1.7-75p": 0.013203108082707153,
+        "dclm-baseline-top-10p": 0.020524895806793675,
+        "dclm-baseline-top-fw-10p": 0.004209519526769686,
+        "dolma1.7": 0.002176038080666412,
+        "dolma1.7-no-code": 0.11520794641704811,
+        "dolma1.7-no-flan": 0.00487758237676861,
+        "dolma1.7-no-math-no-code": 0.08350827902662213,
+        "dolma1.7-no-reddit": 0.01997176034498852,
+        "falcon": 0.0,
+        "falcon-with-cc": 0.011719282623337202,
+        "falcon-with-cc-top-20p": 0.019828807192561117,
+        "falcon-with-cc-top-tulu-10p": 0.0,
+        "fineweb-edu": 0.030227541693064155,
+        "fineweb-pro": 0.003178100001805739
+      }
+    },
+    "4M": {
+      "runs": 16,
+      "n_mixtures": 16,
+      "offers": 76,
+      "rejections": 8,
+      "paid": {
+        "large": 1240510,
+        "small": 1148163,
+        "robust": 1181955,
+        "preserve": 1226494,
+        "trained": 1179843
+      },
+      "wins": 4,
+      "ties": 12,
+      "losses": 0,
+      "saved": 58555,
+      "mean": 0.05072042082880273,
+      "pooled": 0.04720236031954599,
+      "means": {
+        "c4": 0.0,
+        "dclm-baseline": 0.0,
+        "dclm-baseline-25p-dolma1.7-75p": 0.0,
+        "dclm-baseline-top-10p": 0.11957834468979707,
+        "dclm-baseline-top-fw-10p": 0.0,
+        "dolma1.7": 0.0,
+        "dolma1.7-no-code": 0.4115213727593075,
+        "dolma1.7-no-flan": 0.0,
+        "dolma1.7-no-math-no-code": 0.0,
+        "dolma1.7-no-reddit": 0.0,
+        "falcon": 0.0,
+        "falcon-with-cc": 0.0,
+        "falcon-with-cc-top-20p": 0.0,
+        "falcon-with-cc-top-tulu-10p": 0.11911497573032369,
+        "fineweb-edu": 0.16131204008141536,
+        "fineweb-pro": 0.0
+      }
+    },
+    "530M": {
+      "runs": 48,
+      "n_mixtures": 16,
+      "offers": 2013,
+      "rejections": 953,
+      "paid": {
+        "large": 18874829,
+        "small": 25216878,
+        "robust": 18031233,
+        "preserve": 18664318,
+        "trained": 18014388
+      },
+      "wins": 33,
+      "ties": 14,
+      "losses": 1,
+      "saved": 843596,
+      "mean": 0.04296275659530602,
+      "pooled": 0.044694232726558744,
+      "means": {
+        "c4": 0.010405671294091047,
+        "dclm-baseline": 0.006289310497660063,
+        "dclm-baseline-25p-dolma1.7-75p": 0.03965675473670822,
+        "dclm-baseline-top-10p": 0.009118071615125713,
+        "dclm-baseline-top-fw-10p": 0.04499123294744261,
+        "dolma1.7": 0.1416453420482407,
+        "dolma1.7-no-code": 0.07889646700790984,
+        "dolma1.7-no-flan": 0.006819809810975237,
+        "dolma1.7-no-math-no-code": 0.15114381554440337,
+        "dolma1.7-no-reddit": 0.13425824478800472,
+        "falcon": 0.018096324884644,
+        "falcon-with-cc": 0.013384164747349166,
+        "falcon-with-cc-top-20p": 0.0058502760341509075,
+        "falcon-with-cc-top-tulu-10p": 0.013135951987090203,
+        "fineweb-edu": 0.007500190775201404,
+        "fineweb-pro": 0.006212476805899102
+      }
+    },
+    "60M": {
+      "runs": 16,
+      "n_mixtures": 16,
+      "offers": 379,
+      "rejections": 234,
+      "paid": {
+        "large": 2994269,
+        "small": 4796331,
+        "robust": 2935556,
+        "preserve": 2962589,
+        "trained": 2909188
+      },
+      "wins": 6,
+      "ties": 9,
+      "losses": 1,
+      "saved": 58713,
+      "mean": 0.017165204694662768,
+      "pooled": 0.019608458692255106,
+      "means": {
+        "c4": 0.0,
+        "dclm-baseline": 0.03803014499566629,
+        "dclm-baseline-25p-dolma1.7-75p": 0.0,
+        "dclm-baseline-top-10p": -0.01496197165537592,
+        "dclm-baseline-top-fw-10p": 0.0,
+        "dolma1.7": 0.0,
+        "dolma1.7-no-code": 0.11634037369881865,
+        "dolma1.7-no-flan": 0.0062917427021314505,
+        "dolma1.7-no-math-no-code": 0.0,
+        "dolma1.7-no-reddit": 0.04436918251145029,
+        "falcon": 0.0,
+        "falcon-with-cc": 0.0,
+        "falcon-with-cc-top-20p": 0.03734193524636934,
+        "falcon-with-cc-top-tulu-10p": 0.0,
+        "fineweb-edu": 0.0,
+        "fineweb-pro": 0.047231867615544175
+      }
+    },
+    "90M": {
+      "runs": 16,
+      "n_mixtures": 16,
+      "offers": 368,
+      "rejections": 171,
+      "paid": {
+        "large": 3512665,
+        "small": 4545402,
+        "robust": 3447347,
+        "preserve": 3486041,
+        "trained": 3427635
+      },
+      "wins": 9,
+      "ties": 7,
+      "losses": 0,
+      "saved": 65318,
+      "mean": 0.021319420104171212,
+      "pooled": 0.01859499838441753,
+      "means": {
+        "c4": 0.11426836418460508,
+        "dclm-baseline": 0.016809665557695676,
+        "dclm-baseline-25p-dolma1.7-75p": 0.03368139670871272,
+        "dclm-baseline-top-10p": 0.009850747704458328,
+        "dclm-baseline-top-fw-10p": 0.03968548232436234,
+        "dolma1.7": 0.0,
+        "dolma1.7-no-code": 0.036521977376805355,
+        "dolma1.7-no-flan": 0.04120276933295864,
+        "dolma1.7-no-math-no-code": 0.0,
+        "dolma1.7-no-reddit": 0.017844695385473303,
+        "falcon": 0.0,
+        "falcon-with-cc": 0.0,
+        "falcon-with-cc-top-20p": 0.03124562309166797,
+        "falcon-with-cc-top-tulu-10p": 0.0,
+        "fineweb-edu": 0.0,
+        "fineweb-pro": 0.0
+      }
+    }
+  },
+  "omit": {
+    "c4": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5774,
+      "rejections": 3081,
+      "paid": {
+        "large": 50437056,
+        "small": 72495364,
+        "robust": 48819787,
+        "preserve": 49935545,
+        "trained": 48622436
+      },
+      "wins": 101,
+      "ties": 91,
+      "losses": 3,
+      "saved": 1617269,
+      "mean": 0.02897277130676003,
+      "pooled": 0.032065095155434924
+    },
+    "dclm-baseline": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5773,
+      "rejections": 3163,
+      "paid": {
+        "large": 49558579,
+        "small": 72238386,
+        "robust": 47908567,
+        "preserve": 49058640,
+        "trained": 47727395
+      },
+      "wins": 100,
+      "ties": 92,
+      "losses": 3,
+      "saved": 1650012,
+      "mean": 0.0297861310977926,
+      "pooled": 0.03329417496010126
+    },
+    "dclm-baseline-25p-dolma1.7-75p": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5774,
+      "rejections": 3111,
+      "paid": {
+        "large": 50178076,
+        "small": 72351834,
+        "robust": 48538347,
+        "preserve": 49681447,
+        "trained": 48358199
+      },
+      "wins": 100,
+      "ties": 92,
+      "losses": 3,
+      "saved": 1639729,
+      "mean": 0.02977000016474564,
+      "pooled": 0.03267819595155462
+    },
+    "dclm-baseline-top-10p": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5810,
+      "rejections": 3203,
+      "paid": {
+        "large": 49696562,
+        "small": 72643889,
+        "robust": 48034662,
+        "preserve": 49182333,
+        "trained": 47830194
+      },
+      "wins": 101,
+      "ties": 93,
+      "losses": 1,
+      "saved": 1661900,
+      "mean": 0.029743698283307318,
+      "pooled": 0.03344094506980181
+    },
+    "dclm-baseline-top-fw-10p": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5773,
+      "rejections": 3252,
+      "paid": {
+        "large": 48545048,
+        "small": 72084718,
+        "robust": 46938025,
+        "preserve": 48057681,
+        "trained": 46764533
+      },
+      "wins": 99,
+      "ties": 93,
+      "losses": 3,
+      "saved": 1607023,
+      "mean": 0.02982044395759318,
+      "pooled": 0.03310374726583853
+    },
+    "dolma1.7": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5774,
+      "rejections": 3068,
+      "paid": {
+        "large": 50516747,
+        "small": 72758238,
+        "robust": 48996533,
+        "preserve": 50043158,
+        "trained": 48805582
+      },
+      "wins": 101,
+      "ties": 91,
+      "losses": 3,
+      "saved": 1520214,
+      "mean": 0.02790867230436622,
+      "pooled": 0.03009326788203524
+    },
+    "dolma1.7-no-code": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5773,
+      "rejections": 3098,
+      "paid": {
+        "large": 50040520,
+        "small": 72765304,
+        "robust": 48598618,
+        "preserve": 49591781,
+        "trained": 48423142
+      },
+      "wins": 98,
+      "ties": 94,
+      "losses": 3,
+      "saved": 1441902,
+      "mean": 0.024640028461203903,
+      "pooled": 0.028814688576377704
+    },
+    "dolma1.7-no-flan": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5774,
+      "rejections": 3150,
+      "paid": {
+        "large": 49789745,
+        "small": 72047514,
+        "robust": 48100503,
+        "preserve": 49273742,
+        "trained": 47909155
+      },
+      "wins": 102,
+      "ties": 90,
+      "losses": 3,
+      "saved": 1689242,
+      "mean": 0.030737639459229686,
+      "pooled": 0.03392750856627203
+    },
+    "dolma1.7-no-math-no-code": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5806,
+      "rejections": 3147,
+      "paid": {
+        "large": 49919284,
+        "small": 73115541,
+        "robust": 48518020,
+        "preserve": 49469142,
+        "trained": 48318442
+      },
+      "wins": 102,
+      "ties": 91,
+      "losses": 2,
+      "saved": 1401264,
+      "mean": 0.02724339124123526,
+      "pooled": 0.028070594922795768
+    },
+    "dolma1.7-no-reddit": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5774,
+      "rejections": 3103,
+      "paid": {
+        "large": 50109770,
+        "small": 72545707,
+        "robust": 48606934,
+        "preserve": 49641703,
+        "trained": 48419426
+      },
+      "wins": 100,
+      "ties": 92,
+      "losses": 3,
+      "saved": 1502836,
+      "mean": 0.028400005418491834,
+      "pooled": 0.029990878026380882
+    },
+    "falcon": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5774,
+      "rejections": 3119,
+      "paid": {
+        "large": 50142604,
+        "small": 72069263,
+        "robust": 48447333,
+        "preserve": 49621161,
+        "trained": 48249073
+      },
+      "wins": 104,
+      "ties": 88,
+      "losses": 3,
+      "saved": 1695271,
+      "mean": 0.030867111241588873,
+      "pooled": 0.03380899404426623
+    },
+    "falcon-with-cc": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5774,
+      "rejections": 3115,
+      "paid": {
+        "large": 50119118,
+        "small": 72160500,
+        "robust": 48444020,
+        "preserve": 49615595,
+        "trained": 48267328
+      },
+      "wins": 102,
+      "ties": 90,
+      "losses": 3,
+      "saved": 1675098,
+      "mean": 0.030500117705866372,
+      "pooled": 0.03342233596369353
+    },
+    "falcon-with-cc-top-20p": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5777,
+      "rejections": 3182,
+      "paid": {
+        "large": 49419840,
+        "small": 72177636,
+        "robust": 47797937,
+        "preserve": 48916189,
+        "trained": 47601981
+      },
+      "wins": 101,
+      "ties": 91,
+      "losses": 3,
+      "saved": 1621903,
+      "mean": 0.029465713533197057,
+      "pooled": 0.03281886384091895
+    },
+    "falcon-with-cc-top-tulu-10p": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5777,
+      "rejections": 3192,
+      "paid": {
+        "large": 49374819,
+        "small": 72043681,
+        "robust": 47712528,
+        "preserve": 48860654,
+        "trained": 47514460
+      },
+      "wins": 103,
+      "ties": 89,
+      "losses": 3,
+      "saved": 1662291,
+      "mean": 0.030011384386696847,
+      "pooled": 0.033666776580993645
+    },
+    "fineweb-edu": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5777,
+      "rejections": 3121,
+      "paid": {
+        "large": 50104255,
+        "small": 72234411,
+        "robust": 48449487,
+        "preserve": 49599114,
+        "trained": 48261147
+      },
+      "wins": 101,
+      "ties": 91,
+      "losses": 3,
+      "saved": 1654768,
+      "mean": 0.029317977477874353,
+      "pooled": 0.033026496452247416
+    },
+    "fineweb-pro": {
+      "runs": 195,
+      "n_mixtures": 15,
+      "offers": 5776,
+      "rejections": 3145,
+      "paid": {
+        "large": 49906317,
+        "small": 72038394,
+        "robust": 48209049,
+        "preserve": 49383210,
+        "trained": 48008677
+      },
+      "wins": 105,
+      "ties": 87,
+      "losses": 3,
+      "saved": 1697268,
+      "mean": 0.03081320066198176,
+      "pooled": 0.034009081455560024
+    }
+  },
+  "excluding_fit": {
+    "runs": 130,
+    "n_mixtures": 10,
+    "offers": 3895,
+    "rejections": 2111,
+    "paid": {
+      "large": 33489870,
+      "small": 49071647,
+      "robust": 32566470,
+      "preserve": 33196044,
+      "trained": 32435180
+    },
+    "wins": 66,
+    "ties": 64,
+    "losses": 0,
+    "saved": 923400,
+    "mean": 0.028685246169299756,
+    "pooled": 0.027572516704304915
+  },
+  "alternatives": {
+    "small": {
+      "runs": 208,
+      "n_mixtures": 16,
+      "offers": 6164,
+      "rejections": 3350,
+      "paid": {
+        "large": 53190556,
+        "small": 77184692,
+        "robust": 51474690,
+        "preserve": 52662073,
+        "trained": 51272078
+      },
+      "wins": 19,
+      "ties": 12,
+      "losses": 177,
+      "saved": -23994136,
+      "mean": -0.6057521822123774,
+      "pooled": -0.4510976723010754
+    },
+    "preserve": {
+      "runs": 208,
+      "n_mixtures": 16,
+      "offers": 6164,
+      "rejections": 3350,
+      "paid": {
+        "large": 53190556,
+        "small": 77184692,
+        "robust": 51474690,
+        "preserve": 52662073,
+        "trained": 51272078
+      },
+      "wins": 107,
+      "ties": 101,
+      "losses": 0,
+      "saved": 528483,
+      "mean": 0.009330249720682525,
+      "pooled": 0.009935654742920906
+    },
+    "trained": {
+      "runs": 208,
+      "n_mixtures": 16,
+      "offers": 6164,
+      "rejections": 3350,
+      "paid": {
+        "large": 53190556,
+        "small": 77184692,
+        "robust": 51474690,
+        "preserve": 52662073,
+        "trained": 51272078
+      },
+      "wins": 108,
+      "ties": 97,
+      "losses": 3,
+      "saved": 1918478,
+      "mean": 0.03332120355048181,
+      "pooled": 0.03606801929274813
+    },
+    "trained_vs_robust": {
+      "runs": 208,
+      "n_mixtures": 16,
+      "offers": 6164,
+      "rejections": 3350,
+      "paid": {
+        "large": 53190556,
+        "small": 77184692,
+        "robust": 51474690,
+        "preserve": 52662073,
+        "trained": 51272078
+      },
+      "wins": 50,
+      "ties": 152,
+      "losses": 6,
+      "saved": 202612,
+      "mean": 0.004296444143828318,
+      "pooled": 0.003936148037025575
+    }
+  },
+  "economics": {
+    "gross": 202612,
+    "fee": 1764124,
+    "floor": 1672648,
+    "net": -1561512,
+    "net_at_floor": -1470036
+  },
+  "runs": [
+    {
+      "run": "c4-150M-14",
+      "mix": "c4",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 21,
+      "paid": {
+        "large": 206721,
+        "preserve": 204929,
+        "robust": 204673,
+        "small": 394649,
+        "trained": 202561
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "c4-150M-15",
+      "mix": "c4",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 27,
+      "paid": {
+        "large": 131826,
+        "preserve": 131826,
+        "robust": 131826,
+        "small": 385816,
+        "trained": 131826
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "c4-150M-2",
+      "mix": "c4",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 18,
+      "paid": {
+        "large": 251196,
+        "preserve": 247520,
+        "robust": 242837,
+        "small": 318298,
+        "trained": 241928
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 7,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "c4-20M-2",
+      "mix": "c4",
+      "size": "20M",
+      "offers": 12,
+      "rejections": 9,
+      "paid": {
+        "large": 90464,
+        "preserve": 88672,
+        "robust": 82464,
+        "small": 131275,
+        "trained": 82464
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 12,
+      "cohort": "earlier"
+    },
+    {
+      "run": "c4-300M-14",
+      "mix": "c4",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 16,
+      "paid": {
+        "large": 398654,
+        "preserve": 386110,
+        "robust": 350182,
+        "small": 376461,
+        "trained": 347942
+      },
+      "changed": {
+        "large": 1,
+        "preserve": 1,
+        "robust": 0,
+        "small": 3,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "c4-300M-15",
+      "mix": "c4",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 29,
+      "paid": {
+        "large": 201006,
+        "preserve": 199214,
+        "robust": 193851,
+        "small": 461908,
+        "trained": 193851
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "c4-300M-2",
+      "mix": "c4",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 24,
+      "paid": {
+        "large": 247789,
+        "preserve": 247789,
+        "robust": 247789,
+        "small": 444159,
+        "trained": 247789
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 4,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "c4-4M-2",
+      "mix": "c4",
+      "size": "4M",
+      "offers": 5,
+      "rejections": 0,
+      "paid": {
+        "large": 81426,
+        "preserve": 81426,
+        "robust": 81426,
+        "small": 81426,
+        "trained": 81426
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 5,
+      "cohort": "earlier"
+    },
+    {
+      "run": "c4-530M-14",
+      "mix": "c4",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 30,
+      "paid": {
+        "large": 262421,
+        "preserve": 260629,
+        "robust": 254229,
+        "small": 510867,
+        "trained": 254229
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "earlier"
+    },
+    {
+      "run": "c4-530M-15",
+      "mix": "c4",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 28,
+      "paid": {
+        "large": 269815,
+        "preserve": 269815,
+        "robust": 269815,
+        "small": 534799,
+        "trained": 269815
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "earlier"
+    },
+    {
+      "run": "c4-530M-2",
+      "mix": "c4",
+      "size": "530M",
+      "offers": 46,
+      "rejections": 30,
+      "paid": {
+        "large": 320417,
+        "preserve": 320417,
+        "robust": 320417,
+        "small": 591282,
+        "trained": 320417
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 46,
+      "cohort": "earlier"
+    },
+    {
+      "run": "c4-60M-2",
+      "mix": "c4",
+      "size": "60M",
+      "offers": 24,
+      "rejections": 18,
+      "paid": {
+        "large": 148497,
+        "preserve": 148497,
+        "robust": 148497,
+        "small": 320944,
+        "trained": 148497
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 24,
+      "cohort": "earlier"
+    },
+    {
+      "run": "c4-90M-2",
+      "mix": "c4",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 19,
+      "paid": {
+        "large": 143268,
+        "preserve": 139684,
+        "robust": 126897,
+        "small": 137444,
+        "trained": 126897
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 12,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dclm-baseline-150M-14",
+      "mix": "dclm-baseline",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 24,
+      "paid": {
+        "large": 199053,
+        "preserve": 192013,
+        "robust": 190913,
+        "small": 312287,
+        "trained": 182145
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 6,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dclm-baseline-150M-15",
+      "mix": "dclm-baseline",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 25,
+      "paid": {
+        "large": 185139,
+        "preserve": 179763,
+        "robust": 160563,
+        "small": 334721,
+        "trained": 160563
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dclm-baseline-150M-2",
+      "mix": "dclm-baseline",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 23,
+      "paid": {
+        "large": 185856,
+        "preserve": 184064,
+        "robust": 183808,
+        "small": 339146,
+        "trained": 181632
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 6,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dclm-baseline-20M-2",
+      "mix": "dclm-baseline",
+      "size": "20M",
+      "offers": 12,
+      "rejections": 12,
+      "paid": {
+        "large": 42526,
+        "preserve": 42526,
+        "robust": 42526,
+        "small": 149022,
+        "trained": 42526
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 12,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dclm-baseline-25p-dolma1.7-75p-150M-14",
+      "mix": "dclm-baseline-25p-dolma1.7-75p",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 12,
+      "paid": {
+        "large": 321511,
+        "preserve": 314343,
+        "robust": 313319,
+        "small": 356523,
+        "trained": 304679
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-25p-dolma1.7-75p-150M-15",
+      "mix": "dclm-baseline-25p-dolma1.7-75p",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 25,
+      "paid": {
+        "large": 141985,
+        "preserve": 141985,
+        "robust": 141985,
+        "small": 369349,
+        "trained": 141985
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-25p-dolma1.7-75p-150M-2",
+      "mix": "dclm-baseline-25p-dolma1.7-75p",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 30,
+      "paid": {
+        "large": 110007,
+        "preserve": 104951,
+        "robust": 103287,
+        "small": 251634,
+        "trained": 97911
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 9,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-25p-dolma1.7-75p-20M-2",
+      "mix": "dclm-baseline-25p-dolma1.7-75p",
+      "size": "20M",
+      "offers": 12,
+      "rejections": 11,
+      "paid": {
+        "large": 53430,
+        "preserve": 53430,
+        "robust": 53430,
+        "small": 156520,
+        "trained": 53430
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 12,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-25p-dolma1.7-75p-300M-14",
+      "mix": "dclm-baseline-25p-dolma1.7-75p",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 19,
+      "paid": {
+        "large": 314162,
+        "preserve": 310642,
+        "robust": 309938,
+        "small": 467578,
+        "trained": 305650
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-25p-dolma1.7-75p-300M-15",
+      "mix": "dclm-baseline-25p-dolma1.7-75p",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 16,
+      "paid": {
+        "large": 331834,
+        "preserve": 331834,
+        "robust": 331834,
+        "small": 488737,
+        "trained": 331834
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-25p-dolma1.7-75p-300M-2",
+      "mix": "dclm-baseline-25p-dolma1.7-75p",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 22,
+      "paid": {
+        "large": 276410,
+        "preserve": 274618,
+        "robust": 269178,
+        "small": 467540,
+        "trained": 269178
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-25p-dolma1.7-75p-4M-2",
+      "mix": "dclm-baseline-25p-dolma1.7-75p",
+      "size": "4M",
+      "offers": 5,
+      "rejections": 0,
+      "paid": {
+        "large": 81408,
+        "preserve": 81408,
+        "robust": 81408,
+        "small": 81408,
+        "trained": 81408
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 5,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-25p-dolma1.7-75p-530M-14",
+      "mix": "dclm-baseline-25p-dolma1.7-75p",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 24,
+      "paid": {
+        "large": 335082,
+        "preserve": 329770,
+        "robust": 323831,
+        "small": 516235,
+        "trained": 319671
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-25p-dolma1.7-75p-530M-15",
+      "mix": "dclm-baseline-25p-dolma1.7-75p",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 22,
+      "paid": {
+        "large": 358076,
+        "preserve": 352654,
+        "robust": 336006,
+        "small": 510064,
+        "trained": 336006
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-25p-dolma1.7-75p-530M-2",
+      "mix": "dclm-baseline-25p-dolma1.7-75p",
+      "size": "530M",
+      "offers": 46,
+      "rejections": 27,
+      "paid": {
+        "large": 352885,
+        "preserve": 351093,
+        "robust": 344501,
+        "small": 571546,
+        "trained": 344501
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 46,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-25p-dolma1.7-75p-60M-2",
+      "mix": "dclm-baseline-25p-dolma1.7-75p",
+      "size": "60M",
+      "offers": 24,
+      "rejections": 22,
+      "paid": {
+        "large": 96270,
+        "preserve": 96270,
+        "robust": 96270,
+        "small": 304039,
+        "trained": 96270
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 24,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-25p-dolma1.7-75p-90M-2",
+      "mix": "dclm-baseline-25p-dolma1.7-75p",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 9,
+      "paid": {
+        "large": 239420,
+        "preserve": 237628,
+        "robust": 231356,
+        "small": 291685,
+        "trained": 231356
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-300M-14",
+      "mix": "dclm-baseline",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 3,
+      "paid": {
+        "large": 480425,
+        "preserve": 478633,
+        "robust": 472105,
+        "small": 486825,
+        "trained": 472105
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dclm-baseline-300M-15",
+      "mix": "dclm-baseline",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 31,
+      "paid": {
+        "large": 171150,
+        "preserve": 171150,
+        "robust": 171150,
+        "small": 458720,
+        "trained": 171150
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dclm-baseline-300M-2",
+      "mix": "dclm-baseline",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 16,
+      "paid": {
+        "large": 333235,
+        "preserve": 333235,
+        "robust": 333235,
+        "small": 489551,
+        "trained": 333235
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dclm-baseline-4M-2",
+      "mix": "dclm-baseline",
+      "size": "4M",
+      "offers": 6,
+      "rejections": 0,
+      "paid": {
+        "large": 95140,
+        "preserve": 95140,
+        "robust": 95140,
+        "small": 95140,
+        "trained": 95140
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 6,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dclm-baseline-530M-14",
+      "mix": "dclm-baseline",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 10,
+      "paid": {
+        "large": 476992,
+        "preserve": 473408,
+        "robust": 469377,
+        "small": 518846,
+        "trained": 467073
+      },
+      "changed": {
+        "large": 1,
+        "preserve": 1,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dclm-baseline-530M-15",
+      "mix": "dclm-baseline",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 11,
+      "paid": {
+        "large": 462921,
+        "preserve": 461129,
+        "robust": 461577,
+        "small": 550717,
+        "trained": 459721
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dclm-baseline-530M-2",
+      "mix": "dclm-baseline",
+      "size": "530M",
+      "offers": 46,
+      "rejections": 11,
+      "paid": {
+        "large": 521660,
+        "preserve": 521660,
+        "robust": 521660,
+        "small": 629936,
+        "trained": 521660
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 46,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dclm-baseline-60M-2",
+      "mix": "dclm-baseline",
+      "size": "60M",
+      "offers": 24,
+      "rejections": 8,
+      "paid": {
+        "large": 272284,
+        "preserve": 268700,
+        "robust": 261929,
+        "small": 297565,
+        "trained": 259689
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 24,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dclm-baseline-90M-2",
+      "mix": "dclm-baseline",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 13,
+      "paid": {
+        "large": 205596,
+        "preserve": 202012,
+        "robust": 202140,
+        "small": 283830,
+        "trained": 198044
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dclm-baseline-top-10p-150M-14",
+      "mix": "dclm-baseline-top-10p",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 8,
+      "paid": {
+        "large": 335648,
+        "preserve": 335648,
+        "robust": 335648,
+        "small": 412412,
+        "trained": 335648
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-top-10p-150M-15",
+      "mix": "dclm-baseline-top-10p",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 22,
+      "paid": {
+        "large": 206801,
+        "preserve": 203171,
+        "robust": 190141,
+        "small": 376892,
+        "trained": 190141
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-top-10p-150M-2",
+      "mix": "dclm-baseline-top-10p",
+      "size": "150M",
+      "offers": 31,
+      "rejections": 27,
+      "paid": {
+        "large": 134971,
+        "preserve": 134971,
+        "robust": 134971,
+        "small": 289066,
+        "trained": 134971
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 12,
+        "trained": 0
+      },
+      "switches": 31,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-top-10p-20M-2",
+      "mix": "dclm-baseline-top-10p",
+      "size": "20M",
+      "offers": 11,
+      "rejections": 3,
+      "paid": {
+        "large": 130860,
+        "preserve": 130860,
+        "robust": 130860,
+        "small": 151173,
+        "trained": 130860
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 11,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-top-10p-300M-14",
+      "mix": "dclm-baseline-top-10p",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 9,
+      "paid": {
+        "large": 417278,
+        "preserve": 415486,
+        "robust": 408971,
+        "small": 449255,
+        "trained": 408971
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 3,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-top-10p-300M-15",
+      "mix": "dclm-baseline-top-10p",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 16,
+      "paid": {
+        "large": 339498,
+        "preserve": 337706,
+        "robust": 332215,
+        "small": 464723,
+        "trained": 332215
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-top-10p-300M-2",
+      "mix": "dclm-baseline-top-10p",
+      "size": "300M",
+      "offers": 37,
+      "rejections": 13,
+      "paid": {
+        "large": 389417,
+        "preserve": 387689,
+        "robust": 381545,
+        "small": 495659,
+        "trained": 381545
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 37,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-top-10p-4M-2",
+      "mix": "dclm-baseline-top-10p",
+      "size": "4M",
+      "offers": 4,
+      "rejections": 1,
+      "paid": {
+        "large": 67069,
+        "preserve": 65341,
+        "robust": 59049,
+        "small": 54825,
+        "trained": 59049
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 4,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-top-10p-530M-14",
+      "mix": "dclm-baseline-top-10p",
+      "size": "530M",
+      "offers": 23,
+      "rejections": 6,
+      "paid": {
+        "large": 272124,
+        "preserve": 270332,
+        "robust": 263804,
+        "small": 296406,
+        "trained": 263804
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-top-10p-530M-15",
+      "mix": "dclm-baseline-top-10p",
+      "size": "530M",
+      "offers": 23,
+      "rejections": 4,
+      "paid": {
+        "large": 283180,
+        "preserve": 283180,
+        "robust": 283180,
+        "small": 323194,
+        "trained": 283180
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-top-10p-530M-2",
+      "mix": "dclm-baseline-top-10p",
+      "size": "530M",
+      "offers": 47,
+      "rejections": 13,
+      "paid": {
+        "large": 516757,
+        "preserve": 516757,
+        "robust": 518421,
+        "small": 630038,
+        "trained": 519637
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 47,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-top-10p-60M-2",
+      "mix": "dclm-baseline-top-10p",
+      "size": "60M",
+      "offers": 23,
+      "rejections": 13,
+      "paid": {
+        "large": 192488,
+        "preserve": 192488,
+        "robust": 195368,
+        "small": 306485,
+        "trained": 198312
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-top-10p-90M-2",
+      "mix": "dclm-baseline-top-10p",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 12,
+      "paid": {
+        "large": 207903,
+        "preserve": 206111,
+        "robust": 205855,
+        "small": 290675,
+        "trained": 203551
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "fit"
+    },
+    {
+      "run": "dclm-baseline-top-fw-10p-150M-14",
+      "mix": "dclm-baseline-top-fw-10p",
+      "size": "150M",
+      "offers": 31,
+      "rejections": 16,
+      "paid": {
+        "large": 281804,
+        "preserve": 278220,
+        "robust": 277760,
+        "small": 379700,
+        "trained": 273280
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 3,
+        "trained": 0
+      },
+      "switches": 31,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dclm-baseline-top-fw-10p-150M-15",
+      "mix": "dclm-baseline-top-fw-10p",
+      "size": "150M",
+      "offers": 31,
+      "rejections": 1,
+      "paid": {
+        "large": 432082,
+        "preserve": 430354,
+        "robust": 424863,
+        "small": 423315,
+        "trained": 424863
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 31,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dclm-baseline-top-fw-10p-150M-2",
+      "mix": "dclm-baseline-top-fw-10p",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 10,
+      "paid": {
+        "large": 361868,
+        "preserve": 351116,
+        "robust": 343541,
+        "small": 348033,
+        "trained": 332213
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dclm-baseline-top-fw-10p-20M-2",
+      "mix": "dclm-baseline-top-fw-10p",
+      "size": "20M",
+      "offers": 11,
+      "rejections": 8,
+      "paid": {
+        "large": 79661,
+        "preserve": 79661,
+        "robust": 79661,
+        "small": 155041,
+        "trained": 79661
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 11,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dclm-baseline-top-fw-10p-300M-14",
+      "mix": "dclm-baseline-top-fw-10p",
+      "size": "300M",
+      "offers": 37,
+      "rejections": 4,
+      "paid": {
+        "large": 488390,
+        "preserve": 484806,
+        "robust": 484410,
+        "small": 495341,
+        "trained": 479802
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 37,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dclm-baseline-top-fw-10p-300M-15",
+      "mix": "dclm-baseline-top-fw-10p",
+      "size": "300M",
+      "offers": 37,
+      "rejections": 3,
+      "paid": {
+        "large": 484068,
+        "preserve": 484068,
+        "robust": 484068,
+        "small": 514254,
+        "trained": 484068
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 37,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dclm-baseline-top-fw-10p-300M-2",
+      "mix": "dclm-baseline-top-fw-10p",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 6,
+      "paid": {
+        "large": 445602,
+        "preserve": 443810,
+        "robust": 443606,
+        "small": 489145,
+        "trained": 441302
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dclm-baseline-top-fw-10p-4M-2",
+      "mix": "dclm-baseline-top-fw-10p",
+      "size": "4M",
+      "offers": 4,
+      "rejections": 0,
+      "paid": {
+        "large": 67794,
+        "preserve": 67794,
+        "robust": 67794,
+        "small": 67794,
+        "trained": 67794
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 4,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dclm-baseline-top-fw-10p-530M-14",
+      "mix": "dclm-baseline-top-fw-10p",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 3,
+      "paid": {
+        "large": 548085,
+        "preserve": 546247,
+        "robust": 539719,
+        "small": 542587,
+        "trained": 539719
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dclm-baseline-top-fw-10p-530M-15",
+      "mix": "dclm-baseline-top-fw-10p",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 3,
+      "paid": {
+        "large": 558653,
+        "preserve": 555069,
+        "robust": 541749,
+        "small": 543093,
+        "trained": 541749
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dclm-baseline-top-fw-10p-530M-2",
+      "mix": "dclm-baseline-top-fw-10p",
+      "size": "530M",
+      "offers": 46,
+      "rejections": 21,
+      "paid": {
+        "large": 467283,
+        "preserve": 458277,
+        "robust": 425484,
+        "small": 563397,
+        "trained": 425484
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 46,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dclm-baseline-top-fw-10p-60M-2",
+      "mix": "dclm-baseline-top-fw-10p",
+      "size": "60M",
+      "offers": 23,
+      "rejections": 5,
+      "paid": {
+        "large": 273788,
+        "preserve": 273788,
+        "robust": 273788,
+        "small": 322466,
+        "trained": 273788
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dclm-baseline-top-fw-10p-90M-2",
+      "mix": "dclm-baseline-top-fw-10p",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 18,
+      "paid": {
+        "large": 156430,
+        "preserve": 151182,
+        "robust": 150222,
+        "small": 255808,
+        "trained": 143822
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 3,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dolma1.7-150M-14",
+      "mix": "dolma1.7",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 27,
+      "paid": {
+        "large": 152398,
+        "preserve": 147214,
+        "robust": 130075,
+        "small": 294030,
+        "trained": 130075
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 6,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-150M-15",
+      "mix": "dolma1.7",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 24,
+      "paid": {
+        "large": 169916,
+        "preserve": 166286,
+        "robust": 165774,
+        "small": 306853,
+        "trained": 161422
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 7,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-150M-2",
+      "mix": "dolma1.7",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 26,
+      "paid": {
+        "large": 162159,
+        "preserve": 156911,
+        "robust": 155759,
+        "small": 322078,
+        "trained": 149423
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 5,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-20M-2",
+      "mix": "dolma1.7",
+      "size": "20M",
+      "offers": 12,
+      "rejections": 12,
+      "paid": {
+        "large": 41694,
+        "preserve": 41694,
+        "robust": 41694,
+        "small": 152314,
+        "trained": 41694
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 12,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-300M-14",
+      "mix": "dolma1.7",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 31,
+      "paid": {
+        "large": 164657,
+        "preserve": 164657,
+        "robust": 164657,
+        "small": 455621,
+        "trained": 164657
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-300M-15",
+      "mix": "dolma1.7",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 18,
+      "paid": {
+        "large": 313720,
+        "preserve": 311928,
+        "robust": 311672,
+        "small": 472963,
+        "trained": 309432
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-300M-2",
+      "mix": "dolma1.7",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 32,
+      "paid": {
+        "large": 149941,
+        "preserve": 149941,
+        "robust": 149941,
+        "small": 432230,
+        "trained": 149941
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-4M-2",
+      "mix": "dolma1.7",
+      "size": "4M",
+      "offers": 5,
+      "rejections": 0,
+      "paid": {
+        "large": 81573,
+        "preserve": 81573,
+        "robust": 81573,
+        "small": 81573,
+        "trained": 81573
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 5,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-530M-14",
+      "mix": "dolma1.7",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 24,
+      "paid": {
+        "large": 331250,
+        "preserve": 327794,
+        "robust": 318898,
+        "small": 506776,
+        "trained": 320165
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-530M-15",
+      "mix": "dolma1.7",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 25,
+      "paid": {
+        "large": 407928,
+        "preserve": 386680,
+        "robust": 321411,
+        "small": 404114,
+        "trained": 321411
+      },
+      "changed": {
+        "large": 2,
+        "preserve": 2,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-530M-2",
+      "mix": "dolma1.7",
+      "size": "530M",
+      "offers": 46,
+      "rejections": 34,
+      "paid": {
+        "large": 352419,
+        "preserve": 338083,
+        "robust": 290549,
+        "small": 415777,
+        "trained": 290549
+      },
+      "changed": {
+        "large": 3,
+        "preserve": 3,
+        "robust": 0,
+        "small": 9,
+        "trained": 0
+      },
+      "switches": 46,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-60M-2",
+      "mix": "dolma1.7",
+      "size": "60M",
+      "offers": 24,
+      "rejections": 15,
+      "paid": {
+        "large": 175261,
+        "preserve": 175261,
+        "robust": 175261,
+        "small": 310934,
+        "trained": 175261
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 24,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-90M-2",
+      "mix": "dolma1.7",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 14,
+      "paid": {
+        "large": 170893,
+        "preserve": 170893,
+        "robust": 170893,
+        "small": 271191,
+        "trained": 170893
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 4,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-no-code-150M-14",
+      "mix": "dolma1.7-no-code",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 23,
+      "paid": {
+        "large": 168745,
+        "preserve": 168745,
+        "robust": 168745,
+        "small": 390643,
+        "trained": 168745
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-no-code-150M-15",
+      "mix": "dolma1.7-no-code",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 27,
+      "paid": {
+        "large": 126380,
+        "preserve": 126380,
+        "robust": 126380,
+        "small": 370299,
+        "trained": 126380
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-no-code-150M-2",
+      "mix": "dolma1.7-no-code",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 24,
+      "paid": {
+        "large": 154596,
+        "preserve": 154596,
+        "robust": 154596,
+        "small": 351697,
+        "trained": 154596
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 4,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-no-code-20M-2",
+      "mix": "dolma1.7-no-code",
+      "size": "20M",
+      "offers": 12,
+      "rejections": 12,
+      "paid": {
+        "large": 57490,
+        "preserve": 55762,
+        "robust": 49874,
+        "small": 133872,
+        "trained": 49874
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 12,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-no-code-300M-14",
+      "mix": "dolma1.7-no-code",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 23,
+      "paid": {
+        "large": 300309,
+        "preserve": 291349,
+        "robust": 262798,
+        "small": 341631,
+        "trained": 262798
+      },
+      "changed": {
+        "large": 1,
+        "preserve": 1,
+        "robust": 0,
+        "small": 8,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-no-code-300M-15",
+      "mix": "dolma1.7-no-code",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 23,
+      "paid": {
+        "large": 304284,
+        "preserve": 297116,
+        "robust": 268283,
+        "small": 332196,
+        "trained": 268283
+      },
+      "changed": {
+        "large": 6,
+        "preserve": 6,
+        "robust": 0,
+        "small": 5,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-no-code-300M-2",
+      "mix": "dolma1.7-no-code",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 17,
+      "paid": {
+        "large": 360364,
+        "preserve": 351404,
+        "robust": 323462,
+        "small": 425773,
+        "trained": 323462
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-no-code-4M-2",
+      "mix": "dolma1.7-no-code",
+      "size": "4M",
+      "offers": 5,
+      "rejections": 4,
+      "paid": {
+        "large": 78324,
+        "preserve": 71412,
+        "robust": 46092,
+        "small": 29196,
+        "trained": 46092
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 5,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-no-code-530M-14",
+      "mix": "dolma1.7-no-code",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 13,
+      "paid": {
+        "large": 446960,
+        "preserve": 443376,
+        "robust": 431306,
+        "small": 531886,
+        "trained": 431306
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-no-code-530M-15",
+      "mix": "dolma1.7-no-code",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 26,
+      "paid": {
+        "large": 372884,
+        "preserve": 356756,
+        "robust": 306487,
+        "small": 426773,
+        "trained": 306487
+      },
+      "changed": {
+        "large": 1,
+        "preserve": 1,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-no-code-530M-2",
+      "mix": "dolma1.7-no-code",
+      "size": "530M",
+      "offers": 46,
+      "rejections": 31,
+      "paid": {
+        "large": 309117,
+        "preserve": 307325,
+        "robust": 301821,
+        "small": 590084,
+        "trained": 301821
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 46,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-no-code-60M-2",
+      "mix": "dolma1.7-no-code",
+      "size": "60M",
+      "offers": 25,
+      "rejections": 21,
+      "paid": {
+        "large": 215093,
+        "preserve": 194165,
+        "robust": 190069,
+        "small": 208359,
+        "trained": 165237
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 25,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-no-code-90M-2",
+      "mix": "dolma1.7-no-code",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 8,
+      "paid": {
+        "large": 255490,
+        "preserve": 251906,
+        "robust": 246159,
+        "small": 286979,
+        "trained": 243855
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "earlier"
+    },
+    {
+      "run": "dolma1.7-no-flan-150M-14",
+      "mix": "dolma1.7-no-flan",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 9,
+      "paid": {
+        "large": 325680,
+        "preserve": 325680,
+        "robust": 325680,
+        "small": 401037,
+        "trained": 325680
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dolma1.7-no-flan-150M-15",
+      "mix": "dolma1.7-no-flan",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 23,
+      "paid": {
+        "large": 173953,
+        "preserve": 173953,
+        "robust": 173953,
+        "small": 395039,
+        "trained": 173953
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dolma1.7-no-flan-150M-2",
+      "mix": "dolma1.7-no-flan",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 15,
+      "paid": {
+        "large": 271210,
+        "preserve": 269418,
+        "robust": 269162,
+        "small": 391678,
+        "trained": 266794
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dolma1.7-no-flan-20M-2",
+      "mix": "dolma1.7-no-flan",
+      "size": "20M",
+      "offers": 12,
+      "rejections": 8,
+      "paid": {
+        "large": 90938,
+        "preserve": 90938,
+        "robust": 90938,
+        "small": 156198,
+        "trained": 90938
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 12,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dolma1.7-no-flan-300M-14",
+      "mix": "dolma1.7-no-flan",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 26,
+      "paid": {
+        "large": 236541,
+        "preserve": 234749,
+        "robust": 234557,
+        "small": 463911,
+        "trained": 232317
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dolma1.7-no-flan-300M-15",
+      "mix": "dolma1.7-no-flan",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 25,
+      "paid": {
+        "large": 236517,
+        "preserve": 236517,
+        "robust": 236517,
+        "small": 479430,
+        "trained": 236517
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dolma1.7-no-flan-300M-2",
+      "mix": "dolma1.7-no-flan",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 16,
+      "paid": {
+        "large": 338180,
+        "preserve": 336388,
+        "robust": 336068,
+        "small": 477198,
+        "trained": 333828
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dolma1.7-no-flan-4M-2",
+      "mix": "dolma1.7-no-flan",
+      "size": "4M",
+      "offers": 5,
+      "rejections": 0,
+      "paid": {
+        "large": 81441,
+        "preserve": 81441,
+        "robust": 81441,
+        "small": 81441,
+        "trained": 81441
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 5,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dolma1.7-no-flan-530M-14",
+      "mix": "dolma1.7-no-flan",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 33,
+      "paid": {
+        "large": 218031,
+        "preserve": 218031,
+        "robust": 218031,
+        "small": 510277,
+        "trained": 218031
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dolma1.7-no-flan-530M-15",
+      "mix": "dolma1.7-no-flan",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 16,
+      "paid": {
+        "large": 400340,
+        "preserve": 400340,
+        "robust": 400340,
+        "small": 546261,
+        "trained": 400340
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dolma1.7-no-flan-530M-2",
+      "mix": "dolma1.7-no-flan",
+      "size": "530M",
+      "offers": 46,
+      "rejections": 14,
+      "paid": {
+        "large": 506759,
+        "preserve": 503175,
+        "robust": 496391,
+        "small": 606356,
+        "trained": 494215
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 46,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dolma1.7-no-flan-60M-2",
+      "mix": "dolma1.7-no-flan",
+      "size": "60M",
+      "offers": 24,
+      "rejections": 2,
+      "paid": {
+        "large": 325506,
+        "preserve": 323714,
+        "robust": 323458,
+        "small": 328450,
+        "trained": 321218
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 24,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dolma1.7-no-flan-90M-2",
+      "mix": "dolma1.7-no-flan",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 13,
+      "paid": {
+        "large": 195715,
+        "preserve": 193987,
+        "robust": 187651,
+        "small": 299902,
+        "trained": 187651
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "transfer"
+    },
+    {
+      "run": "dolma1.7-no-math-no-code-150M-14",
+      "mix": "dolma1.7-no-math-no-code",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 9,
+      "paid": {
+        "large": 369566,
+        "preserve": 360606,
+        "robust": 341752,
+        "small": 348870,
+        "trained": 337144
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-math-no-code-150M-15",
+      "mix": "dolma1.7-no-math-no-code",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 19,
+      "paid": {
+        "large": 216073,
+        "preserve": 216073,
+        "robust": 217737,
+        "small": 389300,
+        "trained": 219004
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-math-no-code-150M-2",
+      "mix": "dolma1.7-no-math-no-code",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 25,
+      "paid": {
+        "large": 149955,
+        "preserve": 149955,
+        "robust": 149955,
+        "small": 370770,
+        "trained": 149955
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-math-no-code-20M-2",
+      "mix": "dolma1.7-no-math-no-code",
+      "size": "20M",
+      "offers": 12,
+      "rejections": 9,
+      "paid": {
+        "large": 77496,
+        "preserve": 77496,
+        "robust": 77496,
+        "small": 161784,
+        "trained": 77496
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 12,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-math-no-code-300M-14",
+      "mix": "dolma1.7-no-math-no-code",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 20,
+      "paid": {
+        "large": 322677,
+        "preserve": 317255,
+        "robust": 303103,
+        "small": 386630,
+        "trained": 305586
+      },
+      "changed": {
+        "large": 1,
+        "preserve": 1,
+        "robust": 0,
+        "small": 6,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-math-no-code-300M-15",
+      "mix": "dolma1.7-no-math-no-code",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 19,
+      "paid": {
+        "large": 396648,
+        "preserve": 376936,
+        "robust": 321339,
+        "small": 357859,
+        "trained": 319163
+      },
+      "changed": {
+        "large": 1,
+        "preserve": 1,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-math-no-code-300M-2",
+      "mix": "dolma1.7-no-math-no-code",
+      "size": "300M",
+      "offers": 4,
+      "rejections": 2,
+      "paid": {
+        "large": 47248,
+        "preserve": 47248,
+        "robust": 47248,
+        "small": 66832,
+        "trained": 47248
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 4,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-math-no-code-4M-2",
+      "mix": "dolma1.7-no-math-no-code",
+      "size": "4M",
+      "offers": 5,
+      "rejections": 0,
+      "paid": {
+        "large": 81525,
+        "preserve": 81525,
+        "robust": 81525,
+        "small": 81525,
+        "trained": 81525
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 5,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-math-no-code-530M-14",
+      "mix": "dolma1.7-no-math-no-code",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 18,
+      "paid": {
+        "large": 375770,
+        "preserve": 375770,
+        "robust": 374618,
+        "small": 539739,
+        "trained": 374618
+      },
+      "changed": {
+        "large": 1,
+        "preserve": 1,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-math-no-code-530M-15",
+      "mix": "dolma1.7-no-math-no-code",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 26,
+      "paid": {
+        "large": 344081,
+        "preserve": 333329,
+        "robust": 300344,
+        "small": 415339,
+        "trained": 300344
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 7,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-math-no-code-530M-2",
+      "mix": "dolma1.7-no-math-no-code",
+      "size": "530M",
+      "offers": 46,
+      "rejections": 34,
+      "paid": {
+        "large": 459949,
+        "preserve": 426454,
+        "robust": 311269,
+        "small": 318697,
+        "trained": 311269
+      },
+      "changed": {
+        "large": 6,
+        "preserve": 5,
+        "robust": 0,
+        "small": 4,
+        "trained": 0
+      },
+      "switches": 46,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-math-no-code-60M-2",
+      "mix": "dolma1.7-no-math-no-code",
+      "size": "60M",
+      "offers": 24,
+      "rejections": 18,
+      "paid": {
+        "large": 147185,
+        "preserve": 147185,
+        "robust": 147185,
+        "small": 319646,
+        "trained": 147185
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 24,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-math-no-code-90M-2",
+      "mix": "dolma1.7-no-math-no-code",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 4,
+      "paid": {
+        "large": 283099,
+        "preserve": 283099,
+        "robust": 283099,
+        "small": 312160,
+        "trained": 283099
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-reddit-150M-14",
+      "mix": "dolma1.7-no-reddit",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 22,
+      "paid": {
+        "large": 194374,
+        "preserve": 190854,
+        "robust": 190278,
+        "small": 349561,
+        "trained": 185862
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 3,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-reddit-150M-15",
+      "mix": "dolma1.7-no-reddit",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 29,
+      "paid": {
+        "large": 103484,
+        "preserve": 103484,
+        "robust": 103484,
+        "small": 369762,
+        "trained": 103484
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-reddit-150M-2",
+      "mix": "dolma1.7-no-reddit",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 25,
+      "paid": {
+        "large": 149502,
+        "preserve": 149502,
+        "robust": 149502,
+        "small": 393021,
+        "trained": 149502
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-reddit-20M-2",
+      "mix": "dolma1.7-no-reddit",
+      "size": "20M",
+      "offers": 12,
+      "rejections": 11,
+      "paid": {
+        "large": 55607,
+        "preserve": 55607,
+        "robust": 55607,
+        "small": 158251,
+        "trained": 55607
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 12,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-reddit-300M-14",
+      "mix": "dolma1.7-no-reddit",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 22,
+      "paid": {
+        "large": 264628,
+        "preserve": 264628,
+        "robust": 264628,
+        "small": 479771,
+        "trained": 264628
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-reddit-300M-15",
+      "mix": "dolma1.7-no-reddit",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 30,
+      "paid": {
+        "large": 199589,
+        "preserve": 194597,
+        "robust": 193509,
+        "small": 401831,
+        "trained": 187429
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 5,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-reddit-300M-2",
+      "mix": "dolma1.7-no-reddit",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 21,
+      "paid": {
+        "large": 284660,
+        "preserve": 282868,
+        "robust": 276276,
+        "small": 452534,
+        "trained": 276276
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-reddit-4M-2",
+      "mix": "dolma1.7-no-reddit",
+      "size": "4M",
+      "offers": 5,
+      "rejections": 0,
+      "paid": {
+        "large": 81515,
+        "preserve": 81515,
+        "robust": 81515,
+        "small": 81515,
+        "trained": 81515
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 5,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-reddit-530M-14",
+      "mix": "dolma1.7-no-reddit",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 13,
+      "paid": {
+        "large": 493517,
+        "preserve": 480973,
+        "robust": 441222,
+        "small": 463721,
+        "trained": 441222
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-reddit-530M-15",
+      "mix": "dolma1.7-no-reddit",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 26,
+      "paid": {
+        "large": 337165,
+        "preserve": 326413,
+        "robust": 293505,
+        "small": 457898,
+        "trained": 293505
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-reddit-530M-2",
+      "mix": "dolma1.7-no-reddit",
+      "size": "530M",
+      "offers": 46,
+      "rejections": 21,
+      "paid": {
+        "large": 518404,
+        "preserve": 496964,
+        "robust": 431665,
+        "small": 489230,
+        "trained": 431665
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 46,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-reddit-60M-2",
+      "mix": "dolma1.7-no-reddit",
+      "size": "60M",
+      "offers": 24,
+      "rejections": 16,
+      "paid": {
+        "large": 175978,
+        "preserve": 174186,
+        "robust": 168170,
+        "small": 271707,
+        "trained": 168170
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 3,
+        "trained": 0
+      },
+      "switches": 24,
+      "cohort": "fit"
+    },
+    {
+      "run": "dolma1.7-no-reddit-90M-2",
+      "mix": "dolma1.7-no-reddit",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 11,
+      "paid": {
+        "large": 222363,
+        "preserve": 218779,
+        "robust": 218395,
+        "small": 270183,
+        "trained": 213787
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 3,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-150M-14",
+      "mix": "falcon",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 23,
+      "paid": {
+        "large": 174965,
+        "preserve": 174965,
+        "robust": 174965,
+        "small": 395100,
+        "trained": 174965
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "falcon-150M-15",
+      "mix": "falcon",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 22,
+      "paid": {
+        "large": 193170,
+        "preserve": 191442,
+        "robust": 191122,
+        "small": 370937,
+        "trained": 188882
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "falcon-150M-2",
+      "mix": "falcon",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 15,
+      "paid": {
+        "large": 260259,
+        "preserve": 260259,
+        "robust": 260259,
+        "small": 380692,
+        "trained": 260259
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 3,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "falcon-20M-2",
+      "mix": "falcon",
+      "size": "20M",
+      "offers": 12,
+      "rejections": 11,
+      "paid": {
+        "large": 52924,
+        "preserve": 52924,
+        "robust": 52924,
+        "small": 156962,
+        "trained": 52924
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 12,
+      "cohort": "earlier"
+    },
+    {
+      "run": "falcon-300M-14",
+      "mix": "falcon",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 20,
+      "paid": {
+        "large": 292383,
+        "preserve": 292383,
+        "robust": 292383,
+        "small": 488657,
+        "trained": 292383
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "falcon-300M-15",
+      "mix": "falcon",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 19,
+      "paid": {
+        "large": 304426,
+        "preserve": 304426,
+        "robust": 304426,
+        "small": 480970,
+        "trained": 304426
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "falcon-300M-2",
+      "mix": "falcon",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 34,
+      "paid": {
+        "large": 140046,
+        "preserve": 140046,
+        "robust": 140046,
+        "small": 435018,
+        "trained": 140046
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "falcon-4M-2",
+      "mix": "falcon",
+      "size": "4M",
+      "offers": 5,
+      "rejections": 0,
+      "paid": {
+        "large": 81401,
+        "preserve": 81401,
+        "robust": 81401,
+        "small": 81401,
+        "trained": 81401
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 5,
+      "cohort": "earlier"
+    },
+    {
+      "run": "falcon-530M-14",
+      "mix": "falcon",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 24,
+      "paid": {
+        "large": 324528,
+        "preserve": 322736,
+        "robust": 316349,
+        "small": 538364,
+        "trained": 316349
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "earlier"
+    },
+    {
+      "run": "falcon-530M-15",
+      "mix": "falcon",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 15,
+      "paid": {
+        "large": 418467,
+        "preserve": 416739,
+        "robust": 416419,
+        "small": 549561,
+        "trained": 414307
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "earlier"
+    },
+    {
+      "run": "falcon-530M-2",
+      "mix": "falcon",
+      "size": "530M",
+      "offers": 46,
+      "rejections": 29,
+      "paid": {
+        "large": 343913,
+        "preserve": 342121,
+        "robust": 335593,
+        "small": 592899,
+        "trained": 335593
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 46,
+      "cohort": "earlier"
+    },
+    {
+      "run": "falcon-60M-2",
+      "mix": "falcon",
+      "size": "60M",
+      "offers": 24,
+      "rejections": 15,
+      "paid": {
+        "large": 178677,
+        "preserve": 178677,
+        "robust": 178677,
+        "small": 323266,
+        "trained": 178677
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 24,
+      "cohort": "earlier"
+    },
+    {
+      "run": "falcon-90M-2",
+      "mix": "falcon",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 4,
+      "paid": {
+        "large": 282793,
+        "preserve": 282793,
+        "robust": 282793,
+        "small": 321602,
+        "trained": 282793
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "earlier"
+    },
+    {
+      "run": "falcon-with-cc-150M-14",
+      "mix": "falcon-with-cc",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 11,
+      "paid": {
+        "large": 365299,
+        "preserve": 350963,
+        "robust": 342963,
+        "small": 338234,
+        "trained": 327539
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-150M-15",
+      "mix": "falcon-with-cc",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 8,
+      "paid": {
+        "large": 336119,
+        "preserve": 336119,
+        "robust": 336119,
+        "small": 409297,
+        "trained": 336119
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-150M-2",
+      "mix": "falcon-with-cc",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 3,
+      "paid": {
+        "large": 389036,
+        "preserve": 389036,
+        "robust": 389036,
+        "small": 415239,
+        "trained": 389036
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-20M-2",
+      "mix": "falcon-with-cc",
+      "size": "20M",
+      "offers": 12,
+      "rejections": 11,
+      "paid": {
+        "large": 55356,
+        "preserve": 55356,
+        "robust": 55356,
+        "small": 146263,
+        "trained": 55356
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 12,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-300M-14",
+      "mix": "falcon-with-cc",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 25,
+      "paid": {
+        "large": 244717,
+        "preserve": 242989,
+        "robust": 242669,
+        "small": 451346,
+        "trained": 240749
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-300M-15",
+      "mix": "falcon-with-cc",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 26,
+      "paid": {
+        "large": 232973,
+        "preserve": 231181,
+        "robust": 230925,
+        "small": 467042,
+        "trained": 228749
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-300M-2",
+      "mix": "falcon-with-cc",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 26,
+      "paid": {
+        "large": 238245,
+        "preserve": 234725,
+        "robust": 233957,
+        "small": 431910,
+        "trained": 229733
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 3,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-4M-2",
+      "mix": "falcon-with-cc",
+      "size": "4M",
+      "offers": 5,
+      "rejections": 0,
+      "paid": {
+        "large": 81546,
+        "preserve": 81546,
+        "robust": 81546,
+        "small": 81546,
+        "trained": 81546
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 5,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-530M-14",
+      "mix": "falcon-with-cc",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 32,
+      "paid": {
+        "large": 238090,
+        "preserve": 236298,
+        "robust": 230090,
+        "small": 524282,
+        "trained": 230090
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-530M-15",
+      "mix": "falcon-with-cc",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 25,
+      "paid": {
+        "large": 312588,
+        "preserve": 310796,
+        "robust": 310540,
+        "small": 533641,
+        "trained": 308364
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-530M-2",
+      "mix": "falcon-with-cc",
+      "size": "530M",
+      "offers": 46,
+      "rejections": 35,
+      "paid": {
+        "large": 264780,
+        "preserve": 264780,
+        "robust": 264780,
+        "small": 598297,
+        "trained": 264780
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 46,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-60M-2",
+      "mix": "falcon-with-cc",
+      "size": "60M",
+      "offers": 24,
+      "rejections": 19,
+      "paid": {
+        "large": 136698,
+        "preserve": 136698,
+        "robust": 136698,
+        "small": 317432,
+        "trained": 136698
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 24,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-90M-2",
+      "mix": "falcon-with-cc",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 14,
+      "paid": {
+        "large": 175991,
+        "preserve": 175991,
+        "robust": 175991,
+        "small": 309663,
+        "trained": 175991
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-top-20p-150M-14",
+      "mix": "falcon-with-cc-top-20p",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 9,
+      "paid": {
+        "large": 333460,
+        "preserve": 331668,
+        "robust": 331412,
+        "small": 387514,
+        "trained": 329300
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-top-20p-150M-15",
+      "mix": "falcon-with-cc-top-20p",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 14,
+      "paid": {
+        "large": 313151,
+        "preserve": 306047,
+        "robust": 280179,
+        "small": 334480,
+        "trained": 280179
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-top-20p-150M-2",
+      "mix": "falcon-with-cc-top-20p",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 25,
+      "paid": {
+        "large": 153651,
+        "preserve": 153651,
+        "robust": 153651,
+        "small": 391104,
+        "trained": 153651
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-top-20p-20M-2",
+      "mix": "falcon-with-cc-top-20p",
+      "size": "20M",
+      "offers": 11,
+      "rejections": 7,
+      "paid": {
+        "large": 98476,
+        "preserve": 96812,
+        "robust": 90489,
+        "small": 143609,
+        "trained": 90489
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 11,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-top-20p-300M-14",
+      "mix": "falcon-with-cc-top-20p",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 15,
+      "paid": {
+        "large": 344037,
+        "preserve": 344037,
+        "robust": 344037,
+        "small": 490801,
+        "trained": 344037
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-top-20p-300M-15",
+      "mix": "falcon-with-cc-top-20p",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 24,
+      "paid": {
+        "large": 247728,
+        "preserve": 247728,
+        "robust": 247728,
+        "small": 466786,
+        "trained": 247728
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-top-20p-300M-2",
+      "mix": "falcon-with-cc-top-20p",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 9,
+      "paid": {
+        "large": 449279,
+        "preserve": 440319,
+        "robust": 422553,
+        "small": 445351,
+        "trained": 418009
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-top-20p-4M-2",
+      "mix": "falcon-with-cc-top-20p",
+      "size": "4M",
+      "offers": 4,
+      "rejections": 0,
+      "paid": {
+        "large": 67916,
+        "preserve": 67916,
+        "robust": 67916,
+        "small": 67916,
+        "trained": 67916
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 4,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-top-20p-530M-14",
+      "mix": "falcon-with-cc-top-20p",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 10,
+      "paid": {
+        "large": 473311,
+        "preserve": 471519,
+        "robust": 465004,
+        "small": 548532,
+        "trained": 465004
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-top-20p-530M-15",
+      "mix": "falcon-with-cc-top-20p",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 23,
+      "paid": {
+        "large": 324316,
+        "preserve": 324316,
+        "robust": 324316,
+        "small": 550879,
+        "trained": 324316
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-top-20p-530M-2",
+      "mix": "falcon-with-cc-top-20p",
+      "size": "530M",
+      "offers": 46,
+      "rejections": 13,
+      "paid": {
+        "large": 498184,
+        "preserve": 498184,
+        "robust": 498184,
+        "small": 621592,
+        "trained": 498184
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 46,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-top-20p-60M-2",
+      "mix": "falcon-with-cc-top-20p",
+      "size": "60M",
+      "offers": 23,
+      "rejections": 11,
+      "paid": {
+        "large": 217316,
+        "preserve": 215524,
+        "robust": 209201,
+        "small": 278261,
+        "trained": 209201
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-top-20p-90M-2",
+      "mix": "falcon-with-cc-top-20p",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 8,
+      "paid": {
+        "large": 249891,
+        "preserve": 248163,
+        "robust": 242083,
+        "small": 280231,
+        "trained": 242083
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "fit"
+    },
+    {
+      "run": "falcon-with-cc-top-tulu-10p-150M-14",
+      "mix": "falcon-with-cc-top-tulu-10p",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 11,
+      "paid": {
+        "large": 324322,
+        "preserve": 320738,
+        "robust": 307708,
+        "small": 386354,
+        "trained": 307708
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "transfer"
+    },
+    {
+      "run": "falcon-with-cc-top-tulu-10p-150M-15",
+      "mix": "falcon-with-cc-top-tulu-10p",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 18,
+      "paid": {
+        "large": 232390,
+        "preserve": 232390,
+        "robust": 232390,
+        "small": 408545,
+        "trained": 232390
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "transfer"
+    },
+    {
+      "run": "falcon-with-cc-top-tulu-10p-150M-2",
+      "mix": "falcon-with-cc-top-tulu-10p",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 6,
+      "paid": {
+        "large": 366411,
+        "preserve": 364683,
+        "robust": 358347,
+        "small": 402482,
+        "trained": 358347
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "transfer"
+    },
+    {
+      "run": "falcon-with-cc-top-tulu-10p-20M-2",
+      "mix": "falcon-with-cc-top-tulu-10p",
+      "size": "20M",
+      "offers": 11,
+      "rejections": 10,
+      "paid": {
+        "large": 51836,
+        "preserve": 51836,
+        "robust": 51836,
+        "small": 145404,
+        "trained": 51836
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 11,
+      "cohort": "transfer"
+    },
+    {
+      "run": "falcon-with-cc-top-tulu-10p-300M-14",
+      "mix": "falcon-with-cc-top-tulu-10p",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 20,
+      "paid": {
+        "large": 288515,
+        "preserve": 288515,
+        "robust": 288515,
+        "small": 480784,
+        "trained": 288515
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "transfer"
+    },
+    {
+      "run": "falcon-with-cc-top-tulu-10p-300M-15",
+      "mix": "falcon-with-cc-top-tulu-10p",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 10,
+      "paid": {
+        "large": 396827,
+        "preserve": 396827,
+        "robust": 396827,
+        "small": 486557,
+        "trained": 396827
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "transfer"
+    },
+    {
+      "run": "falcon-with-cc-top-tulu-10p-300M-2",
+      "mix": "falcon-with-cc-top-tulu-10p",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 21,
+      "paid": {
+        "large": 276087,
+        "preserve": 276087,
+        "robust": 276087,
+        "small": 481471,
+        "trained": 276087
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "transfer"
+    },
+    {
+      "run": "falcon-with-cc-top-tulu-10p-4M-2",
+      "mix": "falcon-with-cc-top-tulu-10p",
+      "size": "4M",
+      "offers": 4,
+      "rejections": 1,
+      "paid": {
+        "large": 67162,
+        "preserve": 65370,
+        "robust": 59162,
+        "small": 54874,
+        "trained": 59162
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 4,
+      "cohort": "transfer"
+    },
+    {
+      "run": "falcon-with-cc-top-tulu-10p-530M-14",
+      "mix": "falcon-with-cc-top-tulu-10p",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 4,
+      "paid": {
+        "large": 526837,
+        "preserve": 526837,
+        "robust": 526837,
+        "small": 566057,
+        "trained": 526837
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "transfer"
+    },
+    {
+      "run": "falcon-with-cc-top-tulu-10p-530M-15",
+      "mix": "falcon-with-cc-top-tulu-10p",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 20,
+      "paid": {
+        "large": 367221,
+        "preserve": 365429,
+        "robust": 365109,
+        "small": 534217,
+        "trained": 362805
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "transfer"
+    },
+    {
+      "run": "falcon-with-cc-top-tulu-10p-530M-2",
+      "mix": "falcon-with-cc-top-tulu-10p",
+      "size": "530M",
+      "offers": 46,
+      "rejections": 10,
+      "paid": {
+        "large": 558138,
+        "preserve": 552716,
+        "robust": 539353,
+        "small": 594392,
+        "trained": 537113
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 46,
+      "cohort": "transfer"
+    },
+    {
+      "run": "falcon-with-cc-top-tulu-10p-60M-2",
+      "mix": "falcon-with-cc-top-tulu-10p",
+      "size": "60M",
+      "offers": 23,
+      "rejections": 20,
+      "paid": {
+        "large": 108396,
+        "preserve": 108396,
+        "robust": 108396,
+        "small": 281513,
+        "trained": 108396
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "transfer"
+    },
+    {
+      "run": "falcon-with-cc-top-tulu-10p-90M-2",
+      "mix": "falcon-with-cc-top-tulu-10p",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 7,
+      "paid": {
+        "large": 251595,
+        "preserve": 251595,
+        "robust": 251595,
+        "small": 318361,
+        "trained": 251595
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "transfer"
+    },
+    {
+      "run": "fineweb-edu-150M-14",
+      "mix": "fineweb-edu",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 21,
+      "paid": {
+        "large": 193872,
+        "preserve": 193872,
+        "robust": 193872,
+        "small": 398430,
+        "trained": 193872
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-edu-150M-15",
+      "mix": "fineweb-edu",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 12,
+      "paid": {
+        "large": 319731,
+        "preserve": 314309,
+        "robust": 302367,
+        "small": 372306,
+        "trained": 300063
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-edu-150M-2",
+      "mix": "fineweb-edu",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 26,
+      "paid": {
+        "large": 164323,
+        "preserve": 158947,
+        "robust": 158051,
+        "small": 329260,
+        "trained": 151395
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 4,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-edu-20M-2",
+      "mix": "fineweb-edu",
+      "size": "20M",
+      "offers": 11,
+      "rejections": 9,
+      "paid": {
+        "large": 66847,
+        "preserve": 66847,
+        "robust": 66847,
+        "small": 151662,
+        "trained": 66847
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 11,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-edu-300M-14",
+      "mix": "fineweb-edu",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 30,
+      "paid": {
+        "large": 181899,
+        "preserve": 180107,
+        "robust": 173592,
+        "small": 422919,
+        "trained": 173592
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-edu-300M-15",
+      "mix": "fineweb-edu",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 24,
+      "paid": {
+        "large": 259935,
+        "preserve": 256351,
+        "robust": 256007,
+        "small": 439575,
+        "trained": 251591
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-edu-300M-2",
+      "mix": "fineweb-edu",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 27,
+      "paid": {
+        "large": 222988,
+        "preserve": 221196,
+        "robust": 216320,
+        "small": 450936,
+        "trained": 217536
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-edu-4M-2",
+      "mix": "fineweb-edu",
+      "size": "4M",
+      "offers": 4,
+      "rejections": 2,
+      "paid": {
+        "large": 63870,
+        "preserve": 60286,
+        "robust": 53567,
+        "small": 45183,
+        "trained": 51455
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 4,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-edu-530M-14",
+      "mix": "fineweb-edu",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 17,
+      "paid": {
+        "large": 390316,
+        "preserve": 390316,
+        "robust": 390316,
+        "small": 550308,
+        "trained": 390316
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-edu-530M-15",
+      "mix": "fineweb-edu",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 20,
+      "paid": {
+        "large": 366924,
+        "preserve": 365132,
+        "robust": 358668,
+        "small": 541839,
+        "trained": 358668
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-edu-530M-2",
+      "mix": "fineweb-edu",
+      "size": "530M",
+      "offers": 46,
+      "rejections": 18,
+      "paid": {
+        "large": 446975,
+        "preserve": 446975,
+        "robust": 446975,
+        "small": 624825,
+        "trained": 446975
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 46,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-edu-60M-2",
+      "mix": "fineweb-edu",
+      "size": "60M",
+      "offers": 23,
+      "rejections": 16,
+      "paid": {
+        "large": 156310,
+        "preserve": 156310,
+        "robust": 156310,
+        "small": 311354,
+        "trained": 156310
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-edu-90M-2",
+      "mix": "fineweb-edu",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 7,
+      "paid": {
+        "large": 252311,
+        "preserve": 252311,
+        "robust": 252311,
+        "small": 311684,
+        "trained": 252311
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-pro-150M-14",
+      "mix": "fineweb-pro",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 3,
+      "paid": {
+        "large": 388827,
+        "preserve": 388827,
+        "robust": 388827,
+        "small": 418242,
+        "trained": 388827
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-pro-150M-15",
+      "mix": "fineweb-pro",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 25,
+      "paid": {
+        "large": 154152,
+        "preserve": 154152,
+        "robust": 154152,
+        "small": 393761,
+        "trained": 154152
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-pro-150M-2",
+      "mix": "fineweb-pro",
+      "size": "150M",
+      "offers": 30,
+      "rejections": 10,
+      "paid": {
+        "large": 315851,
+        "preserve": 315851,
+        "robust": 315851,
+        "small": 412517,
+        "trained": 315851
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 30,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-pro-20M-2",
+      "mix": "fineweb-pro",
+      "size": "20M",
+      "offers": 11,
+      "rejections": 9,
+      "paid": {
+        "large": 65088,
+        "preserve": 65088,
+        "robust": 65088,
+        "small": 129973,
+        "trained": 65088
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 11,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-pro-300M-14",
+      "mix": "fineweb-pro",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 27,
+      "paid": {
+        "large": 221516,
+        "preserve": 219724,
+        "robust": 219404,
+        "small": 459101,
+        "trained": 217164
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-pro-300M-15",
+      "mix": "fineweb-pro",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 14,
+      "paid": {
+        "large": 352416,
+        "preserve": 352416,
+        "robust": 352416,
+        "small": 491567,
+        "trained": 352416
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-pro-300M-2",
+      "mix": "fineweb-pro",
+      "size": "300M",
+      "offers": 36,
+      "rejections": 31,
+      "paid": {
+        "large": 171244,
+        "preserve": 171244,
+        "robust": 171244,
+        "small": 470565,
+        "trained": 171244
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 36,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-pro-4M-2",
+      "mix": "fineweb-pro",
+      "size": "4M",
+      "offers": 5,
+      "rejections": 0,
+      "paid": {
+        "large": 81400,
+        "preserve": 81400,
+        "robust": 81400,
+        "small": 81400,
+        "trained": 81400
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 5,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-pro-530M-14",
+      "mix": "fineweb-pro",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 23,
+      "paid": {
+        "large": 322999,
+        "preserve": 322999,
+        "robust": 322999,
+        "small": 546060,
+        "trained": 322999
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-pro-530M-15",
+      "mix": "fineweb-pro",
+      "size": "530M",
+      "offers": 41,
+      "rejections": 13,
+      "paid": {
+        "large": 442282,
+        "preserve": 440490,
+        "robust": 434039,
+        "small": 548167,
+        "trained": 434039
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 41,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-pro-530M-2",
+      "mix": "fineweb-pro",
+      "size": "530M",
+      "offers": 46,
+      "rejections": 25,
+      "paid": {
+        "large": 374035,
+        "preserve": 374035,
+        "robust": 374035,
+        "small": 597031,
+        "trained": 374035
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 2,
+        "trained": 0
+      },
+      "switches": 46,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-pro-60M-2",
+      "mix": "fineweb-pro",
+      "size": "60M",
+      "offers": 23,
+      "rejections": 15,
+      "paid": {
+        "large": 174522,
+        "preserve": 172730,
+        "robust": 166279,
+        "small": 293910,
+        "trained": 166279
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 0,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "earlier"
+    },
+    {
+      "run": "fineweb-pro-90M-2",
+      "mix": "fineweb-pro",
+      "size": "90M",
+      "offers": 23,
+      "rejections": 10,
+      "paid": {
+        "large": 219907,
+        "preserve": 219907,
+        "robust": 219907,
+        "small": 304004,
+        "trained": 219907
+      },
+      "changed": {
+        "large": 0,
+        "preserve": 0,
+        "robust": 0,
+        "small": 1,
+        "trained": 0
+      },
+      "switches": 23,
+      "cohort": "earlier"
+    }
+  ],
+  "accounting": {
+    "runs": 208,
+    "offers": 6164,
+    "promotions": 2814,
+    "rejections": 3350,
+    "paid": {
+      "large": 53190556,
+      "small": 77184692,
+      "robust": 51474690,
+      "preserve": 52662073,
+      "trained": 51272078
+    },
+    "changed": {
+      "large": 0,
+      "small": 282,
+      "robust": 24,
+      "preserve": 1,
+      "trained": 24
+    },
+    "delta": {
+      "large": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "small": [
+        6,
+        -15,
+        -258,
+        89,
+        63,
+        -1,
+        0,
+        116
+      ],
+      "robust": [
+        0,
+        -21,
+        0,
+        23,
+        1,
+        -1,
+        0,
+        -2
+      ],
+      "preserve": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "trained": [
+        0,
+        -21,
+        0,
+        23,
+        1,
+        -1,
+        0,
+        -2
+      ]
+    },
+    "prices": {
+      "large": [
+        53190556,
+        53190556,
+        0
+      ],
+      "preserve": [
+        52660230,
+        52665588,
+        1
+      ],
+      "robust": [
+        51013576,
+        51567313,
+        131
+      ],
+      "small": [
+        42382189,
+        81938654,
+        3279
+      ],
+      "trained": [
+        51013576,
+        51385063,
+        131
+      ]
+    },
+    "large_to_robust": {
+      "prefix": [
+        2
+      ],
+      "inside": 3023,
+      "beyond": 327,
+      "changed": 24,
+      "saved": 1715866,
+      "by_task": [
+        {
+          "rejections": 2,
+          "saved": 2688,
+          "changed": 0
+        },
+        {
+          "rejections": 28,
+          "saved": 12792,
+          "changed": 21
+        },
+        {
+          "rejections": 3023,
+          "saved": 0,
+          "changed": 0
+        },
+        {
+          "rejections": 125,
+          "saved": 905712,
+          "changed": 0
+        },
+        {
+          "rejections": 71,
+          "saved": 581496,
+          "changed": 0
+        },
+        {
+          "rejections": 1,
+          "saved": 4910,
+          "changed": 1
+        },
+        {
+          "rejections": 1,
+          "saved": -2880,
+          "changed": 0
+        },
+        {
+          "rejections": 99,
+          "saved": 211148,
+          "changed": 2
+        }
+      ]
+    },
+    "robust_to_trained": {
+      "prefix": [
+        2,
+        3,
+        4
+      ],
+      "inside": 3243,
+      "beyond": 107,
+      "changed": 0,
+      "saved": 202612,
+      "by_task": [
+        {
+          "rejections": 2,
+          "saved": 3776,
+          "changed": 0
+        },
+        {
+          "rejections": 7,
+          "saved": -8716,
+          "changed": 0
+        },
+        {
+          "rejections": 3023,
+          "saved": 0,
+          "changed": 0
+        },
+        {
+          "rejections": 148,
+          "saved": 0,
+          "changed": 0
+        },
+        {
+          "rejections": 72,
+          "saved": 0,
+          "changed": 0
+        },
+        {
+          "rejections": 0,
+          "saved": 0,
+          "changed": 0
+        },
+        {
+          "rejections": 1,
+          "saved": -2944,
+          "changed": 0
+        },
+        {
+          "rejections": 97,
+          "saved": 210496,
+          "changed": 0
+        }
+      ]
+    }
+  },
+  "retrospective": {
+    "separate": [
+      -371487,
+      553737
+    ],
+    "common": [
+      -38486,
+      270832
+    ],
+    "hindsight": {
+      "global": 51255522,
+      "size": 51127298,
+      "mixture": 51093992,
+      "cell": 50639646,
+      "run": 50440538,
+      "offer": 49510472
+    }
+  },
+  "headroom": {
+    "best": [
+      2,
+      4,
+      3,
+      7,
+      1,
+      0,
+      6,
+      5
+    ],
+    "best_paid": 51255522,
+    "ties": 1,
+    "compared": 40320,
+    "gross": 219168,
+    "net": -1544956,
+    "net_at_floor": -1453480
+  }
+}

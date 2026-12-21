@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight checkpoints, five exported states · Slice Audit</title>
+<style>
+:root{
+  --paper:#f6f7f3;--ink:#112b2a;--muted:#45625d;--rule:#cad7d1;--green:#006e58;
+  --rust:#963e1c;--peach:#fbe8da;--light:#e0eee8;--mint:#a7efcf;
+  --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1190px,92%);margin:auto}
+header,nav,.brand,footer,.line,.tools,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.line,footer{justify-content:space-between}
+header{padding:23px 0;border-bottom:1px solid var(--rule)}
+.brand{gap:10px;font-weight:700;letter-spacing:-.65px;font-size:21px}
+.brand small{font-weight:500;color:var(--muted);font-size:15px;letter-spacing:0;border-left:1px solid var(--rule);padding-left:13px;margin-left:3px}
+nav{gap:20px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--rust)}
+nav,footer{font-size:14px;font-weight:600}
+section,footer{padding:40px 0;border-top:1px solid var(--rule)}
+h1,h2,h3,p{margin:0}
+p+p{margin-top:12px}
+h1,h2{font:normal clamp(35px,4.1vw,54px)/1.04 var(--serif);letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(45px,5.4vw,71px);margin:16px 0 22px}
+em{color:var(--green)}
+h3{font-size:21px;letter-spacing:-.03em;line-height:1.24}
+.kicker{font:600 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+.hero,.split,.choices,.end{display:grid;gap:clamp(16px,3vw,42px);grid-template-columns:1fr 1fr}
+.hero{align-items:center;border:0;padding:50px 0}
+.split{align-items:start;grid-template-columns:1.07fr 1fr;gap:17px;margin-top:22px}
+.choices{grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.end{background:none}
+.end h2{margin-bottom:18px}
+.lede{font-size:clamp(17px,1.55vw,20px);max-width:52ch}
+.subtle,small{color:var(--muted);font-size:14px}
+.panel{border:1px solid var(--rule);border-radius:15px;padding:clamp(17px,2.2vw,28px);background:white}
+.dark{background:var(--ink);color:white;border-color:var(--ink)}
+.dark .kicker,.dark strong,.dark a{color:var(--mint)}
+.dark .subtle,.dark small{color:#c7ddd6}
+.explain{margin-top:15px;max-width:86ch}
+select,button{font:600 14px/1.35 "Segoe UI",Arial,sans-serif;color:var(--ink);border:1px solid #a9bdb4;border-radius:7px;padding:9px 12px;background:white;cursor:pointer}
+select{width:100%;font-size:16px;min-height:42px}
+button:hover:enabled{background:var(--light)}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--green);border-color:var(--green);color:white}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #df7622;outline-offset:3px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.tools{gap:7px;margin:18px 0}
+.tools button{flex-grow:0}
+.dark button{border-color:#72928b;background:transparent;color:white}
+.dark button:hover:enabled,.dark button[aria-pressed=true]{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.bits{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin:7px 0 15px;font:500 clamp(13px,1.6vw,20px)/1 var(--mono);text-align:center}
+.bits span{padding:10px 0;background:#365651;color:white;border-radius:4px}
+.bits span:first-child,.bits .marked{background:var(--mint);color:var(--ink);font-weight:bold}
+.bits .exp{background:#536c72}
+.bits.bytes{grid-template-columns:1fr 1fr}
+.bits.bytes span:first-child{background:#365651;color:white;font-weight:normal}
+.bits.numeric{grid-template-columns:1fr}
+.bits.numeric span:first-child{background:#365651;color:white}
+.line code{font-size:15px;color:var(--mint)}
+.desc{border-top:1px solid #516d66;margin-top:15px;padding-top:15px}
+code{font:14px/1.56 var(--mono);overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{text-align:right;padding:6px 3px}
+#ledger th:first-child{text-align:left;width:18%}
+#ledger thead th{font-size:14px;padding-bottom:12px}
+#ledger td{font:14px/1.4 var(--mono);overflow-wrap:anywhere}
+#ledger tr+tr{border-top:1px solid #dee6e1}
+#ledger td.duplicate{background:var(--peach);color:var(--rust);font-weight:600}
+#ledger tbody tr{cursor:pointer}
+#ledger tbody tr:hover{background:var(--light)}
+#ledger tbody tr.current{box-shadow:inset 0 -2px var(--green)}
+#ledger button{padding:6px 8px}
+#ledger .key{font:normal 27px/1 var(--serif);display:block}
+#ledgerHint{margin-top:14px}
+.digest{display:block;padding:10px;background:var(--paper);border-radius:6px;font-size:13px;margin:4px 0 12px}
+.panel h3+p,h3+label{margin-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--green)}
+details{margin-top:15px}
+summary+*{margin-top:14px}
+#annotation{margin:14px 0}
+.callout{border-left:3px solid var(--green);padding:2px 0 2px 14px;margin:17px 0}
+#grid{border-collapse:separate;border-spacing:3px}
+#grid td,#grid th{padding:0;text-align:center;font-size:13px}
+#grid th{height:34px;color:var(--muted)}
+#grid button{font:500 14px/1 var(--mono);width:100%;padding:12px 0;border:1px solid transparent;border-radius:4px}
+#grid button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:0}
+#grid button:focus-visible{outline:3px solid #df7622;z-index:2;position:relative}
+#grid button:hover{box-shadow:inset 0 0 0 2px var(--green)}
+#grid button.none,.none{background:#edf1ef;color:#45625d}
+#grid button.partial,.partial{background:var(--peach);color:var(--rust)}
+#grid button.complete,.complete{background:var(--green);color:white}
+.legend{font-size:13px;gap:6px;margin-top:13px}
+.legend span{padding:4px 8px;border-radius:4px}
+#tensorKey{display:block;color:var(--green);margin:12px 0 5px}
+#tensorNote{margin-bottom:16px}
+#score{font:normal clamp(33px,3.7vw,50px)/1 var(--serif);letter-spacing:-.035em;color:var(--green)}
+#gridLabel{margin-bottom:6px}
+#compareText{margin:13px 0}
+#commands{border-top:1px solid var(--rule);padding-top:16px;margin-top:14px}
+#commands code{display:block;font-size:13px;margin:8px 0}
+@media(max-width:920px){
+  .hero,.split,.end{grid-template-columns:1fr}
+  .hero{padding:32px 0}
+  h1{max-width:18ch}
+  .lede{max-width:none}
+  section,footer{padding:28px 0}
+  .brand small{display:none}
+  #grid button{font-size:15px}
+}
+@media(max-width:520px){
+  nav{gap:12px}
+  .tools button{padding:8px;font-size:13px}
+  .tools{gap:5px}
+  .panel{padding:15px}
+  #ledger th:first-child{width:19%}
+  #ledger td{font-size:11px}
+  #ledger button{font-size:13px;padding:7px 3px}
+  #ledger thead th{font-size:12px}
+  #grid{border-spacing:2px}
+  #grid button,#grid th{font-size:11px;letter-spacing:-.04em}
+  .matrix{padding:12px 7px}
+  .matrix .subtle{margin-left:5px}
+  .bits{gap:2px}
+  .line{gap:5px}
+  .legend{font-size:12px}
+  .legend span{padding:4px 5px}
+  .line code{font-size:13px}
+  .choices{gap:8px}
+  select{padding:8px 4px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="8" fill="#112b2a"/><path d="M7 10h18M7 16h13M7 22h8" stroke="white" stroke-width="2.2"/><circle cx="24" cy="22" r="3" fill="#a7efcf"/>
+  </svg> Slice Audit <small>Checkpoint identity</small></div>
+  <nav aria-label="Contents"><a href="#count">Count states</a><a href="#compare">Inspect tensors</a><a href="docs/IDENTITY.md">Source audit ↗</a></nav>
+</header>
+<main>
+  <noscript>Enable JavaScript to inspect the records or <a href="docs/IDENTITY.md">read the source audit</a>.</noscript>
+  <section class="hero">
+    <div>
+      <div class="kicker">Pythia-2.8B / Eight pinned revisions</div>
+      <h1>Eight checkpoints.<br><em>Five exported states.</em></h1>
+      <p class="lede">The 100k, 120k and 140k exports are the same file. Their learned weights match 143k numerically. A single sign bit keeps their tensor hashes from matching it exactly.</p>
+      <p class="subtle" id="scope"></p>
+    </div>
+    <div class="panel dark">
+      <div class="kicker">Layer 8 · Input layer norm bias · Index 201</div>
+      <h3>One bit separates two zeros</h3>
+      <div class="tools" id="format" role="group" aria-label="FP16 display">
+        <button type="button" data-view="bits" aria-pressed="true">FP16 bits</button>
+        <button type="button" data-view="bytes" aria-pressed="false">File bytes</button>
+        <button type="button" data-view="numeric" aria-pressed="false">Values</button>
+      </div>
+      <div id="words"></div>
+      <p id="bitNote" class="subtle" aria-live="polite"></p>
+      <p class="desc subtle">The archived byte comparison used 100k for all three identical files. Across 2,560 values this was the sole difference in this tensor. <a href="#ranges">See the byte ranges</a>.</p>
+    </div>
+  </section>
+  <section id="count">
+    <div class="kicker">01 / What counts as a checkpoint?</div>
+    <h2>Change the comparison</h2>
+    <p class="explain">A file checksum tells you whether the download matches its record. Each of these downloads passed. Switch how states are counted to see where three labels collapse together and where 143k joins them.</p>
+    <div class="tools" id="modes" role="group" aria-label="Compare representations">
+      <button type="button" data-mode="revision">Revision IDs</button>
+      <button type="button" data-mode="file">File digests</button>
+      <button type="button" data-mode="export">Learned bytes</button>
+      <button type="button" data-mode="value">Numerical values</button>
+    </div>
+    <div class="split">
+      <div class="panel">
+        <table id="ledger" aria-label="Original and published export identities by step">
+          <thead><tr><th>Step</th><th><span class="key" id="originalCount"></span>Originals</th><th><span class="key" id="exportCount"></span>Exports</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="subtle" id="ledgerHint"></p>
+      </div>
+      <div class="panel">
+        <div class="kicker" id="stepTitle"></div>
+        <h3 id="finding" aria-live="polite"></h3>
+        <p id="annotation"></p>
+        <p class="subtle" id="leftLabel"></p>
+        <code class="digest" id="originalValue"></code>
+        <p class="subtle" id="rightLabel"></p>
+        <code class="digest" id="exportValue"></code>
+        <p class="callout" id="stepNote"></p>
+        <a href="#compare" id="inspectLink">Inspect this export ↓</a>
+      </div>
+    </div>
+  </section>
+  <section id="compare">
+    <div class="kicker">02 / Tensor by tensor</div>
+    <h2>Which original matches this export?</h2>
+    <p class="explain">Each cell counts identical digests at corresponding learned tensors. The 388 include biases and both untied embeddings. Regenerated attention and rotary buffers are separate. Choose a cell or use the two selectors.</p>
+    <div class="split">
+      <div class="panel matrix">
+        <p class="subtle" id="gridLabel">Rows are exports. Columns are originals. Steps in thousands.</p>
+        <table id="grid" aria-labelledby="gridLabel"></table>
+        <div class="legend"><span class="none">0 equal</span><span class="partial">387 equal</span><span class="complete">388 equal</span></div>
+        <p class="subtle explain">Zero matching tensor hashes means every tensor differs somewhere. Individual scalar values within each tensor may still match.</p>
+      </div>
+      <div class="panel">
+        <div class="choices">
+          <div><label for="export">Export</label><select id="export"></select></div>
+          <div><label for="original">Original</label><select id="original"></select></div>
+        </div>
+        <div class="tools">
+          <button id="same" type="button">Same step</button>
+          <button id="final" type="button">143k original</button>
+          <button id="reset" type="button">100k vs 143k</button>
+        </div>
+        <div id="score" aria-live="polite"></div>
+        <p id="compareText"></p>
+        <label for="tensor">Choose a learned tensor</label>
+        <select id="tensor"></select>
+        <div class="tools">
+          <button id="bias" type="button">Layer 8 bias</button>
+          <button id="nextDiff" type="button">Next mismatch →</button>
+        </div>
+        <code id="tensorKey"></code>
+        <p class="subtle" id="tensorNote"></p>
+        <div id="tensorProof">
+          <a class="subtle" id="leftRecord"></a>
+          <code class="digest" id="tensorLeft"></code>
+          <a class="subtle" id="rightRecord"></a>
+          <code class="digest" id="tensorRight"></code>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="ranges">
+    <div class="kicker">03 / Two positions in the same bias</div>
+    <h2>Two positions explain the count</h2>
+    <div class="split">
+      <div class="panel">
+        <h3>Index 0 separates the originals</h3>
+        <p>Each original has a different number in the very first slot. A single unequal value suffices to prove two numerical states differ. The corrected study uses all eight originals.</p>
+        <p class="subtle">The <a href="results/identity/witness.json">recorded words</a> came from eight 5,120-byte tensor reads. Each tensor matched its archived SHA-256. The first slot also distinguishes the five groups among exports.</p>
+        <details><summary>Inspect all eight original words</summary><div id="witness"></div></details>
+      </div>
+      <div class="panel">
+        <h3>Index 201 explains the sixth digest</h3>
+        <p>Between the duplicate exports and 143k, 387 tensor hashes match. For the last tensor, comparing every little-endian word shows only the sign of zero changed.</p>
+        <p id="byteRanges" class="subtle"></p>
+        <p class="subtle">Both indexes are zero-based. The recorded comparison covers learned weights. It cannot prove training history or identical computation on every input.</p>
+      </div>
+    </div>
+  </section>
+  <section class="end">
+    <div>
+      <div class="kicker">04 / Correction</div>
+      <h2>What changed in the study?</h2>
+      <p id="discard"></p>
+      <p>We withdrew both runs as evidence about their labeled steps. We also rejected the 140k export, kept the same eight revision IDs and switched to the original weights from each pinned commit.</p>
+      <p class="subtle">The duplicate issue had already been reported. The <a href="docs/IDENTITY.md">source audit</a> links those reports. See the <a href="docs/ARC.md">corrected ARC study</a>. The <a href="chains.html">DataDecide experiment</a> uses separate archives.</p>
+    </div>
+    <div class="panel">
+      <h3>What can I verify offline?</h3>
+      <p>The explorer embeds the recorded digests and word comparisons. It ships no model weights. The offline verifier checks the locks, recalculates the comparison matrix and checks the discarded answer files.</p>
+      <div id="commands">
+        <code>python -I -S verify_weights.py</code>
+        <p class="subtle">The following optional commands reread the disputed tensor from the pinned publisher files. They require a network connection.</p>
+        <code>python -I -S scripts/signed_zero.py --online</code>
+        <code>python -I -S scripts/numeric_witness.py --online</code>
+      </div>
+      <details><summary>Discarded answer archive digest</summary><code class="digest" id="answers"></code></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Slice Audit · Offline identity records</span>
+  <nav aria-label="Related evidence"><a href="docs/artifacts.json">File lock</a><a href="docs/corrected.json">Corrected lock</a><a href="docs/WEIGHTS.md">Amendment</a><a href="docs/IDENTITY.md">Source audit</a><a href="chains.html">Chains</a></nav>
+</footer>
+<script type="application/json" id="identity">__IDENTITY__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const D=JSON.parse(el("identity").textContent),steps=D.steps,n=D.names.length;
+const last=steps.length-1;
+const label=i=>steps[i].step/1000+"k";
+const stale=i=>D.stale.includes(steps[i].step);
+const fmt=x=>x.toLocaleString("en-US");
+const clip=x=>x.slice(0,10)+"…";
+const original=el("original"),published=el("export"),tensor=el("tensor");
+let mode="value";
+el("scope").textContent=`${fmt(D.parameters)} learned FP16 values per checkpoint. The original weights at each of the eight commits are numerically distinct.`;
+el("answers").textContent=D.discarded;
+el("discard").textContent=`The initial 100k and 120k ARC evaluations gave the same answers and margins on all ${fmt(D.examples)} questions. That was the clue that prompted a cross-check of the weights.`;
+function display(view){
+  for(const button of el("format").children) button.setAttribute("aria-pressed",String(button.dataset.view===view));
+  el("words").innerHTML=D.scalar.words.map(({step,word,value})=>{
+    const bits=parseInt(word,16).toString(2).padStart(16,"0");
+    const symbols=view==="bits"?[...bits]:view==="bytes"?[word.slice(2),word.slice(0,2)]:[value.replace("-","−")];
+    const marks=symbols.map((v,i)=>{
+      const cls=view==="bits"&&i>0&&i<=5?"exp":view==="bytes"&&i===1?"marked":"";
+      return `<span class="${cls}">${v}</span>`;
+    }).join("");
+    return `<div class="line"><b>${step/1000}k export</b><code>0x${word}</code></div>
+      <div class="bits ${view}" role="img" aria-label="${symbols.join(" ")}">${marks}</div>`;
+  }).join("");
+  el("bitNote").textContent={
+    bits:"The first bit carries the sign. The next five encode the exponent and the final ten encode the fraction. All fifteen magnitude bits are zero.",
+    bytes:"Little-endian storage writes the low byte first. At byte 403 inside the tensor, the high byte changes from 00 to 80 in hexadecimal.",
+    numeric:"Positive zero and negative zero compare equal numerically. Their binary encodings differ, so their payload digests differ too."
+  }[view];
+}
+for(const button of el("format").children) button.onclick=()=>display(button.dataset.view);
+display("bits");
+const ranges=D.scalar.words.map(r=>`${r.step/1000}k · ${fmt(r.start)}–${fmt(r.end)}`);
+el("byteRanges").innerHTML=`Inclusive byte ranges in the publisher exports<br>${ranges.join("<br>")}<br>Each read covered the entire 5,120-byte tensor.`;
+el("witness").innerHTML=D.witness.map((w,i)=>`<code>${label(i)} · 0x${w.bits} · ${w.value}</code>`).join("<br>");
+
+function values(i){
+  const item=steps[i];
+  const a=D.witness[i],b=D.witness[stale(i)?last:i];
+  if(mode==="value") return [a.value,b.value];
+  if(mode==="revision") return [item.revision,item.revision];
+  if(mode==="file") return [item.source,item.file];
+  return [item.original,item.export];
+}
+function record(i){
+  const [left,right]=values(i);
+  const exp=+published.value;
+  const selected=i===exp;
+  const repeated=steps.some((_,j)=>j!==i&&values(j)[1]===right);
+  const short=x=>mode==="value"?x.toPrecision(6):clip(x);
+  return `<tr class="${selected?"current":""}" data-index="${i}">
+    <th scope="row"><button type="button" aria-pressed="${selected}" aria-label="Inspect step ${label(i)}">${label(i)}</button></th>
+    <td>${short(left)}</td><td class="${repeated?"duplicate":""}">${short(right)}</td></tr>`;
+}
+function ledger(){
+  const i=+published.value, old=stale(i);
+  const full=steps.map((_,j)=>values(j)),[a,b]=full[i];
+  const leftCount=new Set(full.map(pair=>pair[0])).size,rightCount=new Set(full.map(pair=>pair[1])).size;
+  el("originalCount").textContent=leftCount;
+  el("exportCount").textContent=rightCount;
+  const previous=el("rows").contains(document.activeElement);
+  el("rows").innerHTML=steps.map((_,j)=>record(j)).join("");
+  for(const tr of el("rows").children){
+    tr.onclick=()=>{published.value=tr.dataset.index;compare()};
+  }
+  if(previous) el("rows").querySelector("button[aria-pressed=true]").focus({preventScroll:true});
+  const captions={
+    revision:["Revision IDs","Each original and its export belong to the same commit. Different commits can still publish the same file.","Original revision","Export revision"],
+    file:["Distinct files","The three duplicate exports have the same file digest. The original .bin and the export .safetensors use different containers. Compare within each column.","Original file SHA-256","Export file SHA-256"],
+    export:["Learned byte identities","Hash corresponding learned tensors with their names, FP16 type and shapes. Container differences disappear. The sign of zero still counts.","Original learned SHA-256","Export learned SHA-256"],
+    value:["Numerical states","The first bias value distinguishes all eight originals. Five of those originals match their exports exactly. The three others share 143k’s numerical weights after the sign-bit check.","Original bias at index 0","Export bias at index 0"]
+  };
+  const [name,desc,left,right]=captions[mode];
+  el("finding").textContent=`${name} · ${leftCount} originals, ${rightCount} exports`;
+  el("annotation").textContent=desc;
+  el("stepTitle").textContent=`Selected revision / ${label(i)}`;
+  el("leftLabel").textContent=left;el("rightLabel").textContent=right;
+  el("originalValue").textContent=mode==="value"?`0x${D.witness[i].bits} · ${a}`:a;
+  el("exportValue").textContent=mode==="value"?`0x${D.witness[old?last:i].bits} · ${b}`:b;
+  el("ledgerHint").textContent=(mode==="value"?"Bias at index 0, rounded for display.":mode==="revision"?"Showing the first ten characters of each commit ID.":"Showing the first ten characters of each SHA-256.")+
+    (rightCount<steps.length?" Shading marks repeated exports.":"")+" Select a step for the full record.";
+  el("stepNote").textContent=old?
+    `${label(i)} has no exact learned tensor matches with its own original. Its export shares the 143k value at index 0. All 388 tensors are accounted for below.`:
+    `All 388 learned tensor hashes agree between this export and its own original.${i===last?" Three earlier exports also match this model numerically.":""}`;
+  el("inspectLink").textContent=`Inspect the ${label(i)} export ↓`;
+  for(const button of el("modes").children) button.setAttribute("aria-pressed",String(button.dataset.mode===mode));
+}
+for(const button of el("modes").children) button.onclick=()=>{mode=button.dataset.mode;ledger()};
+steps.forEach((s,i)=>{
+  published.add(new Option(label(i),i));
+  original.add(new Option(label(i),i));
+});
+D.names.forEach((s,i)=>tensor.add(new Option(s.replace("gpt_neox.layers.","L").replace("gpt_neox.",""),i)));
+const differences=steps.map(row=>steps.map(col=>{
+  const left=D.states[row.export],right=D.states[col.original];
+  return D.names.flatMap((_,k)=>left[k]===right[k]?[]:[k]);
+}));
+function grid(){
+  const headers=steps.map((s,i)=>`<th scope="col">${s.step/1000}</th>`);
+  const body=differences.map((row,i)=>{
+    const cells=row.map((different,j)=>{
+      const count=n-different.length,cls=count===n?"complete":count===0?"none":"partial";
+      return `<td><button type="button" class="${cls}" data-row="${i}" data-col="${j}"
+        aria-label="${label(i)} export versus ${label(j)} original, ${count} exact matches">${count}</button></td>`;
+    });
+    return `<tr><th scope="row">${steps[i].step/1000}</th>${cells.join("")}</tr>`;
+  });
+  el("grid").innerHTML=`<thead><tr><th scope="col">k</th>${headers.join("")}</tr></thead><tbody>${body.join("")}</tbody>`;
+  for(const button of el("grid").querySelectorAll("button")){
+    button.onclick=()=>{published.value=button.dataset.row;original.value=button.dataset.col;compare()};
+  }
+}
+function detail(){
+  const i=+published.value,j=+original.value,k=+tensor.value;
+  const left=D.states[steps[i].export][k],right=D.states[steps[j].original][k],shape=D.shapes[k];
+  el("tensorKey").textContent=D.names[k];
+  const note=left===right?"Equal hashes.":stale(i)&&j===last&&k===D.focus?"Different hashes. Index 201 flips only the sign of zero.":"Different hashes. The digest alone does not count differing values.";
+  el("tensorNote").textContent=`FP16 · ${shape.map(fmt).join(" × ")} · ${fmt(2*shape.reduce((a,b)=>a*b,1))} bytes. ${note}`;
+  el("tensorLeft").textContent=left;el("tensorRight").textContent=right;
+  el("leftRecord").textContent=`${label(i)} export SHA-256 ↗`;
+  el("rightRecord").textContent=`${label(j)} original SHA-256 ↗`;
+  el("leftRecord").href=`results/identity/step${steps[i].step}.json`;
+  el("rightRecord").href=`results/identity/step${steps[j].step}.json`;
+  const diff=differences[i][j];
+  el("nextDiff").disabled=!diff.length||(diff.length===1&&diff[0]===k);
+}
+function compare(){
+  const i=+published.value,j=+original.value,diff=differences[i][j];
+  for(const button of el("grid").querySelectorAll("button")){
+    button.setAttribute("aria-pressed",String(+button.dataset.row===i&&+button.dataset.col===j));
+  }
+  el("score").textContent=`${n-diff.length} / ${n} exact matches`;
+  el("compareText").textContent=!diff.length?"Every learned tensor has the same digest.":
+    diff.length===1?"Only the layer 8 input layer norm bias differs in bytes. Its numerical values agree.":
+    "Every learned tensor differs in bytes. The bias at index 0 also proves a numerical difference.";
+  if(diff.length===1) tensor.value=diff[0];
+  ledger();detail();
+}
+el("same").onclick=()=>{original.value=published.value;compare()};
+el("final").onclick=()=>{original.value=last;compare()};
+el("reset").onclick=()=>{published.value=0;original.value=last;tensor.value=D.focus;compare()};
+el("bias").onclick=()=>{tensor.value=D.focus;detail()};
+el("nextDiff").onclick=()=>{
+  const diff=differences[+published.value][+original.value];
+  tensor.value=diff.find(k=>k>+tensor.value)??diff[0];detail();
+};
+published.onchange=original.onchange=compare;
+tensor.onchange=detail;
+grid();
+el("reset").click();
+</script>
+</body>
+</html>

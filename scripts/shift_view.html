@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The price of proof · Slice Audit</title>
+<style>
+:root{--paper:#f5f6f2;--sheet:#fffefa;--ink:#112d2d;--sub:#46605e;--line:#cad8d2;--foam:#e3f3ea;--green:#006550;--mint:#abf0cc;--hot:#963911;--rust:#b5491e;--clay:#ffe9da;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+body{font:16px/1.45 "Segoe UI",Arial,sans-serif;background:var(--paper);color:var(--ink);margin:0;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1180px,92%);margin:auto}
+header,footer,.row,nav,.brand,.slots,.tone,.tabs,.tools,.unit,.visits{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:23px 0}
+nav,footer{font-size:14px;gap:18px;font-weight:600}
+.brand{font-weight:700;font-size:21px;letter-spacing:-.6px}
+.brand span{font-size:14px;font-weight:500;letter-spacing:0;padding-left:12px;border-left:1px solid var(--line)}
+section,footer{border-top:1px solid var(--line)}
+section{padding:31px 0}
+a,.good{color:var(--green)}
+a{text-underline-offset:4px}
+a:hover,.bad{color:var(--hot)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.045em}
+h1{font-size:clamp(43px,5.6vw,75px);margin:10px 0 17px}
+h1 em,h2 em{color:var(--green)}
+h2{font-size:clamp(32px,3.1vw,46px);margin:5px 0 12px}
+h3{font-size:28px;line-height:1.12}
+.cap,label,.pill{font:700 12px/1.45 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--green)}
+.intro,.panel,.ledger,.summary,.facts,.balance,.explain{display:grid;gap:22px}
+.intro{grid-template-columns:1fr minmax(250px,29%);gap:38px;align-items:center}
+.intro p{max-width:70ch;font-size:18px}
+.readout{border-left:3px solid var(--green);padding:4px 0 4px 19px}
+.readout strong,.value{display:block;font:normal 37px/1.16 var(--serif);letter-spacing:-.035em;margin:3px 0 7px}
+.readout p,.note,.tone,.helper,details{font-size:14px;color:var(--sub);line-height:1.48}
+.panel{margin-top:11px;grid-template-columns:minmax(0,1.7fr) minmax(310px,1fr);align-items:start}
+#detail,.tile,.balance{background:var(--sheet);border:1px solid var(--line);border-radius:13px;padding:20px}
+#detail{position:sticky;top:12px}
+#detail h3{overflow-wrap:anywhere;margin:7px 0}
+#detail .value{font-size:32px}
+.summary{grid-template-columns:repeat(4,1fr);gap:0;border-block:1px solid var(--line);margin-top:18px}
+.summary div{padding:13px 12px;border-left:1px solid var(--line)}
+.summary div:first-child{padding-left:0;border:0}
+.summary b{display:block;font-size:24px;letter-spacing:-.035em}
+.summary small{font-size:13px;color:var(--sub)}
+label{display:block}
+button,select{font:600 14px/1.3 "Segoe UI",Arial,sans-serif;letter-spacing:0;border:1px solid #afc5bb;background:var(--sheet);color:var(--ink);border-radius:7px;padding:9px 12px;cursor:pointer;max-width:100%;text-transform:none}
+label select{margin:4px 0 0;display:block;font-size:15px}
+button:hover,select:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+:focus-visible{outline:3px solid #6545ad;outline-offset:3px}
+.tools{align-items:end;gap:14px}
+.tone{margin-top:12px}
+.tone span{display:inline-flex;gap:6px;align-items:center}
+.tone i{width:12px;height:12px;border-radius:2px}
+button.plain{padding:2px 0 3px;color:var(--green);border:0;background:transparent;text-decoration:underline;text-underline-offset:4px}
+.tabs{gap:7px}
+table{border-collapse:separate;width:100%;border-spacing:3px 4px;table-layout:fixed}
+td,th{font-size:14px;text-align:right;padding:0}
+th{text-align:center;color:var(--sub);font:700 12px/1.4 var(--mono)}
+th:first-child{text-align:left;width:29%;overflow-wrap:anywhere;font:600 13px/1.25 "Segoe UI",Arial,sans-serif;color:var(--ink);padding-right:6px}
+thead th{padding:6px 0}
+td button{display:block;border:none;border-radius:5px;font-size:clamp(11px,1vw,14px);line-height:1.3;width:100%;padding:9px 0;min-height:35px}
+td button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3px white}
+td button:hover{box-shadow:inset 0 0 0 2px var(--green)}
+td button:focus-visible{position:relative;z-index:1}
+tfoot button{font-weight:700}
+tfoot th{color:var(--green)}
+#detail hr{border:none;border-top:1px solid var(--line);margin:15px 0}
+.item{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px;margin:9px 0;font-size:14px}
+.item b,.ledger b{font-family:var(--mono);font-size:13px}
+.item .tag{font:700 12px/1 var(--mono);color:var(--green)}
+.track{width:100%;height:9px;border-radius:2px;background:#e6ebe6;overflow:hidden}
+.fill{height:100%;background:var(--green)}
+.fill.negative{background:var(--rust)}
+#traces{margin-top:10px}
+.ledger{grid-template-columns:1fr 1fr;gap:30px;margin-top:12px}
+.ledger p{margin:6px 0}
+.ledger .pill{padding:3px 7px;border-radius:4px;background:var(--foam)}
+.ledger .block{color:var(--hot);background:var(--clay)}
+.paid-list{padding:10px 0 4px}
+.paid-list .item{grid-template-columns:minmax(115px,31%) 1fr 48px 17px;gap:8px}
+.paid-list .item b{text-align:right}
+.dim{color:#5c706f}
+.helper{margin-top:9px}
+select#offer{min-width:160px}
+.balance{grid-template-columns:1.05fr 1fr;padding:24px;gap:36px;margin-top:18px}
+.balance .line{border-bottom:1px solid var(--line);padding:11px 0}
+.money{font:600 17px/1.3 var(--mono)}
+#net{font:400 38px/1.18 var(--serif);letter-spacing:-.03em}
+.explain{grid-template-columns:1.1fr 1fr 1fr;gap:30px;font-size:15px}
+.explain h3{margin:0 0 10px;font-size:25px}
+details{padding-top:11px}
+summary{font-weight:600;cursor:pointer;color:var(--green)}
+button:disabled{cursor:default;opacity:.5}
+.compact{display:none}
+[hidden]{display:none!important}
+#limitsPlot{margin:23px 0}
+#limitsPlot .item{grid-template-columns:175px 1fr 103px;line-height:1.35}
+#limitsPlot .track{position:relative;height:21px;background:#e3eae5}
+#limitsPlot .fill{height:13px;margin-block:4px}
+#limitsPlot .mark{position:absolute;top:0;bottom:0;width:3px;background:#9c3a17;border-inline:1px solid white;box-sizing:content-box}
+#limitsPlot b{text-align:right}
+@media(max-width:620px){#limitsPlot .item{grid-template-columns:minmax(0,1fr) 90px;margin:12px 0;gap:3px}#limitsPlot .track{grid-column:1/3;grid-row:2}}
+@media(max-width:1010px){
+ .panel{grid-template-columns:1fr}
+ #detail{position:static}
+ td button{font-size:14px}
+ .explain{gap:18px}
+}
+@media(max-width:780px){
+ .intro,.explain,.balance,.ledger{grid-template-columns:1fr;gap:20px}
+ .intro p{font-size:16px}
+ .summary{grid-template-columns:repeat(2,1fr)}
+ .summary div:nth-child(3){padding-left:0;border-left:none}
+ .summary div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .summary b{font-size:21px}
+ section{padding:23px 0}
+ header,footer{padding:17px 0}
+ nav{gap:11px}
+ #detail,.tile,.balance{padding:15px}
+ .explain{gap:24px}
+ .panel{gap:10px}
+}
+@media(max-width:620px){
+ .compact{display:block}
+ th:first-child{width:61%;font-size:14px}
+ td button{font-size:15px;min-height:39px}
+ .summary b{font-size:19px}
+ .tools{gap:9px}
+ #net{font-size:34px}
+ .brand span{font-size:13px}
+ .tabs button{padding:8px}
+ td,th{text-align:left}
+ td button{text-align:center}
+}
+@media print{
+ body{background:white}
+ #detail{position:static}
+ .panel{display:block}
+ header nav,button.plain{display:none}
+ #detail,.ledger,.balance{break-inside:avoid}
+ td button{font-size:10px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg aria-hidden="true" width="30" height="26" viewBox="0 0 30 26"><path d="M1 2H29M1 9H18M1 16H8M1 23H23" stroke="#006550" stroke-width="4"/></svg>Slice Audit<span>Size transfer</span></div>
+ <nav aria-label="Study"><a href="ordering.html#logs">Training log</a><a href="#panel">All runs</a><a href="#trace">One offer</a><a href="#price">Cost of proof</a><a href="docs/SHIFT-RESULTS.md">Results</a></nav>
+</header>
+<main>
+ <section class="intro">
+  <div><div class="cap">AI2 DataDecide &nbsp; / &nbsp; 4M to 530M</div>
+   <h1>Was it worth buying<br>the <em>missing answers?</em></h1>
+   <p>Check the largest task first and stop at a failure. Robust learns a new order from that incomplete log. Trained buys more answers to prove which order was cheapest. Test both on 208 smaller-model histories.</p>
+  </div>
+  <div class="readout"><div class="cap">Robust relative to Large</div><strong id="headline"></strong>
+   <p id="result"></p><p style="margin-top:12px">The target required a lower endpoint above 2%. The same tasks and training mixtures recur.</p>
+  </div>
+ </section>
+ <section id="panel">
+  <div class="cap">01 &nbsp; / &nbsp; Seven sizes · 16 mixtures</div>
+  <h2>Where did the savings come from?</h2>
+  <div class="tools">
+   <label>Question<select id="compare">
+    <option value="robust,large">Robust vs Large</option>
+    <option value="trained,robust">Trained vs Robust</option>
+    <option value="trained,large">Trained vs Large</option>
+    <option value="preserve,large">Preserve vs Large</option>
+    <option value="small,large">Small vs Large</option>
+   </select></label>
+   <label>Training overlap<select id="subset">
+    <option value="all">All sixteen mixtures</option><option value="omit">Ten outside fitting</option>
+    <option value="fit">Six used for fitting</option><option value="transfer">Three from transfer</option>
+    <option value="earlier">Seven used earlier</option>
+   </select></label>
+   <label class="compact">Model size<select id="size" aria-label="Model size on narrow screens"></select></label>
+   <button type="button" id="reset" class="plain">Reset comparison</button>
+  </div>
+  <div id="summary" class="summary" aria-live="polite"></div>
+  <div class="tone"><span><i style="background:#23826b"></i>+ Fewer answers</span><span><i style="background:#ced8d2"></i>Equal</span><span><i style="background:#b5491e"></i>− More answers</span> <span>Percent saved before training costs. Totals include all sizes.</span></div>
+  <div class="panel">
+   <div>
+    <table id="matrix" aria-label="Mean saving by size and training mixture"></table>
+    <p class="helper">Select a cell for seed totals and steps. The initial selection shows a run with the largest absolute percentage change in the visible grid. Hover or focus to read more digits. Small values can round to zero. The bottom row gives each represented mixture equal weight. The overall estimate first averages the runs in each mixture, including ties.</p>
+   </div>
+   <div id="detail" tabindex="-1">
+    <div class="cap" id="cellInfo"></div>
+    <h3 id="mix"></h3>
+    <p id="cellMean" class="value"></p>
+    <div class="tabs" id="seeds" role="group" aria-label="Seed"></div>
+    <hr>
+    <p class="cap">One run · all offers</p>
+    <div id="runBills"></div>
+    <p id="runCounts" class="note"></p>
+    <div class="row" style="margin-top:14px"><a id="inspect" href="#trace">Inspect an offer ↓</a><button type="button" class="plain" id="back">Back to cell</button></div>
+    <details><summary>Which orders?</summary>
+      <p><b>Large</b> and <b>Small</b> start with the biggest and smallest task respectively. <b>Robust</b> minimizes the worst possible training bill given the Large log. <b>Preserve</b> also keeps its first failure on every training completion. <b>Trained</b> is the first cheapest order after resolving enough missing entries. No fitting on these runs.</p>
+    </details>
+   </div>
+  </div>
+ </section>
+ <section id="trace" tabindex="-1">
+  <div class="cap">02 &nbsp; / &nbsp; The actual task prefixes</div>
+  <h2 id="runTitle">One release at a time</h2>
+  <p id="runLabel" class="note" style="overflow-wrap:anywhere"></p>
+  <div class="tools" style="margin-top:12px">
+   <label>Challenger<select id="offer"></select></label>
+   <button id="prev" type="button" aria-label="Previous offer">←</button><button id="next" type="button" aria-label="Next offer">→</button>
+   <button class="plain" id="largest" type="button">Largest difference</button>
+   <button class="plain" id="change" type="button">Next changed blocker</button>
+  </div>
+  <div id="traces" aria-live="polite"></div>
+  <p class="helper">Rows follow the selected check order. Each number counts the first items of that task in archive order. Bars compare with the entire task. Each model is visited once, in batches of up to 64 per task. If every task passes, the scorer finishes enough of the model to preserve future thresholds. A rejection leaves the earlier peaks in place.</p>
+  <p class="note" style="margin-top:6px"><a href="#panel">Compare another pair ↑</a> &nbsp; · &nbsp; <a href="peaks.html">Explore the release rule</a></p>
+ </section>
+ <section id="price">
+  <div class="cap">03 &nbsp; / &nbsp; All 208 histories · One charge</div>
+  <h2>Does a better order pay for the proof?</h2>
+  <p>Give each rule the same Large training log. Robust needs no more answers. Trained must prove which order wins the tie break and how much it costs. Compare the total bills on the entire new panel, regardless of the filters above.</p>
+  <div class="balance">
+   <div>
+    <label>Compare against Robust<select id="target"><option value="trained">Trained · fixed before replay</option><option value="best">Best single order in hindsight</option></select></label>
+    <label style="margin-top:14px">Extra answers to charge<select id="fee"><option value="fee">Actual certification cost</option><option value="floor">Proved lower bound</option><option value="zero">No charge · gross only</option></select></label>
+    <p class="helper" id="scenario"></p>
+   </div>
+   <div aria-live="polite" id="invoice"></div>
+  </div>
+ </section>
+ <section id="limits">
+  <div class="cap">04 &nbsp; / &nbsp; Follow-up · Full hindsight</div>
+  <h2>How much could different orders save?</h2>
+  <p>Let a selector see the entire answer table for free, then make it pay for an exact decision under the same rules. Each row gives the most it could save over Robust on this panel. Compare with the single cost of proving the original training winner.</p>
+  <div id="limitsPlot" aria-label="Best possible saving against Robust"></div>
+  <p class="note" id="limitNote"></p>
+ </section>
+ <section class="explain">
+  <div><h3>What stays fixed?</h3><p>Every order sees the same proposals. Block a proposal if any of its eight tasks falls more than three percentage points below the best approved score on that task. All 30,820 decisions agree with the full census. The first reported failure can still change.</p></div>
+  <div><h3>What is new?</h3><p>Earlier studies used 750M and 1B histories. The seven smaller sizes come from the same 16 archives. All 6,372 positive-step checkpoints enter this panel. At the three largest sizes each mixture has three runs. The four smaller ones have one each.</p></div>
+  <div><h3>What does a bill buy?</h3><p>One answer is one model–question score. These are historical correctness records. No GPU time is inferred. The interval resamples whole mixtures 10,000 times. Shared questions and related training recipes limit what this says about a new model family.</p></div>
+ </section>
+</main>
+<footer><a href="docs/SHIFT.md">Fixed plan</a><a href="results/shift.json">Run ledger</a><a href="verify_shift.py">Independent replay</a><a href="docs/ACQUISITION-RESULTS.md">Training costs</a><a href="paper/manuscript.pdf">Paper</a></footer>
+<noscript>This offline exhibit uses JavaScript. See <a href="docs/SHIFT-RESULTS.md">the numerical report</a>.</noscript>
+<script>
+"use strict";
+const data = __SHIFT_DATA__;
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const sign = n => n>0?"+":n<0?"−":"";
+const delta = n => sign(n)+fmt(Math.abs(n));
+const rate = (r,k=3) => sign(r)+(Math.abs(r)*100).toFixed(k)+"%";
+const mean = xs => xs.reduce((a,b)=>a+b,0)/xs.length;
+const sum = (xs,f) => xs.reduce((s,x)=>s+f(x),0);
+const sizes = ["4M","20M","60M","90M","150M","300M","530M"];
+const names = ["ARC Challenge","ARC Easy","BoolQ","CSQA","OpenBookQA","PIQA","SocialIQA","WinoGrande"];
+const widths = [1172,2376,3270,1221,500,1838,1954,1267];
+const policies = {large:"Large",robust:"Robust",small:"Small",trained:"Trained",preserve:"Preserve"};
+const origins = {earlier:"Earlier study",fit:"Fit mixture",transfer:"Transfer mixture"};
+const amounts = Object.keys(policies);
+const narrow = matchMedia("(max-width:620px)");
+const stacked = matchMedia("(max-width:1010px)");
+const tone = x => x<0?"bad":x>0?"good":"";
+const grouped = (values,key) => {
+ const groups=new Map();
+ for(const item of values) {const k=key(item); if(!groups.has(k))groups.set(k,[]); groups.get(k).push(item);}
+ return groups;
+};
+const byMix = xs => grouped(xs,x=>x.mixture);
+const measured = data.runs;
+for(const run of measured) run.bill=Object.fromEntries(amounts.map(k=>[k,sum(run.votes[k],x=>x[0])]));
+let method,ref,rows,selected,offerIndex=0,cell,selection;
+function contrast(row){return row.bill[ref]-row.bill[method];}
+function relative(row){return contrast(row)/row.bill[ref];}
+function avg(xs){return mean([...byMix(xs).values()].map(g=>mean(g.map(relative))));}
+function extreme(xs,metric){return xs.reduce((a,b)=>metric(b)>metric(a)?b:a);}
+function element(tag,text,css) {
+ const n=document.createElement(tag); if(text!==undefined)n.textContent=text; if(css)n.className=css;return n;
+}
+function go(node){node.focus({preventScroll:true});node.scrollIntoView({block:"nearest"});}
+function chooseButton(label,pressed,click) {
+ const b=element("button",label);
+ b.type="button"; b.setAttribute("aria-pressed",String(pressed)); b.onclick=click;return b;
+}
+function describeSelection() {
+ const wins=rows.filter(r=>contrast(r)>0).length,losses=rows.filter(r=>contrast(r)<0).length;
+ const saving=sum(rows,contrast);
+ const result=avg(rows);
+ const changes=sum(rows,r=>r.votes[method].filter((x,i)=>x[1]!==r.votes[ref][i][1]).length);
+ const stats=[
+  [rate(result), "Average saving · "+byMix(rows).size+" mixtures",tone(result)],
+  [delta(saving),"Answers saved · "+rows.length+" runs",tone(saving)],
+  [[wins,rows.length-wins-losses,losses].join(" / "),"Runs cheaper / tied / dearer",""],
+  [fmt(changes),"First failures changed",""]
+ ];
+ $("summary").replaceChildren(...stats.map(([label,desc,css])=>{
+  const d=element("div"); d.append(element("b",label,css),element("small",desc));return d;
+ }));
+}
+function cellButton(xs,label,first,isTotal=false){
+ const r=avg(xs);
+ const b=chooseButton((r>0?"+":r<0?"−":"")+(Math.abs(r)*100).toFixed(2),false,()=>{
+  if(isTotal) return;
+  pick(xs,b);
+  if(stacked.matches)go($("detail"));
+ });
+ const intensity=Math.min(1,Math.sqrt(Math.abs(r)/0.055));
+ b.title=label+" · "+rate(r,5)+" · "+xs.length+(xs.length===1?" run":" runs");
+ b.setAttribute("aria-label",b.title);
+ const rgb=r===0?[231,235,230]:(r>0?[0,101,80]:[154,57,18]).map(v=>Math.round(245+(v-245)*intensity));
+ b.style.backgroundColor="rgb("+rgb.join(",")+")";
+ const luma=rgb.reduce((a,u,i)=>a+[.2126,.7152,.0722][i]*(u<11?u/3294.6:((u/255+.055)/1.055)**2.4),0);
+ b.style.color=luma>.18?"#001011":"white";
+ if(isTotal){b.disabled=true;b.removeAttribute("aria-pressed");b.style.opacity=1;}
+ if(first)selection={xs,b};
+ return b;
+}
+function draw() {
+ [method,ref]=$("compare").value.split(",");
+ const group=$("subset").value;
+ rows=measured.filter(r=>group==="all"||(group==="omit"?r.cohort!=="fit":r.cohort===group));
+ const m=$("matrix");
+ m.replaceChildren();
+ const columns=narrow.matches?[$("size").value]:sizes;
+ const header=m.createTHead().insertRow();
+ for(const label of ["Mixture",...columns]){
+  const th=element("th",label); th.scope="col";header.append(th);
+ }
+ const body=m.createTBody(), bottom=m.createTFoot();
+ const first=selected&&rows.includes(selected)&&columns.includes(selected.size)?selected:
+  extreme(rows.filter(r=>columns.includes(r.size)),r=>Math.abs(relative(r)));
+ function add(target,xs,name,all){
+  const tr=target.insertRow(); const head=element("th",name);head.scope="row";tr.append(head);
+  for(const s of columns) {
+   const group=xs.filter(r=>r.size===s);
+   const button=cellButton(group,name+" "+s,!all&&group.includes(first),all);
+   tr.insertCell().append(button);
+  }
+ }
+ for(const [mix,items] of byMix(rows))add(body,items,mix,false);
+ add(bottom,rows,"Mean",true);
+ describeSelection();
+ pick(selection.xs,selection.b,first);
+}
+function pick(xs,b,initial) {
+ if(cell)cell.setAttribute("aria-pressed","false");
+ cell=b; b.setAttribute("aria-pressed","true");
+ const pack=[...xs].sort((a,b)=>a.seed-b.seed);
+ selected=initial||extreme(pack,r=>Math.abs(relative(r)));
+ const r=selected;
+ $("cellInfo").textContent=r.size+" · "+origins[r.cohort]+" · "+pack.length+(pack.length===1?" run":" runs");
+ $("mix").textContent=r.mixture;
+ $("cellMean").textContent=rate(avg(pack))+" saved";
+ $("cellMean").className="value "+tone(avg(pack));
+ $("seeds").replaceChildren(...pack.map(x=>chooseButton("Seed "+x.seed,x===r,()=>{
+  pick(pack,b,x);$("seeds").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+ })));
+ $("runBills").replaceChildren();
+ for(const k of [ref,method]){
+  const line=element("div",undefined,"row");
+  line.append(element("span",policies[k]),element("b",fmt(r.bill[k])));$("runBills").append(line);
+ }
+ const v=r.votes[method],changed=v.filter((x,i)=>r.votes[ref][i][1]!==x[1]).length;
+ const lost=v.filter(x=>x[1]!==null).length;
+ $("runCounts").textContent=delta(contrast(r))+" answers saved. "+lost+" of "+v.length+" held back. First failure changed on "+changed+".";
+ $("offer").replaceChildren(...v.map((x,i)=>new Option("Step "+fmt(r.steps[i+1])+" · "+(x[1]===null?"pass":"block"),i)));
+ $("change").disabled=!changed;
+ $("size").value=selected.size;
+ largest();
+}
+
+function largest() {
+ const indices=selected.votes[method].map((_,i)=>i);
+ show(extreme(indices,i=>Math.abs(selected.votes[method][i][0]-selected.votes[ref][i][0])));
+}
+function renderBill(k) {
+ const item=selected.votes[k][offerIndex], [cost,blocker,...depths]=item;
+ const outset = cost-sum(depths,x=>x);
+ const el=element("div",undefined,"tile");
+ const header=element("div",undefined,"row");
+ header.append(element("h3",policies[k]),element("span",blocker===null?"Approved":"Blocked · "+names[blocker],blocker===null?"pill":"pill block"));
+ el.append(header);
+ const text=element("p",fmt(cost)+" answers","value");
+ el.append(text);
+ const list=element("div",undefined,"paid-list");let stopped=false;
+ for(const task of data.orders[k]) {
+  const stop=task===blocker;
+  const line=element("div",undefined,"item"+(stopped?" dim":""));
+  const track=element("div",undefined,"track");
+  const fill=element("div",undefined,"fill"+(stop?" negative":""));
+  fill.style.width=(100*depths[task]/widths[task])+"%";
+  track.append(fill);
+  const tag=element("span",stopped?"":stop?"×":"✓",stop?"bad":"good");
+  tag.setAttribute("aria-label",stopped?"skipped":stop?"failed":"passed");
+  line.append(element("span",names[task]),track,element("b",stopped?"—":fmt(depths[task])),tag);
+  line.title=names[task]+" · "+(stopped?"skipped":fmt(depths[task])+" of "+fmt(widths[task]));
+  list.append(line);if(stop)stopped=true;
+ }
+ el.append(list);
+ el.append(element("p",outset?fmt(outset)+" for the initial checkpoint plus "+fmt(cost-outset)+" for the challenger.":"Initialization was charged to the first offer.","note"));
+ return el;
+}
+function show(i) {
+ const r=selected;
+ const n=r.steps.length-1;
+ offerIndex=(i+n)%n;
+ const step=r.steps[offerIndex+1];
+ $("runLabel").textContent=r.mixture+" · "+r.size+" · Seed "+r.seed+" · "+n+" offers after step "+fmt(r.steps[0]);
+ $("offer").value=offerIndex;
+ const left=r.votes[ref][offerIndex],right=r.votes[method][offerIndex];
+ const saving=left[0]-right[0];
+ $("runTitle").textContent="Step "+fmt(step)+" · "+(saving===0?"same cost":fmt(Math.abs(saving))+(saving>0?" fewer":" more")+" answers");
+ const header=element("div",policies[method]+" vs "+policies[ref]+". "+
+   (left[1]===null?"Both promote this model.":left[1]===right[1]?"Both block on "+names[left[1]]+".":"Both block. The first failure changes from "+names[left[1]]+" to "+names[right[1]]+"."));
+ const pair=element("div",undefined,"ledger");pair.append(renderBill(ref),renderBill(method));
+ $("traces").replaceChildren(header,pair);
+}
+function invoice() {
+ const {headroom:h,economics:e,primary:p}=data;
+ const best=$("target").value==="best", type=$("fee").value;
+ const charge=type==="zero"?0:e[type], target=best?h.best_paid:p.paid.trained;
+ const gross=p.paid.robust-target, net=gross-charge;
+ $("scenario").textContent=(best?"The lowest bill among "+fmt(h.compared)+" orders applied across all runs. This is an optimistic comparison using hindsight at the selected fee. ":"The order was fixed on 35 larger-model histories. ")+
+  (type==="floor"?"This necessary cost applies to proving the exact training winner and its bill. It may be unattainable.":type==="zero"?"The price of certification is ignored here.":"Rechecking after each batch certified the training winner. A heuristic may return the same order without proof.");
+ const box=$("invoice");box.replaceChildren();
+ for(const [label,n] of [["Robust",p.paid.robust],[best?"Hindsight minimum":"Trained",target],["Gross saving",gross],["One-time cost",charge]]) {
+  const line=element("div",undefined,"row line");
+  line.append(element("span",label),element("span",fmt(n),"money"));box.append(line);
+ }
+ const line=element("div",undefined,"row");line.style.marginTop="8px";
+ const value=element("span",delta(net),tone(net));value.id="net";
+ line.append(element("strong","Net answers saved"),value);box.append(line);
+}
+$("change").onclick=()=>{
+ const n=selected.votes[method].length;
+ for(let d=1;d<=n;d++){
+  const i=(offerIndex+d)%n;
+  if(selected.votes[method][i][1]!==selected.votes[ref][i][1]){show(i);return;}
+ }
+};
+$("offer").onchange=()=>show(Number($("offer").value));
+$("prev").onclick=()=>show(offerIndex-1);
+$("next").onclick=()=>show(offerIndex+1);
+$("largest").onclick=largest;
+$("back").onclick=()=>go(cell);
+$("target").onchange=invoice;$("fee").onchange=invoice;
+for(const s of sizes)$("size").append(new Option(s,s));
+for(const k of ["compare","subset","size"])$(k).onchange=draw;
+function reset() {
+ $("compare").value="robust,large";$("subset").value="all";
+ $("size").value="530M";selected=undefined;
+ draw();
+}
+$("reset").onclick=reset;
+narrow.addEventListener("change",draw);
+const [lo,hi]=data.interval;
+$("headline").textContent=rate(data.primary.mean)+" saved";
+$("result").textContent="95% mixture interval "+rate(lo)+" to "+rate(hi)+". "+(lo>.02?"The comparison cleared its target.":"The comparison missed its target.");
+function limits(){
+ const names={global:"One shared order",size:"One per size",mixture:"One per mixture",cell:"One per mixture and size",run:"One per run",offer:"One per offer"};
+ const {hindsight:h,common}=data.retrospective;
+ const cap=data.primary.paid.robust;
+ const span=Math.max(data.economics.fee,...Object.values(h).map(v=>cap-v))*1.04;
+ for(const [key,label] of Object.entries(names)){
+  const savings=cap-h[key], line=element("div",undefined,"item");
+  const track=element("div",undefined,"track"),fill=element("div",undefined,"fill"),mark=element("div",undefined,"mark");
+  fill.style.width=100*savings/span+"%";
+  mark.style.left=100*data.economics.fee/span+"%";
+  track.append(fill,mark);
+  line.append(element("span",label),track,element("b",fmt(savings)));
+  $("limitsPlot").append(line);
+ }
+ $("limitNote").textContent="The rust line marks "+fmt(data.economics.fee)+" training answers. Of these six choices, only per-offer hindsight crosses it. This is a ceiling on savings, with no cost for foresight. A separate check uses the Large log alone. Across every completion, Trained saves between "+delta(common[0])+" and "+delta(common[1])+" answers against Robust.";
+}
+reset();invoice();limits();
+</script>
+</body>
+</html>

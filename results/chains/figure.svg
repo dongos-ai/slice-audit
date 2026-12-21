@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 448" role="img" aria-labelledby="title desc">
+<title id="title">One checkpoint serves two audits</title>
+<desc id="desc">A bar partitions paid scores by which audit used them. The common segment is paid once.</desc>
+<rect width="1120" height="448" fill="#f6f7f3"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#112b2a">
+<text x="36" y="51" font-weight="bold" font-size="32">One checkpoint, two audits</text>
+<text x="36" y="85" font-size="18">fineweb-pro-1B-4  ·  Replay 11  ·  Steps 30,000 → 32,500 → 35,000  ·  Scores paid at 32,500</text>
+<rect x="36" y="112" width="15" height="15" fill="#3866ae"/><text x="61" y="126" font-size="17">First audit only</text>
+<rect x="245" y="112" width="15" height="15" fill="#08765e"/><text x="270" y="126" font-size="17">Used by both audits</text>
+<rect x="493" y="112" width="15" height="15" fill="#c56b3d"/><text x="518" y="126" font-size="17">Second audit only</text>
+<text x="36" y="180" font-size="20">Fresh order</text><rect x="196" y="156" width="720" height="33" fill="#dde6e1"/>
+<rect x="196.00" y="156" width="154.56" height="33" fill="#3866ae"/>
+<rect x="350.56" y="156" width="194.48" height="33" fill="#08765e"/>
+<rect x="545.04" y="156" width="185.06" height="33" fill="#c56b3d"/>
+<text x="1084" y="181" text-anchor="end" font-size="25" font-weight="bold">10,087 paid</text><text x="196" y="212" font-size="16" fill="#45625d">6,592 first + 7,168 second − 3,673 reused</text>
+<text x="36" y="257" font-size="20">Shared order</text><rect x="196" y="233" width="720" height="33" fill="#dde6e1"/>
+<rect x="196.00" y="233" width="91.50" height="33" fill="#3866ae"/>
+<rect x="287.50" y="233" width="260.93" height="33" fill="#08765e"/>
+<rect x="548.43" y="233" width="105.05" height="33" fill="#c56b3d"/>
+<text x="1084" y="258" text-anchor="end" font-size="25" font-weight="bold">8,640 paid</text><text x="196" y="289" font-size="16" fill="#45625d">6,656 first + 6,912 second − 4,928 reused</text>
+<path d="M36 310 H1084" stroke="#c5d3cd"/><text x="36" y="342" font-size="17" fill="#45625d">Example at the median difference across all interior checkpoints and replays. Both policies use a cache.</text><text x="36" y="383" font-size="22" font-weight="bold">Mean saving from shared orders across 18 complete trajectories  ·  14.01%</text><text x="36" y="415" font-size="17" fill="#45625d">Descriptive 95% interval 13.52% to 14.54%. Each trajectory counts equally. One unit is one model scoring one question.</text></g></svg>

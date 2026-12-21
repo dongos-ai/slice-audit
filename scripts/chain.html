@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One checkpoint, two audits · Slice Audit</title>
+<style>
+:root {
+  --paper:#f6f7f3;--ink:#112b2a;--muted:#45625d;--rule:#cad7d1;--green:#006e58;
+  --blue:#3866ae;--clay:#c56b3d;--red:#973a1f;--light:#e0eee8;--mint:#a7efcf;
+  --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1190px,92%);margin:auto}
+header,nav,.brand,.legend,.line,.pager,.tools,footer{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+header,.line,footer{justify-content:space-between}
+header{padding:23px 0;border-bottom:1px solid var(--rule)}
+.brand{gap:10px;font-weight:700;letter-spacing:-.65px;font-size:21px}
+.brand small{font-weight:500;color:var(--muted);font-size:15px;letter-spacing:0;border-left:1px solid var(--rule);padding-left:13px;margin-left:3px}
+nav{gap:20px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--red)}
+nav,footer{font-size:14px;font-weight:600}
+section,footer{padding:40px 0;border-top:1px solid var(--rule)}
+h1,h2,h3,p{margin:0}
+p+p{margin-top:12px}
+h1,h2{font:normal clamp(36px,4.2vw,55px)/1.04 var(--serif);letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(48px,6vw,78px);margin:18px 0 23px}
+em{color:var(--green)}
+h3{font-size:21px;letter-spacing:-.03em;line-height:1.24}
+.kicker{font:600 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+.hero,.pair,.analysis,.controls{display:grid;gap:clamp(16px,3vw,48px);grid-template-columns:1.15fr 1fr}
+.hero{align-items:center;border:0;padding:50px 0}
+.lede{font-size:clamp(17px,1.55vw,20px);max-width:53ch}
+.subtle,small{color:var(--muted);font-size:14px}
+.panel{border:1px solid var(--rule);border-radius:15px;padding:clamp(17px,2.2vw,28px);background:white}
+.dark{background:var(--ink);color:white;border-color:var(--ink)}
+.dark .kicker,.dark strong{color:var(--mint)}
+.dark .subtle,.dark small{color:#c7ddd6}
+.result{font:normal clamp(56px,6vw,78px)/1 var(--serif);letter-spacing:-.05em;color:var(--mint)}
+.track{position:relative;display:flex;height:21px;margin:6px 0;background:#e4ebe7;border-radius:3px;overflow:hidden}
+.dark .track{background:#34504d}
+.track i{display:block;flex-shrink:0}
+.first{background:var(--blue)}
+.both{background:#08765e}
+.second{background:var(--clay)}
+.charts{margin:22px 0}
+.charts>div+div{margin-top:15px}
+.charts .line{font-size:14px;gap:4px}
+.charts .track{height:12px}
+.legend{font-size:13px;color:var(--muted);gap:6px 15px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}
+hr{border:none;border-bottom:1px solid var(--rule);margin:20px 0}
+.tools{margin:21px 0 16px;gap:7px}
+select,button{font:600 14px/1.35 "Segoe UI",Arial,sans-serif;color:var(--ink);border:1px solid #a9bdb4;border-radius:7px;padding:9px 12px;background:white;cursor:pointer}
+select{width:100%;font-size:16px;min-height:44px}
+button:hover:enabled{background:var(--light)}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--green);border-color:var(--green);color:white}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #e67a28;outline-offset:3px}
+.controls{grid-template-columns:1.8fr .68fr 1.25fr;gap:14px;margin:16px 0 22px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:7px}
+.pager{gap:6px;flex-wrap:nowrap}
+.pager button{flex:0 0 43px;font-size:18px;min-height:44px}
+.steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px;text-align:center;padding:14px;border-top:1px solid var(--rule)}
+.steps span{display:block;font:600 14px/1.3 var(--mono);padding:10px 6px;letter-spacing:-.03em}
+.steps b{font-size:clamp(17px,2.2vw,27px);display:block}
+.steps .active{border-radius:10px;background:var(--light);color:var(--green)}
+.steps i{font-style:normal;color:var(--muted)}
+.pair{grid-template-columns:1.5fr 1fr;gap:16px}
+.pair h3{margin-bottom:14px}
+.union{margin:20px 0}
+.union .line{font-weight:600;gap:4px 14px}
+.union strong{font-size:21px}
+.union .track{height:27px}
+.green{color:var(--green)}
+.warning{color:var(--red)}
+.callout{background:var(--light);border-radius:9px;padding:15px;margin-top:20px}
+.prefix{margin-top:20px}
+.prefix .track{height:22px;margin-bottom:14px}
+.prefix .track i{background:var(--mint)}
+.prefix .track i+i{background:repeating-linear-gradient(120deg,#6cafa0 0,#6cafa0 4px,#528578 4px,#528578 8px)}
+#note{margin-top:18px}
+#note:empty{display:none}
+#replay,.explain{margin-top:16px}
+.analysis{grid-template-columns:1fr 1fr;gap:22px}
+.analysis h2{font-size:clamp(33px,3.5vw,44px);margin-bottom:17px}
+input[type=range]{width:100%;margin:12px 0;accent-color:var(--green);cursor:pointer}
+output{font-size:23px;color:var(--green);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0}
+th,td{border-bottom:1px solid var(--rule);padding:10px 0;text-align:right}
+th:first-child{text-align:left}
+td{white-space:nowrap}
+tbody th{font-weight:400}
+button.jump{color:var(--green);padding:3px 0;background:none;border:none;text-decoration:underline;text-underline-offset:3px}
+.danger{border-left:3px solid var(--clay);padding-left:16px;margin-top:20px}
+.danger h3{color:var(--red);font-size:18px;margin-bottom:8px}
+@media(max-width:875px){
+  .hero,.analysis,.pair{grid-template-columns:1fr}
+  .hero{padding:32px 0}
+  h1{max-width:17ch}
+  .lede{max-width:none}
+  section,footer{padding:28px 0}
+  .controls{grid-template-columns:1fr 2fr}
+  .controls>div:first-child{grid-column:1/-1}
+  .brand small{display:none}
+}
+@media(max-width:520px){
+  .steps{gap:1px;padding:12px 0}
+  .steps span{font-size:11px;padding:9px 3px}
+  .steps i{font-size:12px}
+  .steps b{font-size:16px}
+  .controls{gap:10px 6px}
+  select{padding:8px 4px}
+  .pager button{flex-basis:32px;padding:6px 0}
+  .tools button{padding:8px;font-size:13px}
+  table{font-size:13px}
+  th,td{padding:7px 1px}
+  nav{gap:13px}
+  .panel{padding:15px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="8" fill="#112b2a"/><path d="M7 10h18M7 16h13M7 22h8" stroke="white" stroke-width="2.2"/><circle cx="24" cy="22" r="3" fill="#a7efcf"/>
+  </svg> Slice Audit <small>Checkpoint chains</small></div>
+  <nav aria-label="Contents"><a href="#inspect">Inspect a replay</a><a href="#limits">Limits</a><a href="docs/CHAINS.md">Protocol ↗</a></nav>
+</header>
+<main>
+  <noscript>Enable JavaScript for the interactive charts or <a href="results/chains/figure.svg">view a static example</a>.</noscript>
+  <section class="hero">
+    <div>
+      <div class="kicker" id="sample">DataDecide · Paired audits</div>
+      <h1>Can one answer<br>serve <em>two audits?</em></h1>
+      <p class="lede">Today’s candidate becomes tomorrow’s reference. Both audits can reuse any score they ask for twice. Keep one random question order per task across a fixed chain and more of those requests overlap.</p>
+      <p class="subtle">Each chain starts empty. An audit should block if accuracy falls by more than three percentage points on any of eight tasks. The next comparison runs even after a block.</p>
+    </div>
+    <div class="panel dark">
+      <div class="kicker">Shared vs. fresh order · Both cached</div>
+      <div class="result" id="saving"></div>
+      <h3>fewer paid scores per trajectory</h3>
+      <p class="subtle" id="interval"></p>
+      <div id="totals" class="charts"></div>
+      <p class="subtle">Bars pool all replays. One paid score is one model answering one question. The headline weights each training run equally.</p>
+    </div>
+  </section>
+  <section id="inspect">
+    <div class="kicker">01 / Follow the cache</div>
+    <h2>One checkpoint, two audits</h2>
+    <p class="explain">Choose a training run and a replay of its random question orders. We’ll count only the scores paid at the middle checkpoint.</p>
+    <div class="tools" id="cases" role="group" aria-label="Examples"></div>
+    <div class="controls">
+      <div><label for="run">Training run · mixture, size, seed</label><select id="run"></select></div>
+      <div><label for="rep">Replay</label><select id="rep"></select></div>
+      <div><label for="step">Middle step</label><div class="pager">
+        <button type="button" id="prev" aria-label="Previous step">←</button>
+        <select id="step"></select>
+        <button type="button" id="next" aria-label="Next step">→</button>
+      </div></div>
+    </div>
+    <div class="steps" id="steps"></div>
+    <div class="pair">
+      <div class="panel">
+        <h3 id="difference" aria-live="polite"></h3>
+        <div class="legend">
+          <span><i class="first"></i>First only</span><span><i class="both"></i>Used by both</span><span><i class="second"></i>Second only</span>
+        </div>
+        <div id="unions"></div>
+        <p class="subtle" id="scale"></p>
+        <p class="callout" id="replay"></p>
+        <p class="subtle" id="note"></p>
+      </div>
+      <div class="panel dark">
+        <div class="kicker">Inside a shared order</div>
+        <h3>Pay once for the longer prefix</h3>
+        <label for="task">Inspect one task</label><select id="task"></select>
+        <div class="prefix" id="prefix"></div>
+        <p id="identity" aria-live="polite"></p>
+        <p class="subtle" id="fresh"></p>
+      </div>
+    </div>
+    <p class="explain" id="nocache"></p>
+  </section>
+  <section class="analysis" id="limits">
+    <div class="panel">
+      <div class="kicker">02 / Cost sensitivity</div>
+      <h2>What if only one model fits?</h2>
+      <p>Swapping weights can erase the savings. Price a model load in equivalent question scores and compare each policy with scoring every checkpoint in full.</p>
+      <hr>
+      <div class="line"><label for="penalty">Scores per model load</label><output id="price" for="penalty"></output></div>
+      <input id="penalty" type="range" min="0" max="320" step="0.1" value="0">
+      <div id="costs" class="charts"></div>
+      <p class="subtle">Each bar shows the pooled bill, including loads. Percentages use the full sweep at the same price as the baseline.</p>
+      <table>
+        <thead><tr><th>Policy</th><th>Loads</th><th>Break-even</th></tr></thead>
+        <tbody id="loads"></tbody>
+      </table>
+      <p class="subtle">Break-even divides scores saved by extra loads. The two score vectors stay cached. In each round the reference runs first if needed, then the candidate. Actual speed depends on hardware and batching.</p>
+    </div>
+    <div class="panel">
+      <div class="kicker">03 / Error budget</div>
+      <h2>Which decisions went wrong?</h2>
+      <p>Every comparison has a full-suite verdict. Count each replay once per row, even if several decisions went wrong.</p>
+      <table>
+        <thead><tr><th>Chains with…</th><th>Fresh</th><th>Shared</th></tr></thead>
+        <tbody id="errors"></tbody>
+      </table>
+      <p class="subtle">The denominator for false clearance includes chains with a true failure. For false block it includes chains with a true pass. The risk budget for any wrong decision is 2.5% per fixed chain. Replays reuse the same models.</p>
+      <p id="witness"></p>
+      <div class="danger">
+        <h3>Adaptive models break the guarantee</h3>
+        <p>Two perfect models pass a 2,048-question task after 256 draws. Now choose a third model that misses 62 questions outside those exposed IDs. The same 256 answers earn another pass. A full check blocks at 62 errors.</p>
+        <p class="subtle">Fix all models and comparisons before drawing orders. Use new randomness for adaptive candidates. <a href="tests/test_difference_exact.py">See the counterexample</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Slice Audit · Offline replay</span>
+  <nav aria-label="Related evidence"><a href="identity.html">Check model identity</a><a href="docs/CHAIN-RESULTS.md">Results</a><a href="results/chains/decisions.csv">Ledger</a><a href="docs/CHAINS.md">Protocol</a><a href="trajectory.html">Previous study</a><a href="index.html">MASSIVE</a></nav>
+</footer>
+<script id="data" type="application/json">__CHAINS__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const D=JSON.parse(el("data").textContent), S=D.summary, V=S.overall;
+const F=S.charges.fresh, H=S.charges.shared;
+const N=D.tasks.reduce((total,t)=>total+t[1],0);
+const fmt=x=>x.toLocaleString("en-US",{maximumFractionDigits:0});
+const pct=(x,n=2)=>(100*x).toFixed(n)+"%";
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+const option=(label,value)=>new Option(label,value);
+const diff=(a,b,unit)=>a===b?`The same number of ${unit}`:`${fmt(Math.abs(a-b))} ${a>b?"fewer":"more"} ${unit}`;
+const metric=(label,value,width,color)=>`<div><div class="line"><span>${label}</span><b>${value}</b></div><div class="track" aria-hidden="true"><i style="width:${pct(width,5)};background:${color}"></i></div></div>`;
+el("sample").textContent=`DataDecide · ${V.runs} runs · ${S.comparisons} comparisons`;
+el("saving").textContent=pct(V.mean);
+el("interval").textContent=`Descriptive 95% interval from resampling entire runs, ${pct(V.lo)} to ${pct(V.hi)}. ${V.positive} of ${V.runs} runs saved scores on average.`;
+el("totals").innerHTML=metric("Full sweep",fmt(H.census),1,"#b2c5c1")+
+  metric("Fresh order",fmt(F.paid),F.paid/H.census,"#94bdf6")+
+  metric("Shared order",fmt(H.paid),H.paid/H.census,"var(--mint)");
+el("nocache").innerHTML=`<b>Without reuse, shared order requests ${fmt(H.uncached)} scores versus ${fmt(F.uncached)} for fresh.</b> That’s ${pct(Math.abs(H.uncached/F.uncached-1))} ${H.uncached>F.uncached?"more":"fewer"}. Cache hits account for ${fmt(H.uncached-H.paid)} scores under shared order and ${fmt(F.uncached-F.paid)} under fresh order. Both apply the same stopping test.`;
+el("scale").textContent=`Each track spans ${fmt(N)} questions. Colored sections group paid scores by who used them. Independent stopping decisions can change how many questions each policy requests.`;
+
+const run=el("run"),rep=el("rep"),step=el("step"),task=el("task");
+D.runs.forEach((r,i)=>run.add(option(r.name,i)));
+D.tasks.forEach(([name,n],i)=>task.add(option(`${name} · ${fmt(n)} questions`,i)));
+let raw,edges,shown;
+function choose([index,replay,i]){
+  run.value=index;
+  const r=D.runs[index];
+  raw=atob(r.data);
+  edges=r.steps.length-1;
+  rep.replaceChildren(...Array.from({length:r.reps},(_,j)=>option(j,j)));
+  step.replaceChildren(...r.steps.slice(1,-1).map((t,j)=>option(fmt(t),j+1)));
+  rep.value=replay;
+  step.value=i;
+  render();
+}
+const examples={median:"Median checkpoint",least:"Largest local penalty",most:"Largest local saving",weak:"Narrowest chain win",error:"Wrong decision"};
+for(const [key,label] of Object.entries(examples)){
+  if(!D.select[key]) continue;
+  const btn=document.createElement("button");
+  btn.id=key; btn.textContent=label; btn.type="button";
+  btn.onclick=()=>choose(D.select[key]);
+  el("cases").append(btn);
+}
+// Records are replay-major, 8 task depths in batches per policy plus fresh overlap.
+function audit(edge,offset){
+  const k=(+rep.value*edges+edge)*18;
+  const depths=D.tasks.map(([,n],j)=>Math.min(n,64*raw.charCodeAt(k+offset+j)));
+  return {depths,total:sum(depths),hit:raw.charCodeAt(k+16)+256*raw.charCodeAt(k+17)};
+}
+function overlap(left,right,offset){
+  if(!left) return 0;
+  return offset ? sum(left.depths.map((v,j)=>Math.min(v,right.depths[j]))) : right.hit;
+}
+function account(i,offset){
+  let prior,paid=0,result;
+  for(let e=0;e<edges;e++){
+    const current=audit(e,offset),hit=overlap(prior,current,offset);
+    paid+=2*current.total-hit;
+    if(e===i) result={a:prior.total,b:current.total,hit,union:prior.total+current.total-hit,left:prior.depths,right:current.depths};
+    prior=current;
+  }
+  return {...result,paid};
+}
+function union(name,{a,b,hit,union}){
+  const part=(n,cls)=>`<i class="${cls}" style="width:${pct(n/N,5)}" title="${fmt(n)}"></i>`;
+  return `<div class="union"><div class="line"><span>${name} order</span><strong>${fmt(union)} paid</strong></div>
+    <div class="track" aria-hidden="true">${part(a-hit,"first")}${part(hit,"both")}${part(b-hit,"second")}</div>
+    <div class="subtle">${fmt(a)} first + ${fmt(b)} second − ${fmt(hit)} reused</div></div>`;
+}
+function prefix(){
+  const [f,h]=shown,j=+task.value,n=D.tasks[j][1],a=h.left[j],b=h.right[j],common=Math.min(a,b);
+  const row=(name,depth)=>`<div class="line"><span>${name} audit</span><b>${fmt(depth)} asked</b></div>
+    <div class="track" aria-hidden="true"><i style="width:${pct(common/n,5)}"></i><i style="width:${pct((depth-common)/n,5)}"></i></div>`;
+  el("prefix").innerHTML=row("First",a)+row("Second",b);
+  el("identity").innerHTML=`Both start at the same question and follow the same order. The first ${fmt(common)} scores serve both audits. ${b>a?`The second adds ${fmt(b-a)}.`:"The second adds none."} <strong>${fmt(Math.max(a,b))} paid here.</strong>`;
+  el("fresh").textContent=`Fresh order asked for ${fmt(f.left[j])} and ${fmt(f.right[j])} on this task. Its recorded overlap covers all tasks together.`;
+}
+function render(){
+  const index=+run.value,i=+step.value,replay=+rep.value,r=D.runs[index];
+  const f=account(i,0),h=account(i,8);
+  shown=[f,h];
+  el("prev").disabled=i<=1;
+  el("next").disabled=i>=edges-1;
+  const labeled=r.steps.slice(i-1,i+2).map((t,k)=>`<span class="${k===1?"active":""}">${["Previous","Both audits","Next"][k]}<b>${fmt(t)}</b></span>`);
+  el("steps").innerHTML=labeled.join('<i aria-hidden="true">→</i>');
+  el("unions").innerHTML=union("Fresh",f)+union("Shared",h);
+  el("difference").textContent=`${diff(f.union,h.union,"scores")} at step ${fmt(r.steps[i])} with shared order`;
+  el("difference").className=f.union>=h.union?"green":"warning";
+  el("replay").innerHTML=`<b>Across this entire replay</b> · Shared costs ${fmt(h.paid)} versus ${fmt(f.paid)} for fresh, ${pct(Math.abs(1-h.paid/f.paid))} ${h.paid>f.paid?"more":"less"}. In ${fmt(H.chains-S.overrun_reps)} of ${fmt(H.chains)} complete replays, shared cost no more than fresh.`;
+  const notes={
+    weak:"This replay has the highest shared-to-fresh cost ratio. This checkpoint is its least favorable local comparison.",
+    least:"This is the largest local increase in the ledger. Stopping later can outweigh extra overlap.",
+    most:"This is the largest local saving in the ledger.",
+    median:"This example sits at the median of all interior cost differences, pooling checkpoints and replays."
+  };
+  let note="";
+  for(const [key,loc] of Object.entries(D.select)){
+    const match=loc[0]===index&&loc[1]===replay&&loc[2]===i;
+    el(key).setAttribute("aria-pressed",String(match));
+    if(match&&notes[key]) note=notes[key];
+  }
+  for(const err of D.errors){
+    if(err.run===index&&err.rep===replay&&(err.edge===i-1||err.edge===i)){
+      note+=` The ${err.policy} order returned “${err.decision}” on the ${err.edge===i?"second":"first"} audit. The full suite says “${err.truth}”.`;
+    }
+  }
+  el("note").textContent=note;
+  prefix();
+}
+run.onchange=()=>choose([+run.value,Math.min(D.runs[+run.value].reps-1,+rep.value),Math.min(+step.value,D.runs[+run.value].steps.length-2)]);
+rep.onchange=step.onchange=render;
+el("prev").onclick=()=>{step.selectedIndex--;render()};
+el("next").onclick=()=>{step.selectedIndex++;render()};
+task.onchange=prefix;
+choose(D.select.median);
+task.selectedIndex=shown[1].left.reduce((best,x,j)=>Math.abs(x-shown[1].right[j])>Math.abs(shown[1].left[best]-shown[1].right[best])?j:best,0);
+prefix();
+
+const input=el("penalty");
+const thresholds=[F,H].map(q=>q.questions_per_extra_load);
+input.max=Math.max(1,Math.ceil(2*Math.max(...thresholds)));
+function price(){
+  const p=+input.value;
+  const full=H.census+p*H.minimum_loads,f=F.paid+p*F.loads,h=H.paid+p*H.loads;
+  const max=Math.max(full,f,h);
+  const change=x=>Math.abs(x/full-1)<0.00005?"tie":`${pct(Math.abs(x/full-1))} ${x<full?"less":"more"}`;
+  el("price").textContent=p.toFixed(1);
+  el("costs").innerHTML=metric("Full sweep",fmt(full),full/max,"#678079")+
+    metric("Fresh · "+change(f),fmt(f),f/max,"var(--blue)")+
+    metric("Shared · "+change(h),fmt(h),h/max,"var(--green)");
+}
+input.oninput=price;
+el("loads").innerHTML=`<tr><th>Full sweep</th><td>${fmt(H.minimum_loads)}</td><td>—</td></tr>`+
+  [F,H].map((q,i)=>`<tr><th>${i?"Shared":"Fresh"}</th><td>${fmt(q.loads)}</td><td>${q.questions_per_extra_load.toFixed(2)}</td></tr>`).join("");
+price();
+const errorRow=(name,which,total)=>`<tr><th>${name}</th>${[F,H].map(q=>`<td>${fmt(q[which])} / ${fmt(q[total])}</td>`).join("")}</tr>`;
+el("errors").innerHTML=errorRow("False clearance","chains_false_clear","chains_with_failures")+
+  errorRow("False block","chains_false_block","chains_with_passes")+errorRow("Any error","chains_any_error","chains");
+for(const e of D.errors){
+  const r=D.runs[e.run];
+  const label=`${r.name}, replay ${e.rep}, ${fmt(r.steps[e.edge])} → ${fmt(r.steps[e.edge+1])}. The ${e.policy} audit returned “${e.decision}” and the full suite says “${e.truth}”. `;
+  const jump=document.createElement("button");
+  jump.className="jump";jump.textContent="Inspect the decision ↑";
+  jump.onclick=()=>{choose([e.run,e.rep,Math.min(e.edge+1,r.steps.length-2)]);el("step").focus();el("inspect").scrollIntoView()};
+  el("witness").append(label,jump);
+}
+</script>
+</body>
+</html>

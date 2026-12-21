@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sliceaudit-local"
+version = "2.0.0"
+description = "Sequential release checks on a fixed labeled suite"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3"]
+readme = "README.md"
+
+[tool.setuptools]
+packages = ["sliceaudit"]
+package-dir = {sliceaudit = "src"}

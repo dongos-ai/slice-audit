@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When small losses add up · Slice Audit</title>
+<style>
+:root{
+ --ink:#112b2a;--muted:#45625d;--paper:#f6f7f3;--green:#006b55;--mint:#adf1ce;
+ --rust:#9b3c18;--rule:#cbd8d1;--foam:#e4f2eb;--clay:#ffede1;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--serif:Georgia,"Times New Roman",serif
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1190px;width:92%;margin:auto}
+header,nav,footer,.brand,.row,.tools,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:23px 0}
+.brand{gap:10px;font-weight:700;letter-spacing:-.65px;font-size:21px}
+.brand small{font-size:15px;font-weight:500;border-left:1px solid var(--rule);padding-left:13px;letter-spacing:0}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+nav,footer{font-weight:600;font-size:14px;gap:17px}
+section,footer{border-top:1px solid var(--rule)}
+section{padding:33px 0}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+p+p{margin-top:10px}
+h1,h2,.number{font:normal clamp(34px,3.9vw,49px)/1.06 var(--serif);letter-spacing:-.042em;text-wrap:balance}
+h1{font-size:clamp(46px,5.9vw,77px);margin:14px 0 20px}
+h3{font-size:21px;letter-spacing:-.03em;line-height:1.3}
+em,.yes{color:var(--green)}
+.no{color:var(--rust)}
+.kicker{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:10px}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:51ch}
+.note,small,dt,.key{color:var(--muted);font-size:14px}
+.note{max-width:83ch}
+.intro,.pair,.totals{display:grid;grid-template-columns:1.14fr 1fr;gap:clamp(15px,3.4vw,46px)}
+.intro{align-items:center;padding:44px 0}
+.pair,.totals{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:17px;margin-top:18px;align-items:start}
+.panel{background:white;border:1px solid var(--rule);border-radius:15px;padding:clamp(16px,2.1vw,27px)}
+.dark{background:var(--ink);color:white;border-color:var(--ink)}
+.dark .kicker,.dark strong,.dark .number{color:var(--mint)}
+.dark p,.dark dt{color:#d6e9e0}
+.number{font-size:clamp(39px,4vw,56px);margin:15px 0 6px}
+dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:17px}
+dl div{flex:1 1 100px;border-top:1px solid var(--rule);padding-top:11px}
+.dark dl div{border-color:#46635a}
+dd{font-weight:650;letter-spacing:-.02em;font-size:clamp(19px,1.7vw,23px)}
+.tools{gap:7px}
+button,select{cursor:pointer;max-width:100%;border:1px solid #8da69b;background:white;color:var(--ink);border-radius:7px;padding:9px 11px;min-height:40px;font:600 14px/1.35 "Segoe UI",Arial,sans-serif}
+select{font-size:16px}
+button:hover:enabled{background:var(--foam)}
+button:disabled{opacity:.52;cursor:default}
+.dark button{background:none;color:white;border-color:#86aa9d}
+.dark button[aria-pressed=true],.dark button:hover:enabled{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d56722;outline-offset:3px}
+label{font-size:14px;font-weight:600}
+#run{display:block;margin-top:5px;width:100%}
+.runBox{flex:1 1 320px;max-width:520px}
+.choices{align-items:end;gap:14px 20px;margin:19px 0 12px}
+#runNote{overflow-wrap:anywhere}
+.key{gap:6px 17px;margin:10px 0}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{width:10px;height:10px;display:inline-block;background:var(--green);border-radius:100%}
+.key .stop{border-radius:1px;background:var(--rust)}
+.key .diff{border:1px solid #c87336;background:#ffe1bd;border-radius:1px}
+#traceChart{width:100%;height:256px;display:block;cursor:crosshair;touch-action:pan-y}
+.controls{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+#offer{width:100%;height:38px;margin:0;cursor:pointer;accent-color:var(--green)}
+.offerJump{display:flex;align-items:center;gap:11px;justify-content:space-between;flex-wrap:wrap;margin:10px 0}
+#step{max-width:100%;flex:1}
+.ribbon{background:var(--foam);padding:12px 14px;border-radius:8px;margin-top:14px}
+.ribbon strong{color:var(--green)}
+#jumpChanged,#jumpOlder{color:var(--green)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.status{border-radius:8px;padding:10px 13px;font-size:14px}
+.status.yes{background:var(--foam)}
+.status.no{background:var(--clay)}
+.status strong{display:block;font-size:23px;letter-spacing:-.04em}
+.status span{display:block;font-weight:600}
+.status small{color:inherit}
+.taskBox{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+#task{flex:1;max-width:240px}
+#candidate{margin-top:11px}
+table{width:100%;font-size:15px;border-collapse:collapse;margin:13px 0}
+td,th{text-align:right;padding:9px 2px 9px 5px;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left;padding-left:0}
+thead{font-size:13px;color:var(--muted);line-height:1.35}
+tbody th{font-weight:600}
+td small,th small{display:block;font-size:12px;font-weight:400}
+td.yes,td.no{font-weight:700}
+.exhibit{border-top:1px solid var(--rule);margin-top:14px;padding-top:14px}
+.exhibit .kicker{margin-bottom:6px}
+.exhibit p{font-size:15px}
+#ledger .yes{background:var(--foam)}
+#ledger td,#ledger th{padding-block:12px}
+#ledger tr:last-child>*{padding-inline:5px}
+#ledger .selected{font-weight:700}
+.chart .note{margin-top:9px}
+.totals .panel{height:100%}
+#bound .number{font-size:clamp(32px,3.5vw,43px);color:var(--green)}
+#bound .note{margin-top:12px}
+details{margin-top:15px}
+summary{color:var(--green);cursor:pointer;font-weight:600}
+details p{margin-top:8px}
+.end{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}
+.end table{margin-top:0}
+.end .note{margin-top:9px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:960px){
+ .pair,.totals{grid-template-columns:1.12fr 1fr;gap:13px}
+ .panel{padding:17px}
+}
+@media(max-width:810px){
+ .intro,.pair,.totals,.end{grid-template-columns:1fr}
+ .intro{padding:29px 0}
+ .runBox{max-width:none}
+ .pair,.totals{gap:14px}
+ h1{max-width:13ch}
+ .key{gap:5px 14px}
+}
+@media(max-width:500px){
+ section{padding:24px 0}
+ .panel{padding:15px 13px}
+ .controls{gap:6px}
+ .controls button{padding:8px 9px}
+ #step{flex-basis:100%}
+ .tools button{padding-inline:9px}
+ .key,td,tbody th{font-size:13px}
+ thead,td small{font-size:12px}
+ .end table td,.end table th,#ledger td,#ledger th{padding-inline:2px}
+ #ledger{font-size:13px}
+ .status{padding:9px}
+ .status strong{font-size:21px}
+ .status small{font-size:13px}
+ #task{max-width:100%;flex-basis:100%}
+}
+@media(max-width:365px){
+ #ledger td,#ledger th,.end table td,.end table th{font-size:12px;letter-spacing:-.3px}
+ .number{font-size:36px}
+ .brand small{font-size:14px}
+ .status small{font-size:12px}
+}
+.costTitle,#bills>div:not(.bar){display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px}
+.costTitle{margin-top:22px}.costTitle output{font:600 18px var(--mono);color:var(--green)}#billScope{margin-left:5px}
+#visits .note{overflow-wrap:anywhere}#cost{width:100%;accent-color:var(--green);margin:14px 0}
+#presets{display:flex;justify-content:space-between}#presets [aria-pressed=true]{color:white;background:var(--green)}
+.bar{background:var(--foam);height:6px;margin:3px 0 9px}.bar span{height:100%;display:block;background:var(--green)}.bar:last-child span{background:var(--rust)}
+#bills strong{font:600 15px var(--mono)}#priceWinner{font-weight:600;margin-top:15px}
+#residency h2{margin:10px 0 13px}
+#residency .kicker{margin-bottom:0}
+#cacheLead{max-width:76ch}
+.cachePair{display:grid;grid-template-columns:1.07fr 1fr;gap:17px;margin-top:20px}
+.cachePrices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0}
+.cachePrices select{width:100%;margin-top:4px;display:block}
+#cacheReset{font-size:13px;color:var(--green)}
+.slotControls{margin:7px 0 15px}
+.slotControls button{width:40px;font-size:20px;padding:4px}
+#slots{accent-color:var(--green);width:100%;height:41px;margin:0;cursor:pointer}
+#cacheLines{border-top:1px solid var(--rule);padding-top:1px}
+.cacheCaption{font-size:14px;gap:2px 8px;margin:12px 0 5px}
+.cacheCaption span{font-size:13px;color:var(--muted)}
+.slotLine{display:grid;grid-template-columns:repeat(var(--columns),1fr);gap:3px;text-align:center}
+.slotLine span{display:block;border-radius:3px;font:600 15px/28px var(--mono);background:var(--paper)}
+.slotLine .yes,.cachePair .status.yes{background:var(--foam)}
+.slotLine .no,.cachePair .status.no{background:var(--clay)}
+.slotLine .active{outline:2px solid var(--ink);outline-offset:-1px}
+#slotTicks{margin-top:5px}
+#slotTicks span{font:12px/1.5 var(--mono);background:transparent;color:var(--muted)}
+#slotTicks .at{color:var(--ink);font-weight:bold}
+#cacheKey{margin-top:8px;font-size:13px}
+#cacheVerdict{font:normal clamp(26px,2.5vw,33px)/1.12 var(--serif);letter-spacing:-.03em;margin:10px 0 0;text-wrap:balance}
+#cacheVerdict+.note{margin-top:9px}
+#cacheDeltas{margin:8px 0 14px}
+.cachePair .status{background:var(--paper)}
+.cachePair .status strong{font:normal clamp(24px,2.8vw,35px)/1.15 var(--serif);letter-spacing:-.035em;margin:4px 0;overflow-wrap:anywhere}
+#cacheDeltas.wide strong{font-size:clamp(19px,2.3vw,28px)}
+#cacheExplanation{font-size:15px}
+#cacheLedger td:last-child{font-family:var(--mono);font-weight:600}
+#cacheDetails .note{max-width:91ch}
+@media(max-width:810px){
+ .cachePair{grid-template-columns:1fr;gap:14px}
+}
+@media(max-width:500px){
+ #residency .panel{padding:15px 13px}
+ .cachePrices,.cachePair .split{gap:7px}
+ .cachePair .status{padding:10px 8px;font-size:13px}
+ .cachePair .status strong{font-size:clamp(20px,6vw,27px)}
+ #cacheDeltas.wide strong{font-size:clamp(16px,5.1vw,24px)}
+ .slotLine{gap:2px}
+ #cacheLedger td,#cacheLedger th{padding-inline:1px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+ <rect width="32" height="32" rx="8" fill="#112b2a"/><path d="M7 10h18M7 16h13M7 22h8" stroke="white" stroke-width="2.2"/><circle cx="24" cy="22" r="3" fill="#a7efcf"/></svg>
+ Slice Audit <small>Historical peaks</small></div>
+ <nav aria-label="Contents"><a href="#trace">Offer history</a><a href="#context">Panel totals</a><a href="#residency">Weight loads</a><a href="docs/PEAKS.md">Design ↗</a></nav>
+</header>
+<main>
+ <noscript>Enable JavaScript for the interactive replay or read the <a href="docs/PEAK-ONLINE.md">worked example</a>.</noscript>
+ <section class="intro">
+  <div>
+   <div class="kicker">DataDecide · exact release decisions</div>
+   <h1>When small losses <em>add up.</em></h1>
+   <p class="lede">Three points down from the last release can become six points down from the best. What changes if each task keeps its own record?</p>
+   <p class="note"><strong>Local</strong> compares with the last model it approved. <strong>Peak</strong> compares with the best score it has approved on each task. Both allow a drop of three percentage points per task. A single failure blocks the offer.</p>
+  </div>
+  <div class="panel dark">
+   <div class="tools" id="panels" role="group" aria-label="Study panel">
+    <button data-panel="additional" aria-pressed="true">Additional panel</button>
+    <button data-panel="development" aria-pressed="false">Development</button>
+   </div>
+   <div id="headline" class="number"></div>
+   <p id="introResult"></p>
+   <dl>
+    <div><dt>Only Local approves</dt><dd id="localOnly"></dd></div>
+    <div><dt>Only Peak approves</dt><dd id="peakOnly"></dd></div>
+    <div><dt>Offers</dt><dd id="offerCount"></dd></div>
+   </dl>
+  </div>
+ </section>
+ <section id="trace" aria-labelledby="traceTitle">
+  <div class="kicker">01 / Follow a training run</div>
+  <h2 id="traceTitle">Where do the paths split?</h2>
+  <div class="row choices">
+   <div class="runBox"><label for="run">Checkpoint sequence</label><select id="run"></select></div>
+   <div class="tools">
+    <button id="jumpChanged">Next disagreement</button>
+    <button id="jumpOlder">Next revisit</button>
+   </div>
+  </div>
+  <p id="runNote" class="note"></p>
+  <div class="pair">
+   <figure class="chart panel" aria-labelledby="plotTitle">
+    <div class="row"><h3 id="plotTitle">One column per offer</h3><span id="offerNumber" class="note"></span></div>
+    <div class="key"><span><i></i>Approved</span><span><i class="stop"></i>Blocked</span><span><i class="diff"></i>Disagree</span></div>
+    <svg id="traceChart" role="img" aria-describedby="chartNote"></svg>
+    <div class="controls">
+     <button id="back" aria-label="Previous offer">←</button>
+     <label for="offer" class="sr">Offer number in this run</label>
+     <input type="range" id="offer" min="1" step="1">
+     <button id="next" aria-label="Next offer">→</button>
+    </div>
+    <div class="offerJump">
+     <label for="step">Step · Local / Peak</label><select id="step"></select>
+    </div>
+    <figcaption class="note" id="chartNote">The shaded area tracks cumulative scores saved by Lazy against Commit under the same Peak rule. A diamond marks an offer that buys more answers from an older model. Offers are equally spaced in training order.</figcaption>
+    <p class="ribbon" id="savings"></p>
+   </figure>
+   <article class="panel">
+    <div class="kicker" id="chosen"></div>
+    <h3 id="verdict"></h3>
+    <div class="split" id="votes"></div>
+    <div class="taskBox"><label for="task">Inspect task</label><select id="task"></select></div>
+    <p id="candidate"></p>
+    <table id="thresholds">
+     <caption class="sr">True scores, minimum passing counts and challenger margins for the selected task</caption>
+     <thead><tr><th scope="col">Rule</th><th scope="col">Prior hits</th><th scope="col">Need</th><th scope="col">Margin</th></tr></thead>
+     <tbody></tbody>
+    </table>
+    <p class="note" id="trade"></p>
+    <div class="exhibit">
+     <div class="kicker">What Lazy knew at the vote</div>
+     <p id="evidence"></p>
+    </div>
+   </article>
+  </div>
+  <div class="totals">
+   <article class="panel">
+    <div class="kicker">02 / One score per model and question</div>
+    <h3>Four ways to enforce Peak</h3>
+    <table id="ledger">
+     <caption class="sr">Scores purchased this offer, through this offer, and in the full training run</caption>
+     <thead><tr><th scope="col">Policy</th><th scope="col">This offer</th><th scope="col">To date</th><th scope="col">Full run</th></tr></thead>
+     <tbody></tbody>
+    </table>
+    <p id="work"></p>
+    <p class="note" id="revisited"></p>
+    <details><summary>What does each policy buy?</summary>
+     <p class="note"><strong>Complete</strong> scores every model in full. <strong>Eager</strong> stops on a certified failure and finishes passing tasks. <strong>Commit</strong> pauses passing tasks, then buys every outstanding answer if the model ships.</p>
+     <p class="note"><strong>Lazy</strong> can promote a partially scored model. It refines older answers when it needs a tighter bound on a record. All four start empty and charge initial work to the first offer. The three early stopping policies visit shorter tasks first, in batches of up to 64.</p>
+    </details>
+   </article>
+   <article class="panel" id="bound">
+    <div class="kicker">03 / Hindsight · whole run</div>
+    <h3>How small could a proof be?</h3>
+    <div class="number" id="minimum"></div>
+    <p id="gap"></p>
+    <p class="note">This minimum forces every verdict under every completion of the missing answers. A proof can choose individual bits after seeing the full table. A live scorer has to find them.</p>
+    <p class="note"><a href="docs/PEAK-PROOF.md">Why this is the minimum</a> · <a href="scripts/peak_receipt.py">Export a proof</a></p>
+   </article>
+  </div>
+ </section>
+ <section id="context" aria-labelledby="contextTitle">
+  <div class="kicker" id="panelScope"></div>
+  <h2 id="contextTitle">What did it cost across runs?</h2>
+  <div class="end">
+   <div>
+    <table id="pooled">
+     <caption class="sr">Panel totals across all offers</caption>
+     <thead><tr><th scope="col">Policy</th><th scope="col">Scores</th><th scope="col">Switches</th><th scope="col">Partial</th></tr></thead>
+     <tbody></tbody>
+    </table>
+    <p class="note">Each switch changes the model between scoring calls. Partial counts challengers still incomplete at the vote. Buying fewer answers can require extra model switches. No elapsed times were measured here.</p>
+   </div>
+   <div>
+    <p id="effect"></p><p class="note" id="criterion"></p><p id="scope" class="note"></p>
+    <p class="note">The two panels share questions. Exact agreement is with a census of this fixed suite. It gives no guarantee on new items. <a href="verify_peaks.py">Verify the archive</a>.</p>
+   </div>
+  </div>
+ </section>
+ <section id="visits" aria-labelledby="visitTitle">
+  <div class="kicker">Follow-up · one active model</div>
+  <h2 id="visitTitle">When is a return visit worth it?</h2>
+  <p>Record keeps the exact hurdle for each task and releases each model permanently. Terminal also knows which offer ends the run. Lazy can buy fewer scores by reopening older models.</p>
+  <div class="end">
+   <div>
+    <label for="billScope">Charge these offers</label>
+    <select id="billScope"><option value="panel">Entire panel</option><option value="run">Selected run</option></select>
+    <p id="pricedName" class="note"></p>
+    <div class="costTitle"><label for="cost">One switch costs</label><output id="price" for="cost"></output></div>
+    <input id="cost" type="range" min="0" max="1000" step="1" value="100" aria-describedby="priceRule">
+    <div id="presets"><button data-cents="0">Free</button><button data-cents="100">1</button><button data-cents="200">2</button><button data-cents="1000">10</button></div>
+    <p class="note" id="priceRule">Each answer costs one unit. A switch is a change of model between scorer calls. The initial load is free. This is a hypothetical cost, with fixed answers and a 64-item batch limit.</p>
+   </div>
+   <div>
+    <div class="bars" id="bills"></div>
+    <div id="priceWinner" role="status" aria-live="polite"></div>
+    <p class="note" id="pricePoint"></p>
+    <p class="note"><a href="docs/RECORD-PROOF.md">Why a single visit has this price</a> · <a href="docs/RECORD-RESULTS.md">All cost comparisons</a></p>
+   </div>
+  </div>
+ </section>
+ <section id="residency" aria-labelledby="cacheTitle">
+  <div class="row">
+   <div class="kicker">Follow-up · weight residency</div>
+   <div class="tools">
+    <label for="cachePanel">Study panel</label>
+    <select id="cachePanel"><option value="additional">Additional</option><option value="development">Development</option></select>
+   </div>
+  </div>
+  <h2 id="cacheTitle">When does a switch <em>need a load?</em></h2>
+  <p id="cacheLead"></p>
+  <p class="note">One slot holds one checkpoint. Switching to a model already in memory costs no extra load. Try different prices per switch and per load, each in units of one scored answer.</p>
+  <div class="cachePair">
+   <article class="panel" aria-labelledby="slotTitle">
+    <div class="row">
+     <h3 id="slotTitle">Where does Lazy win?</h3>
+     <button id="cacheReset">Reset example</button>
+    </div>
+    <div class="cachePrices">
+     <label>Switch price<select id="cacheSwitch">
+      <option value="0">Free</option><option value="1" selected>1</option><option value="2">2</option>
+     </select></label>
+     <label>Load price<select id="cacheLoad">
+      <option value="1">1</option><option value="10">10</option>
+      <option value="100" selected>100</option><option value="1000">1,000</option>
+     </select></label>
+    </div>
+    <div class="costTitle"><label for="slots">Weight slots</label><output id="slotValue" for="slots"></output></div>
+    <div class="controls slotControls">
+     <button id="slotDown" aria-label="One fewer weight slot">−</button>
+     <input id="slots" type="range" min="1" step="1" value="3" aria-describedby="cacheLimit">
+     <button id="slotUp" aria-label="One more weight slot">+</button>
+    </div>
+    <div id="cacheLines">
+     <div class="row cacheCaption"><strong>LRU</strong><span id="lruThreshold"></span></div>
+     <div class="slotLine" id="lruLine" aria-hidden="true"></div>
+     <div class="row cacheCaption"><strong>Best possible</strong><span id="optThreshold"></span></div>
+     <div class="slotLine" id="optLine" aria-hidden="true"></div>
+     <div class="slotLine" id="slotTicks" aria-hidden="true"></div>
+     <p class="note" id="cacheKey"><strong class="yes">+ Lazy cheaper</strong> · <strong class="no">− Record cheaper</strong> · = Tie</p>
+    </div>
+    <p class="note" id="cacheLimit"></p>
+   </article>
+   <article class="panel" aria-labelledby="cacheVerdict">
+    <div id="cacheScope" class="kicker"></div>
+    <div role="status" aria-live="polite" aria-atomic="true">
+     <h3 id="cacheVerdict"></h3>
+     <p class="note">Lazy’s savings against Record, in answer units</p>
+     <div class="split" id="cacheDeltas">
+      <div class="status" id="lruResult"><span>Lazy · LRU</span><strong id="lruNet"></strong><small id="lruReloads"></small></div>
+      <div class="status" id="optResult"><span>Lazy · best</span><strong id="optNet"></strong><small id="optReloads"></small></div>
+     </div>
+    </div>
+    <p id="cacheExplanation"></p>
+    <table id="cacheLedger">
+     <caption class="sr">Total model loads and costs in scored-answer units for the entire panel</caption>
+     <thead><tr><th scope="col">Policy</th><th scope="col">Loads</th><th scope="col">Total cost</th></tr></thead>
+     <tbody></tbody>
+    </table>
+    <p class="note">LRU evicts the model used least recently. The best possible schedule knows every future visit. Both replay the same Lazy requests. Record loads each checkpoint once.</p>
+   </article>
+  </div>
+  <details id="cacheDetails">
+   <summary>Which costs are measured?</summary>
+   <p class="note">The answer counts and model visits come from replaying fixed checkpoint responses. Each run starts with empty memory. Loading absent weights costs one load, including the first. Eviction is free and leaves paid answers available. Models take equal space within a run.</p>
+   <p class="note">The prices are hypothetical. They do not measure latency, hardware capacity or concurrent serving. The <a href="#visits">switch-only comparison</a> above charges no loads and has its own price control.</p>
+   <p class="note"><a href="docs/RESIDENCY-RESULTS.md">All slot counts</a> · <a href="docs/RESIDENCY-PROOF.md">Minimum-load proof</a> · <a href="verify_residency.py">Verify the replay</a></p>
+  </details>
+ </section>
+ <div id="announce" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+</main>
+<footer><span>Slice Audit · DataDecide</span><nav aria-label="Further reading"><a href="docs/PEAK-ONLINE.md">Online proof</a><a href="ordering.html">Reorder the tasks</a><a href="examples/peaks.py">Python example</a><a href="feedback.html">Local decisions</a></nav></footer>
+<script>
+const data = __DATA__;
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const pct = x => (100*x).toFixed(2)+"%";
+const sum = list => list.reduce((x,y)=>x+y,0);
+const words = {complete:"Complete",eager:"Eager",commit:"Commit",lazy:"Lazy",record:"Record",terminal:"Terminal"};
+const tasks = data.tasks.map(t=>({
+ arc_challenge:"ARC Challenge",arc_easy:"ARC Easy",boolq:"BoolQ",csqa:"CommonsenseQA",
+ openbookqa:"OpenBookQA",piqa:"PIQA",socialiqa:"Social IQA",winogrande:"WinoGrande"
+})[t] || t);
+const labels = {additional:"Additional panel",development:"Development panel"};
+const commit = data.policies.indexOf("commit"), lazy = data.policies.indexOf("lazy");
+const changed = o => (o.peak===null)!==(o.local===null);
+const revisit = (o,i) => i>0 && o.prior.length>0;
+const verdictWord = g => g===null ? "Approve" : "Block";
+const interval = (lo,hi) => lo===hi ? fmt(lo) : fmt(lo)+"–"+fmt(hi);
+let panel, run, position, cumulative, points;
+
+function renderPanel(key){
+ panel = data.panels[key];
+ $("cachePanel").value=key;
+ residency();
+ for(const button of $("panels").children)
+  button.setAttribute("aria-pressed",String(button.dataset.panel===key));
+ const {counts:c,totals:t,effect:e,runs}=panel;
+ const delta = c.local_only+c.peak_only;
+ $("headline").textContent=fmt(delta)+(delta===1?" changed vote":" changed votes");
+ $("introResult").innerHTML="Commit finishes scoring every approved model. Lazy can defer those answers. Across "+
+  runs.length+" runs, Lazy bought <strong>"+pct(e.mean)+" fewer scores</strong> on average. Both matched every Peak census decision.";
+ $("localOnly").textContent=fmt(c.local_only);
+ $("peakOnly").textContent=fmt(c.peak_only);
+ $("offerCount").textContent=fmt(c.offers);
+ $("panelScope").textContent=labels[key]+" / "+runs.length+" runs · "+fmt(c.offers+runs.length)+" checkpoints";
+ $("pooled").tBodies[0].innerHTML=data.policies.map(k=>"<tr><th scope='row'>"+words[k]+
+  "</th><td>"+fmt(t[k].paid)+"</td><td>"+fmt(t[k].switches)+"</td><td>"+fmt(t[k].partial)+"</td></tr>").join("");
+ $("effect").innerHTML="<strong>"+pct(e.mean)+" mean saving</strong> across equally weighted runs. "+
+  "The descriptive 95% interval is "+pct(e.lo)+" to "+pct(e.hi)+" from 10,000 paired resamples of whole runs. "+
+  "Lazy saved work in "+e.wins+" of "+runs.length+" runs. Pooling scores instead gives "+
+  pct(1-t.lazy.paid/t.commit.paid)+".";
+ $("criterion").textContent=e.material===null ?
+  "The development panel was already known. The prespecified materiality test applies only to the additional panel." :
+  "The additional panel "+(e.material?"met":"did not meet")+" the prespecified bar of exact verdicts, no run worse, a mean saving of at least 2% and a strictly positive lower endpoint.";
+ $("scope").textContent="After the first offer of each run, Lazy bought "+
+  fmt(t.lazy.reference_paid)+" more answers from older accepted models across "+fmt(t.lazy.revisit_offers)+" offers. "+
+  "Local approved "+fmt(c.local)+" offers and Peak approved "+fmt(c.peak)+".";
+ $("run").replaceChildren(...runs.map((r,j)=>{
+  const parts=r.name.split("-"), seed=parts.pop(), size=parts.pop();
+  const mix=parts.join(" ").replace("dclm","DCLM").replace("dolma","Dolma").replace("falcon","Falcon");
+  return new Option(mix+" · "+size+" · seed "+seed,j);
+ }));
+ points=runs.flatMap((r,j)=>r.offers.map((o,i)=>({o,i,j})));
+ $("jumpChanged").disabled=!points.some(p=>changed(p.o));
+ $("jumpOlder").disabled=!points.some(p=>revisit(p.o,p.i));
+ const first=points.find(p=>changed(p.o)) || points[0];
+ setRun(first.j,first.i);
+}
+
+function price(){
+ const showRun=$("billScope").value==="run";
+ const billed=showRun?run.prices:panel.prices;
+ const cents=Number($("cost").value);
+ $("price").textContent=fmt(cents/100)+" "+(cents===100?"answer":"answers");
+ $("cost").setAttribute("aria-valuetext",$("price").textContent);
+ $("pricedName").textContent=showRun?run.name:panel.runs.length+" training runs · "+fmt(panel.counts.offers)+" offers";
+ for(const button of $("presets").children)button.setAttribute("aria-pressed",String(cents===Number(button.dataset.cents)));
+ const keys=["commit","record","terminal","lazy"];
+ const totals=keys.map(k=>100*billed[k].paid+cents*billed[k].switches);
+ const maximum=Math.max(1,...totals);
+ $("bills").innerHTML=keys.map((k,i)=>'<div><span>'+words[k]+'</span><strong>'+fmt(totals[i]/100)+'</strong></div>'+
+   '<div class="bar"><span style="width:'+(100*totals[i]/maximum)+'%"></span></div>').join("");
+ const diff=totals[1]-totals[3];
+ $("priceWinner").textContent=diff?(diff>0?"Lazy":"Record")+" costs "+fmt(Math.abs(diff)/100)+" fewer units than "+(diff>0?"Record.":"Lazy."):"Record and Lazy cost the same.";
+ const a=billed.record.paid-billed.lazy.paid, b=billed.lazy.switches-billed.record.switches;
+ $("pricePoint").textContent="Lazy saves "+fmt(a)+" scores relative to Record. "+
+ (b>0?"With "+fmt(b)+" extra switches, they tie at "+fmt(a)+" / "+fmt(b)+" ≈ "+(a/b).toFixed(3)+" answers per switch.":b===0?"Both make the same number of switches.":"Lazy also makes "+fmt(-b)+" fewer switches.");
+}
+$("billScope").onchange=price;
+$("cost").oninput=price;
+for(const b of $("presets").children)b.onclick=()=>{$("cost").value=b.dataset.cents;price()};
+
+// The last displayed capacity eliminates all reloads on both panels.
+const slotCount=Math.max(...Object.values(data.panels).map(p=>p.residency.lru.indexOf(0)+1));
+$("slots").max=slotCount;
+$("cacheLines").style.setProperty("--columns",slotCount);
+const slotText=k=>fmt(k)+(k===1?" slot":" slots");
+const reloadText=n=>fmt(n)+(n===1?" reload":" reloads");
+function residency(){
+ const {record,lazy:deferred}=panel.prices, loads=panel.residency;
+ const s=Number($("cacheSwitch").value), w=Number($("cacheLoad").value);
+ const k=Number($("slots").value);
+ const saved=record.paid-deferred.paid, switches=deferred.switches-record.switches;
+ const margin=saved-s*switches;
+ const baseline=record.paid+record.switches*s+loads.first*w;
+ $("cacheScope").textContent=labels[$("cachePanel").value]+" · "+panel.runs.length+" runs · "+slotText(k);
+ $("cacheLead").textContent="Lazy buys "+fmt(saved)+" fewer answers than Record, but switches models "+
+  fmt(switches)+" more times across this panel. How many of those switches force a reload?";
+ $("slotValue").textContent=slotText(k);
+ $("slots").setAttribute("aria-valuetext",slotText(k));
+ $("slotDown").disabled=k===1;
+ $("slotUp").disabled=k===slotCount;
+ $("cacheLimit").textContent="All reloads disappear at "+slotText(loads.lru.indexOf(0)+1)+
+  " with LRU and "+slotText(loads.opt.indexOf(0)+1)+" with foresight. Extra slots then make no difference.";
+ const columns=Array.from({length:slotCount},(_,i)=>i+1);
+ $("slotTicks").innerHTML=columns.map(i=>{
+  const visible=i===k || ((i===1 || i===slotCount || i%4===1) && Math.abs(i-k)>1);
+  return '<span class="'+(i===k?'at':'')+'">'+(visible?i:'')+'</span>';
+ }).join("");
+ const rows=[["Record",loads.first,baseline]];
+ function compare(key,caption){
+  const extra=loads[key], savings=extra.map(n=>margin-n*w);
+  const first=savings.findIndex(x=>x>0)+1, net=savings[k-1];
+  $(key+"Threshold").textContent=first===1?"Lazy wins at any capacity":
+   first>1?"Lazy wins from "+slotText(first):"No strict Lazy win";
+  const tone=x=>x>0?"yes":x<0?"no":"";
+  const sign=x=>x>0?"+":x<0?"−":"=";
+  $(key+"Line").innerHTML=columns.map(i=>{
+   const x=savings[i-1];
+   return '<span class="'+tone(x)+(k===i?' active':'')+'">'+sign(x)+'</span>';
+  }).join("");
+  $(key+"Result").className="status "+tone(net);
+  $(key+"Net").textContent=net?sign(net)+fmt(Math.abs(net)):"Tie";
+  $(key+"Reloads").textContent=reloadText(extra[k-1]);
+  rows.push([caption,loads.first+extra[k-1],baseline-net]);
+  return net;
+ }
+ const online=compare("lru","Lazy · LRU"), best=compare("opt","Lazy · best");
+ $("cacheDeltas").classList.toggle("wide",Math.max(Math.abs(online),Math.abs(best))>=1000000);
+ $("cacheVerdict").textContent=online>0?"Lazy wins with LRU.":
+  best<0?"Record wins even with perfect foresight.":
+  online<0 && best>0?"Record wins with LRU. Lazy wins with foresight.":
+  online===best?"Both policies tie.":best===0?"At best, Lazy ties Record.":"LRU ties. Better eviction can win.";
+ $("cacheExplanation").textContent=margin<0?
+  "Extra switches alone cost "+fmt(-margin)+" units more than Lazy saves on answers.":
+  margin===0?"Switch costs use up the entire saving. Each reload puts Lazy behind.":
+  "After switches, Lazy has "+fmt(margin)+" units left. To beat Record it can afford at most "+
+  reloadText(Math.floor((margin-1)/w))+" at this load price.";
+ $("cacheLedger").tBodies[0].innerHTML=rows.map(([name,count,total])=>
+  "<tr><th scope='row'>"+name+"</th><td>"+fmt(count)+"</td><td>"+fmt(total)+"</td></tr>"
+ ).join("");
+}
+$("cachePanel").onchange=event=>renderPanel(event.target.value);
+$("cacheSwitch").onchange=$("cacheLoad").onchange=$("slots").oninput=residency;
+$("slotDown").onclick=()=>{$("slots").stepDown();residency()};
+$("slotUp").onclick=()=>{$("slots").stepUp();residency()};
+$("cacheReset").onclick=()=>{
+ $("slots").value=3;
+ $("cacheSwitch").value=1;
+ $("cacheLoad").value=100;
+ residency();
+};
+
+function setRun(index,initial){
+ run=panel.runs[index];
+ price();
+ $("run").value=index;
+ const n=run.offers.length;
+ $("offer").max=n;
+ const count=run.offers.filter(changed).length;
+ const irregular=run.cadence.missing.length+run.cadence.extra.length;
+ $("runNote").textContent=run.name+" · "+count+" of "+n+" votes differ. "+
+  (irregular?run.cadence.missing.length+" missing and "+run.cadence.extra.length+" extra steps against nominal cadence. ":"")+
+  "Jump buttons continue into the next run in this panel.";
+ $("step").replaceChildren(...run.offers.map((o,i)=>
+  new Option(fmt(run.steps[i+1])+" · "+verdictWord(o.local)+" / "+verdictWord(o.peak),i+1)));
+ const totals=data.policies.map(()=>0);
+ cumulative=run.offers.map(o=>o.paid.map((cost,k)=>(totals[k]+=cost)));
+ $("minimum").textContent=fmt(run.minimum)+" answers";
+ const l=run.totals.lazy;
+ $("gap").textContent="Lazy bought "+fmt(l.paid-run.minimum)+" more scores than the smallest possible proof. "+
+  "It returned to older models on "+fmt(l.revisit_offers)+" offers after the first, buying "+fmt(l.reference_paid)+" answers.";
+ const i=initial===undefined?run.offers.findIndex(changed):initial;
+ selectOffer(Math.max(0,i));
+}
+
+function jump(predicate){
+ const from=points.findIndex(p=>p.j===Number($("run").value) && p.i===position);
+ for(let offset=1;offset<=points.length;offset++){
+  const p=points[(from+offset)%points.length];
+  if(predicate(p.o,p.i)){setRun(p.j,p.i);return}
+ }
+}
+
+function draw(){
+ const svg=$("traceChart"), w=Math.max(210,Math.round(svg.getBoundingClientRect().width));
+ const left=53, right=w-8, bottom=206, top=96;
+ const n=run.offers.length, dx=(right-left)/n, x=i=>left+(i+.5)*dx;
+ const path=cumulative.map(c=>c[commit]-c[lazy]);
+ const high=Math.max(1,...path), y=v=>bottom-v*(bottom-top)/high;
+ svg.setAttribute("viewBox","0 0 "+w+" 256");
+ svg.setAttribute("aria-label","Local and Peak decisions and cumulative savings. "+
+  run.offers.filter(changed).length+" disagreements over "+n+" offers. "+
+  "At offer "+(position+1)+", "+fmt(path[position])+" scores saved.");
+ svg.replaceChildren();
+ function add(tag,attrs,txt){
+  const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+  if(txt!==undefined)el.textContent=txt;
+  svg.append(el);
+ }
+ function label(x0,y0,txt,anchor="start"){
+  add("text",{x:x0,y:y0,fill:"#45625d","font-size":12,"text-anchor":anchor},txt);
+ }
+ function line(x1,y1,x2,y2,stroke="#cbd8d1"){
+  add("line",{x1,y1,x2,y2,stroke,"stroke-width":1});
+ }
+ label(0,21,"Local");label(0,46,"Peak");
+ label(0,79,"Cumulative scores saved");label(0,237,"Revisit");
+ line(left,233,right,233);
+ for(const value of [0,high]){
+  label(left-7,y(value)+4,fmt(value),"end");
+  line(left,y(value),right,y(value));
+ }
+ const chartPoints=path.map((v,i)=>x(i)+","+y(v)).join(" ");
+ add("polygon",{points:left+","+bottom+" "+chartPoints+" "+x(n-1)+","+bottom,fill:"#c3edda"});
+ add("polyline",{points:left+","+bottom+" "+chartPoints,stroke:"#006b55","stroke-width":2,fill:"none"});
+ const r=Math.min(6.3,dx*.39);
+ run.offers.forEach((o,i)=>{
+  const cx=x(i);
+  if(changed(o))add("rect",{x:cx-dx*.46,y:4,width:dx*.92,height:51,rx:2,fill:"#ffe1bd",stroke:"#c87336","stroke-width":.7});
+  [o.local,o.peak].forEach((fail,k)=>{
+   const cy=17+25*k;
+   if(fail===null)add("circle",{cx,cy,r,fill:"#006b55"});
+   else add("rect",{x:cx-r,y:cy-r,width:r*2,height:r*2,fill:"#9b3c18",rx:.5});
+  });
+  if(revisit(o,i)){
+   const d=Math.min(5,dx*.45);
+   add("polygon",{points:[cx,233-d,cx+d,233,cx,233+d,cx-d,233].join(" "),fill:"#112b2a"});
+  }
+ });
+ const here=x(position);
+ add("rect",{x:here-dx*.5,y:1,width:dx,height:57,rx:2,fill:"none",stroke:"#112b2a","stroke-width":1.6});
+ line(here,89,here,241,"#112b2a");
+ add("circle",{cx:here,cy:y(path[position]),r:4.4,fill:"#112b2a",stroke:"white","stroke-width":1.5});
+ label(left,254,"1");label(right,254,fmt(n),"end");
+ svg.onclick=event=>{
+  const bounds=svg.getBoundingClientRect();
+  const at=(event.clientX-bounds.left)*w/bounds.width;
+  selectOffer(Math.max(0,Math.min(n-1,Math.floor((at-left)/dx))));
+ };
+}
+
+function showEvidence(g){
+ const o=run.offers[position], i=position+1, score=run.scores[i][g];
+ const n=data.sizes[g], tolerance=Math.floor(3*n/100);
+ const refs=[o.current,o.leaders[g]];
+ $("task").value=g;
+ $("candidate").textContent="Challenger got "+fmt(score)+" of "+fmt(n)+" right. Allowed drop on this task is "+fmt(tolerance)+".";
+ $("thresholds").tBodies[0].innerHTML=refs.map((j,k)=>{
+  const hits=run.scores[j][g], goal=hits-tolerance, margin=score-goal;
+  return "<tr><th scope='row'>"+(k?"Peak":"Local")+"</th><td>"+fmt(hits)+"<small>Step "+fmt(run.steps[j])+
+   "</small></td><td>"+fmt(goal)+"</td><td class='"+(margin<0?"no":"yes")+"'>"+
+   (margin>0?"+":"")+fmt(margin)+"</td></tr>";
+ }).join("");
+ const difference=run.scores[refs[1]][g]-run.scores[refs[0]][g];
+ $("trade").textContent=(difference===0?"Both rules require the same count here. ":
+  "Peak requires "+fmt(Math.abs(difference))+(difference>0?" more":" fewer")+" correct here. ")+
+  (difference<0?"A higher score on the Local path never entered the Peak history.":
+   "A zero margin passes. Each path updates only after its own approvals.");
+ const [depth,hits,low,high]=o.evidence[g], upper=hits+n-depth;
+ const skipped=o.peak!==null && data.order.indexOf(g)>data.order.indexOf(o.peak);
+ $("evidence").textContent=skipped?
+  "A failure on "+tasks[o.peak]+" ended this audit before "+tasks[g]+". The table above uses complete scores recovered afterward.":
+  "After "+fmt(depth)+" challenger answers, its final count could be "+interval(hits,upper)+
+  ". The pass threshold was "+interval(low,high)+". "+
+  (hits>=high?"Even the lowest possible score clears the highest required count.":
+   "Even the highest possible score falls below the lowest required count.");
+ $("announce").textContent=run.name+", step "+fmt(run.steps[i])+". Local "+verdictWord(o.local)+
+  ", Peak "+verdictWord(o.peak)+". "+tasks[g]+". "+$("candidate").textContent+" "+$("trade").textContent+
+  " "+$("savings").textContent;
+}
+
+function selectOffer(index){
+ position=index;
+ const o=run.offers[index], i=index+1, n=run.offers.length;
+ const c=cumulative[index], through=c[commit]-c[lazy];
+ $("back").disabled=i===1;
+ $("next").disabled=i===n;
+ $("offer").value=i;
+ $("offer").setAttribute("aria-valuetext","Offer "+i+" of "+n+", step "+fmt(run.steps[i]));
+ $("offerNumber").textContent="Offer "+i+" of "+n;
+ $("step").value=i;
+ $("chosen").textContent="Step "+fmt(run.steps[i])+" / offer "+i;
+ $("verdict").textContent=changed(o)?(o.peak===null?"Only Peak approves":"Only Local approves"):
+  (o.peak===null?"Both approve":"Both block");
+ $("votes").innerHTML=[o.local,o.peak].map((g,k)=>
+  "<div class='status "+(g===null?"yes":"no")+"'><span>"+(k?"Peak":"Local")+"</span>"+
+  "<strong>"+verdictWord(g)+"</strong><small>"+(g===null?"All "+tasks.length+" tasks":"Fails "+tasks[g])+"</small></div>"
+ ).join("");
+ $("savings").innerHTML="<strong>"+fmt(through)+" scores saved so far.</strong> Lazy has bought "+
+  fmt(c[lazy])+" answers against Commit’s "+fmt(c[commit])+".";
+ $("ledger").tBodies[0].innerHTML=data.policies.map((k,j)=>
+  "<tr class='"+(j===lazy?"yes":"")+"'><th scope='row'>"+words[k]+"</th><td>"+fmt(o.paid[j])+
+  "</td><td class='selected'>"+fmt(c[j])+"</td><td>"+fmt(run.totals[k].paid)+"</td></tr>"
+ ).join("");
+ const old=sum(o.prior.map(pair=>pair[1])), delta=o.paid[commit]-o.paid[lazy];
+ $("work").textContent="This offer cost Lazy "+fmt(o.paid[lazy]-old)+" challenger scores and "+fmt(old)+
+  (i===1?" initial scores. ":" scores on older models. ")+
+  (delta===0?"Its bill matched Commit’s.":"It bought "+fmt(Math.abs(delta))+(delta>0?" fewer":" more")+" scores than Commit here.");
+ $("revisited").textContent=(old?(i===1?"Initial work at ":"Additional work at ")+
+  o.prior.map(([j,d])=>"step "+fmt(run.steps[j])+" ("+fmt(d)+")").join(", ")+". ":"")+
+  "For the full run, Lazy switched models "+fmt(run.totals.lazy.switches)+" times and Commit switched "+
+  fmt(run.totals.commit.switches)+" times.";
+ const slack=g=>(run.scores[i][g]-run.scores[o.leaders[g]][g]+Math.floor(3*data.sizes[g]/100))/data.sizes[g];
+ const closest=data.order.reduce((a,b)=>slack(b)<slack(a)?b:a);
+ showEvidence(o.peak??o.local??closest);
+ draw();
+}
+
+$("task").replaceChildren(...tasks.map((name,g)=>new Option(name,g)));
+$("task").onchange=event=>showEvidence(Number(event.target.value));
+$("run").onchange=event=>setRun(Number(event.target.value));
+$("offer").oninput=event=>selectOffer(Number(event.target.value)-1);
+$("step").onchange=event=>selectOffer(Number(event.target.value)-1);
+$("back").onclick=()=>selectOffer(position-1);
+$("next").onclick=()=>selectOffer(position+1);
+$("jumpChanged").onclick=()=>jump(changed);
+$("jumpOlder").onclick=()=>jump(revisit);
+for(const button of $("panels").children)button.onclick=()=>renderPanel(button.dataset.panel);
+renderPanel("additional");
+window.addEventListener("resize",draw);
+</script>
+</body>
+</html>

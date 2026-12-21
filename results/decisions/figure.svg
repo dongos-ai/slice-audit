@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 364" role="img" aria-labelledby="title desc">
+<title id="title">The cost of guarding against one extra message</title>
+<desc id="desc">One column per training run in order of shared savings within size. Circles show shared order (+11.728% mean), squares the same order with an 11-bit safeguard (−7.560%). Negative savings mean extra scores. When census decisions set both paths, shared saves +11.729% relative to fresh.</desc>
+<rect width="760" height="364" fill="#f6f7f3"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#112b2a">
+<text x="22" y="34" font-size="25" fill="#112b2a" text-anchor="start" font-weight="bold">The cost of guarding against one extra message</text>
+<text x="22" y="59" font-size="15" fill="#45625d" text-anchor="start">Paid scores saved vs. a fresh question order at each offer   ·   32 replays per run</text>
+<text x="63" y="106" font-size="14" fill="#45625d" text-anchor="end">+20%</text>
+<path d="M74 101H503" stroke="#cad7d1"/>
+<text x="63" y="143" font-size="14" fill="#45625d" text-anchor="end">+10%</text>
+<path d="M74 138H503" stroke="#cad7d1"/>
+<text x="63" y="180" font-size="14" fill="#112b2a" text-anchor="end" font-weight="bold">Fresh</text>
+<text x="63" y="217" font-size="14" fill="#45625d" text-anchor="end">−10%</text>
+<path d="M74 212H503" stroke="#cad7d1"/>
+<text x="63" y="254" font-size="14" fill="#45625d" text-anchor="end">−20%</text>
+<path d="M74 249H503" stroke="#cad7d1"/>
+<path d="M288 89V282" stroke="#cad7d1" stroke-dasharray="3 4"/>
+<g data-run="falcon-with-cc-750M-14">
+<title>falcon-with-cc-750M-14 · shared +3.192% · safeguard −25.724%</title>
+<path d="M89 175V163.189" stroke="#08765e" stroke-width="5"/>
+<circle cx="89" cy="163.189" r="5" fill="#08765e"/>
+<path d="M89 175V270.179" stroke="#c56b3d" stroke-width="5"/>
+<rect x="84" y="265.179" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="falcon-with-cc-750M-2">
+<title>falcon-with-cc-750M-2 · shared +8.166% · safeguard −15.315%</title>
+<path d="M111 175V144.787" stroke="#08765e" stroke-width="5"/>
+<circle cx="111" cy="144.787" r="5" fill="#08765e"/>
+<path d="M111 175V231.665" stroke="#c56b3d" stroke-width="5"/>
+<rect x="106" y="226.665" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="dclm-baseline-top-10p-750M-15">
+<title>dclm-baseline-top-10p-750M-15 · shared +9.309% · safeguard −7.022%</title>
+<path d="M133 175V140.558" stroke="#08765e" stroke-width="5"/>
+<circle cx="133" cy="140.558" r="5" fill="#08765e"/>
+<path d="M133 175V200.982" stroke="#c56b3d" stroke-width="5"/>
+<rect x="128" y="195.982" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="dclm-baseline-top-10p-750M-14">
+<title>dclm-baseline-top-10p-750M-14 · shared +9.956% · safeguard −4.277%</title>
+<path d="M155 175V138.161" stroke="#08765e" stroke-width="5"/>
+<circle cx="155" cy="138.161" r="5" fill="#08765e"/>
+<path d="M155 175V190.826" stroke="#c56b3d" stroke-width="5"/>
+<rect x="150" y="185.826" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="dolma1.7-no-reddit-750M-14">
+<title>dolma1.7-no-reddit-750M-14 · shared +10.150% · safeguard −9.497%</title>
+<path d="M177 175V137.446" stroke="#08765e" stroke-width="5"/>
+<circle cx="177" cy="137.446" r="5" fill="#08765e"/>
+<path d="M177 175V210.137" stroke="#c56b3d" stroke-width="5"/>
+<rect x="172" y="205.137" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="falcon-with-cc-750M-15">
+<title>falcon-with-cc-750M-15 · shared +10.349% · safeguard −4.190%</title>
+<path d="M199 175V136.707" stroke="#08765e" stroke-width="5"/>
+<circle cx="199" cy="136.707" r="5" fill="#08765e"/>
+<path d="M199 175V190.505" stroke="#c56b3d" stroke-width="5"/>
+<rect x="194" y="185.505" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="dolma1.7-no-reddit-750M-15">
+<title>dolma1.7-no-reddit-750M-15 · shared +10.895% · safeguard −5.173%</title>
+<path d="M221 175V134.689" stroke="#08765e" stroke-width="5"/>
+<circle cx="221" cy="134.689" r="5" fill="#08765e"/>
+<path d="M221 175V194.141" stroke="#c56b3d" stroke-width="5"/>
+<rect x="216" y="189.141" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="dolma1.7-no-reddit-750M-2">
+<title>dolma1.7-no-reddit-750M-2 · shared +12.727% · safeguard −8.243%</title>
+<path d="M243 175V127.910" stroke="#08765e" stroke-width="5"/>
+<circle cx="243" cy="127.910" r="5" fill="#08765e"/>
+<path d="M243 175V205.500" stroke="#c56b3d" stroke-width="5"/>
+<rect x="238" y="200.500" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="dclm-baseline-top-10p-750M-2">
+<title>dclm-baseline-top-10p-750M-2 · shared +12.854% · safeguard −5.503%</title>
+<path d="M265 175V127.439" stroke="#08765e" stroke-width="5"/>
+<circle cx="265" cy="127.439" r="5" fill="#08765e"/>
+<path d="M265 175V195.362" stroke="#c56b3d" stroke-width="5"/>
+<rect x="260" y="190.362" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="dolma1.7-no-reddit-1B-5">
+<title>dolma1.7-no-reddit-1B-5 · shared +10.654% · safeguard −8.587%</title>
+<path d="M312 175V135.579" stroke="#08765e" stroke-width="5"/>
+<circle cx="312" cy="135.579" r="5" fill="#08765e"/>
+<path d="M312 175V206.773" stroke="#c56b3d" stroke-width="5"/>
+<rect x="307" y="201.773" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="falcon-with-cc-1B-5">
+<title>falcon-with-cc-1B-5 · shared +11.620% · safeguard −7.203%</title>
+<path d="M334 175V132.005" stroke="#08765e" stroke-width="5"/>
+<circle cx="334" cy="132.005" r="5" fill="#08765e"/>
+<path d="M334 175V201.652" stroke="#c56b3d" stroke-width="5"/>
+<rect x="329" y="196.652" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="dolma1.7-no-reddit-1B-4">
+<title>dolma1.7-no-reddit-1B-4 · shared +12.790% · safeguard −4.995%</title>
+<path d="M356 175V127.679" stroke="#08765e" stroke-width="5"/>
+<circle cx="356" cy="127.679" r="5" fill="#08765e"/>
+<path d="M356 175V193.480" stroke="#c56b3d" stroke-width="5"/>
+<rect x="351" y="188.480" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="dclm-baseline-top-10p-1B-5">
+<title>dclm-baseline-top-10p-1B-5 · shared +13.095% · safeguard −4.311%</title>
+<path d="M378 175V126.548" stroke="#08765e" stroke-width="5"/>
+<circle cx="378" cy="126.548" r="5" fill="#08765e"/>
+<path d="M378 175V190.950" stroke="#c56b3d" stroke-width="5"/>
+<rect x="373" y="185.950" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="falcon-with-cc-1B-4">
+<title>falcon-with-cc-1B-4 · shared +14.044% · safeguard −7.788%</title>
+<path d="M400 175V123.039" stroke="#08765e" stroke-width="5"/>
+<circle cx="400" cy="123.039" r="5" fill="#08765e"/>
+<path d="M400 175V203.817" stroke="#c56b3d" stroke-width="5"/>
+<rect x="395" y="198.817" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="dolma1.7-no-reddit-1B-2">
+<title>dolma1.7-no-reddit-1B-2 · shared +14.057% · safeguard −5.300%</title>
+<path d="M422 175V122.990" stroke="#08765e" stroke-width="5"/>
+<circle cx="422" cy="122.990" r="5" fill="#08765e"/>
+<path d="M422 175V194.608" stroke="#c56b3d" stroke-width="5"/>
+<rect x="417" y="189.608" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="dclm-baseline-top-10p-1B-4">
+<title>dclm-baseline-top-10p-1B-4 · shared +15.097% · safeguard −5.794%</title>
+<path d="M444 175V119.140" stroke="#08765e" stroke-width="5"/>
+<circle cx="444" cy="119.140" r="5" fill="#08765e"/>
+<path d="M444 175V196.439" stroke="#c56b3d" stroke-width="5"/>
+<rect x="439" y="191.439" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="dclm-baseline-top-10p-1B-2">
+<title>dclm-baseline-top-10p-1B-2 · shared +15.414% · safeguard −3.157%</title>
+<path d="M466 175V117.970" stroke="#08765e" stroke-width="5"/>
+<circle cx="466" cy="117.970" r="5" fill="#08765e"/>
+<path d="M466 175V186.679" stroke="#c56b3d" stroke-width="5"/>
+<rect x="461" y="181.679" width="10" height="10" fill="#c56b3d"/>
+</g>
+<g data-run="falcon-with-cc-1B-2">
+<title>falcon-with-cc-1B-2 · shared +16.737% · safeguard −4.009%</title>
+<path d="M488 175V113.072" stroke="#08765e" stroke-width="5"/>
+<circle cx="488" cy="113.072" r="5" fill="#08765e"/>
+<path d="M488 175V189.832" stroke="#c56b3d" stroke-width="5"/>
+<rect x="483" y="184.832" width="10" height="10" fill="#c56b3d"/>
+</g>
+<path d="M74 175H503" stroke="#112b2a" stroke-width="1.5"/>
+<text x="177" y="302" font-size="15" fill="#112b2a" text-anchor="middle" font-weight="bold">750M parameters</text>
+<text x="400" y="302" font-size="15" fill="#112b2a" text-anchor="middle" font-weight="bold">1B parameters</text>
+<rect x="524" y="80" width="214" height="230" rx="7" fill="white"/>
+<text x="542" y="104" font-size="15" fill="#112b2a" text-anchor="start" font-weight="bold">Mean across 18 runs</text>
+<circle cx="548" cy="128" r="5" fill="#08765e"/>
+<text x="563" y="133" font-size="15" fill="#112b2a" text-anchor="start">Shared order</text>
+<text x="563" y="161" font-size="26" fill="#08765e" text-anchor="start" font-weight="bold">+11.728%</text>
+<rect x="543" y="181" width="10" height="10" fill="#c56b3d"/>
+<text x="563" y="191" font-size="15" fill="#112b2a" text-anchor="start">11-bit safeguard</text>
+<text x="563" y="219" font-size="26" fill="#9c4827" text-anchor="start" font-weight="bold">−7.560%</text>
+<path d="M542 237H720" stroke="#cad7d1"/>
+<text x="542" y="261" font-size="15" fill="#112b2a" text-anchor="start">Shared on census path</text>
+<text x="542" y="290" font-size="24" fill="#3866ae" text-anchor="start" font-weight="bold">+11.729%</text>
+<path d="M22 319H738" stroke="#cad7d1"/>
+<text x="22" y="345" font-size="14" fill="#45625d" text-anchor="start">Each column is a run. The safeguard covers one 11-bit message after the first offer. None was sent.</text>
+</g>
+</svg>

@@ -17,9 +17,23 @@ class Record:
     checks: list = field(default_factory=list)
 
 
+def complete_array(raw, dtype=None):
+    # np.asarray drops a MaskedArray's mask, exposing unobserved backing values.
+    if np.ma.is_masked(raw):
+        raise ValueError("incomplete audit data")
+    return np.asarray(raw, dtype=dtype)
+
+
+def error_bits(raw, shape):
+    answer = complete_array(raw)
+    if answer.dtype.kind != "b" or answer.shape != shape:
+        raise ValueError("expected one boolean error per query")
+    return answer
+
+
 def bucketize(groups, correct):
-    groups = np.asarray(groups)
-    correct = np.asarray(correct)
+    groups = complete_array(groups)
+    correct = complete_array(correct)
     if (
         groups.ndim != 1
         or groups.shape != correct.shape
@@ -34,10 +48,25 @@ def bucketize(groups, correct):
 
 
 def full(sets, wrong):
+    wrong = complete_array(wrong)
+    if wrong.ndim != 1 or wrong.dtype.kind != "b":
+        raise ValueError("expected boolean candidate errors")
     return BLOCK if any(int(wrong[idx].sum()) > len(idx) // 20 for idx in sets) else SHIP
 
 
-def audit(sets, risk, ask, seed, *, prefix=128, extra=512, trigger=0.30, focus=True, detail=False, targets=None):
+def audit(
+    sets,
+    risk,
+    ask,
+    seed,
+    *,
+    prefix=128,
+    extra=512,
+    trigger=0.30,
+    focus=True,
+    detail=False,
+    targets=None,
+):
     """ask(indices) supplies candidate error bits. Prices all calls, including the probe.
 
     There is no access to unseen candidate outputs. Each stratum must be a disjoint
@@ -45,14 +74,16 @@ def audit(sets, risk, ask, seed, *, prefix=128, extra=512, trigger=0.30, focus=T
     """
     if prefix < 0 or extra < 0 or not 0 <= trigger <= 1 or not sets or min(map(len, sets)) < 1:
         raise ValueError("invalid probe")
+    sets = [complete_array(rows) for rows in sets]
     if prefix:
-        risk = np.asarray(risk, dtype=float)
+        risk = complete_array(risk, dtype=float)
     if prefix and (np.ndim(risk) != 1 or not np.isfinite(risk).all()):
         raise ValueError("risk must be finite")
     groups = len(sets)
     target = [len(rows) // 20 + 1 for rows in sets] if targets is None else list(targets)
-    if len(target)!=groups or any(not isinstance(k,(int,np.integer)) or not 1<=k<=len(s)
-                                  for s,k in zip(sets,target)):
+    if len(target) != groups or any(
+        not isinstance(k, (int, np.integer)) or not 1 <= k <= len(s) for s, k in zip(sets, target)
+    ):
         raise ValueError("invalid failure count")
     order = [idx[np.argsort(-risk[idx], kind="stable")] if prefix else idx for idx in sets]
     calls = rounds = 0
@@ -66,9 +97,9 @@ def audit(sets, risk, ask, seed, *, prefix=128, extra=512, trigger=0.30, focus=T
         if not todo:
             return
         ids = np.concatenate([r for _, r in todo])
-        ans = np.asarray(ask(ids))
-        if ans.shape != ids.shape or ans.dtype.kind != "b":
-            raise ValueError("expected one boolean error per query")
+        # Keep the billed width independent of the scorer's array metadata,
+        # as in witness_only and the profile runner.
+        ans = error_bits(ask(ids.copy()), ids.shape)
         calls += len(ids)
         rounds += 1
         off = 0
@@ -155,7 +186,8 @@ def witness_only(sets, risk, ask, batch=128):
     """Zero sampling error on the fixed suite. Count actual failures, never extrapolate."""
     if batch <= 0 or not sets or min(map(len, sets)) < 1:
         raise ValueError("invalid cohort or batch")
-    risk = np.asarray(risk, dtype=float)
+    sets = [complete_array(rows) for rows in sets]
+    risk = complete_array(risk, dtype=float)
     if risk.ndim != 1 or not np.isfinite(risk).all():
         raise ValueError("risk must be finite")
     ranks = [idx[np.argsort(-risk[idx], kind="stable")] for idx in sets]
@@ -168,9 +200,7 @@ def witness_only(sets, risk, ask, batch=128):
     needed = np.asarray(list(map(len, sets))) // 20 + 1
     for start in range(0, len(order), batch):
         idx = order[start : start + batch]
-        answer = np.asarray(ask(idx))
-        if answer.shape != idx.shape or answer.dtype.kind != "b":
-            raise ValueError("expected one boolean error per query")
+        answer = error_bits(ask(idx.copy()), idx.shape)
         counts += np.bincount(group[start : start + batch][answer], minlength=len(sets))
         found = np.flatnonzero(counts >= needed)
         if len(found):

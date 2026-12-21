@@ -1,0 +1,3392 @@
+{
+  "anchor": {
+    "by_mixture": {
+      "dclm-baseline": {
+        "census_calls": 2447640.0,
+        "ci95_vs_census": [
+          0.46235924619041074,
+          0.5086810628832789
+        ],
+        "ci95_vs_fixed": [
+          0.08468320721660745,
+          0.13736840173516174
+        ],
+        "ci95_vs_paired": [
+          0.07954384523492598,
+          0.1059070782243494
+        ],
+        "ci95_vs_pooled": [
+          0.022293259106748037,
+          0.06056726147552768
+        ],
+        "ci95_vs_uniform": [
+          0.01078805701985344,
+          0.055923963614130545
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -1207318.84375,
+        "delta_vs_fixed": -169376.84375,
+        "delta_vs_paired": -123660.5625,
+        "delta_vs_pooled": -48433.21875,
+        "delta_vs_uniform": -48563.34375,
+        "edges": 142,
+        "mean_calls_per_edge": 8734.656029929578,
+        "reference_calls": 516724.0,
+        "sampled_calls": 723597.15625,
+        "saving_vs_census": 0.4874821326178463,
+        "saving_vs_fixed": 0.11307757587151647,
+        "saving_vs_paired": 0.09190322672877838,
+        "saving_vs_pooled": 0.03798348324447473,
+        "saving_vs_uniform": 0.03390493388860394,
+        "total_calls": 1240321.15625,
+        "trajectories": 6,
+        "trajectories_beating_uniform": 4,
+        "trajectory_mean_calls_per_edge": 8857.668619791666
+      },
+      "dolma1.7": {
+        "census_calls": 2447640.0,
+        "ci95_vs_census": [
+          0.5124521419466447,
+          0.5484594799918056
+        ],
+        "ci95_vs_fixed": [
+          0.1277343832075213,
+          0.1931748944724632
+        ],
+        "ci95_vs_paired": [
+          0.05534133750729705,
+          0.07992209491332296
+        ],
+        "ci95_vs_pooled": [
+          0.020965585969750327,
+          0.0515649945988649
+        ],
+        "ci95_vs_uniform": [
+          0.005381169324408154,
+          0.07119900895139952
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -1290564.1875,
+        "delta_vs_fixed": -216443.125,
+        "delta_vs_paired": -85434.59375,
+        "delta_vs_pooled": -41713.59375,
+        "delta_vs_uniform": -46674.625,
+        "edges": 142,
+        "mean_calls_per_edge": 8148.421214788732,
+        "reference_calls": 516724.0,
+        "sampled_calls": 640351.8125,
+        "saving_vs_census": 0.5300942459207252,
+        "saving_vs_fixed": 0.1603040291270698,
+        "saving_vs_paired": 0.06785420993545252,
+        "saving_vs_pooled": 0.03600857630648183,
+        "saving_vs_uniform": 0.03656134308296808,
+        "total_calls": 1157075.8125,
+        "trajectories": 6,
+        "trajectories_beating_uniform": 4,
+        "trajectory_mean_calls_per_edge": 8117.8090106797135
+      },
+      "fineweb-edu": {
+        "census_calls": 2447640.0,
+        "ci95_vs_census": [
+          0.46080281142725293,
+          0.4960041664325712
+        ],
+        "ci95_vs_fixed": [
+          0.0992435343996516,
+          0.13666026006476534
+        ],
+        "ci95_vs_paired": [
+          0.06773866083070156,
+          0.09492712389491194
+        ],
+        "ci95_vs_pooled": [
+          0.015177341822341088,
+          0.04571508852002606
+        ],
+        "ci95_vs_uniform": [
+          0.0020257158092738827,
+          0.03798976471494127
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -1160203.71875,
+        "delta_vs_fixed": -183658.59375,
+        "delta_vs_paired": -110108.8125,
+        "delta_vs_pooled": -35967.0,
+        "delta_vs_uniform": -33909.09375,
+        "edges": 142,
+        "mean_calls_per_edge": 9066.452684859154,
+        "reference_calls": 516724.0,
+        "sampled_calls": 770712.28125,
+        "saving_vs_census": 0.4759353866700955,
+        "saving_vs_fixed": 0.11876946712570328,
+        "saving_vs_paired": 0.08023126656343975,
+        "saving_vs_pooled": 0.02964433984272784,
+        "saving_vs_uniform": 0.021219557931944053,
+        "total_calls": 1287436.28125,
+        "trajectories": 6,
+        "trajectories_beating_uniform": 4,
+        "trajectory_mean_calls_per_edge": 9053.94533354377
+      }
+    },
+    "by_size": {
+      "1B": {
+        "census_calls": 3426696.0,
+        "ci95_vs_census": [
+          0.4817812720511244,
+          0.5206197126090992
+        ],
+        "ci95_vs_fixed": [
+          0.12603410362035952,
+          0.17353956586994052
+        ],
+        "ci95_vs_paired": [
+          0.06355593957655795,
+          0.08616073525596324
+        ],
+        "ci95_vs_pooled": [
+          0.02080438616993662,
+          0.03216453632960203
+        ],
+        "ci95_vs_uniform": [
+          0.04032361774719871,
+          0.07057692346262835
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -1715780.8125,
+        "delta_vs_fixed": -295135.1875,
+        "delta_vs_paired": -141040.1875,
+        "delta_vs_pooled": -47705.125,
+        "delta_vs_uniform": -96572.21875,
+        "edges": 198,
+        "mean_calls_per_edge": 8640.985795454546,
+        "reference_calls": 734292.0,
+        "sampled_calls": 976623.1875,
+        "saving_vs_census": 0.500709958659887,
+        "saving_vs_fixed": 0.1475248507383778,
+        "saving_vs_paired": 0.07510931450520117,
+        "saving_vs_pooled": 0.026691546195623153,
+        "saving_vs_uniform": 0.05390311991659078,
+        "total_calls": 1710915.1875,
+        "trajectories": 9,
+        "trajectories_beating_uniform": 9,
+        "trajectory_mean_calls_per_edge": 8640.985795454546
+      },
+      "750M": {
+        "census_calls": 3916224.0,
+        "ci95_vs_census": [
+          0.4708586800648433,
+          0.5193241557484299
+        ],
+        "ci95_vs_fixed": [
+          0.0912219836278147,
+          0.13599852677820767
+        ],
+        "ci95_vs_paired": [
+          0.07332133995503373,
+          0.09813806243086398
+        ],
+        "ci95_vs_pooled": [
+          0.02488813007790622,
+          0.06041772286955766
+        ],
+        "ci95_vs_uniform": [
+          -0.006760856271590624,
+          0.022426934586585016
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -1942305.9375,
+        "delta_vs_fixed": -274343.375,
+        "delta_vs_paired": -178163.78125,
+        "delta_vs_pooled": -78408.6875,
+        "delta_vs_uniform": -32574.84375,
+        "edges": 228,
+        "mean_calls_per_edge": 8657.535361842105,
+        "reference_calls": 815880.0,
+        "sampled_calls": 1158038.0625,
+        "saving_vs_census": 0.49496455147922436,
+        "saving_vs_fixed": 0.11390919734448196,
+        "saving_vs_paired": 0.08488315431324592,
+        "saving_vs_pooled": 0.04239938673349978,
+        "saving_vs_uniform": 0.007220770019086601,
+        "total_calls": 1973918.0625,
+        "trajectories": 9,
+        "trajectories_beating_uniform": 3,
+        "trajectory_mean_calls_per_edge": 8711.962847222221
+      }
+    },
+    "claim": {
+      "checks": {
+        "both_sizes_improve": true,
+        "false_block_below_cap": true,
+        "false_clear_below_cap": true,
+        "lower_above_zero": true,
+        "primary_full_panel": false,
+        "saving_above_3pct": true
+      },
+      "substantial": false
+    },
+    "comparison_scenario": "cold",
+    "costs": {
+      "cold": {
+        "fixed": {
+          "census_calls": 7342920.0,
+          "ci95_vs_census": [
+            0.41035552347655,
+            0.434416236622754
+          ],
+          "ci95_vs_fixed": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_paired": [
+            -0.09299944262275722,
+            -0.03323674573746794
+          ],
+          "ci95_vs_pooled": [
+            -0.14429016416414878,
+            -0.08540307786103216
+          ],
+          "ci95_vs_uniform": [
+            -0.13317805773513763,
+            -0.10104603012570151
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -3088608.1875,
+          "delta_vs_fixed": 0.0,
+          "delta_vs_paired": 250274.59375,
+          "delta_vs_pooled": 443364.75,
+          "delta_vs_uniform": 440331.5,
+          "edges": 426,
+          "mean_calls_per_edge": 9986.647447183099,
+          "reference_calls": 1550172.0,
+          "sampled_calls": 2704139.8125,
+          "saving_vs_census": 0.4224454881960831,
+          "saving_vs_fixed": 0.0,
+          "saving_vs_paired": -0.06110883912678739,
+          "saving_vs_pooled": -0.11328163661746397,
+          "saving_vs_uniform": -0.1162773522667598,
+          "total_calls": 4254311.8125,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 9978.187030460858
+        },
+        "paired": {
+          "census_calls": 7342920.0,
+          "ci95_vs_census": [
+            0.43664816295747355,
+            0.4722660372662988
+          ],
+          "ci95_vs_fixed": [
+            0.03013715481332195,
+            0.08081161791308121
+          ],
+          "ci95_vs_paired": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_pooled": [
+            -0.056695294897369686,
+            -0.04234023840854144
+          ],
+          "ci95_vs_uniform": [
+            -0.07661163491511408,
+            -0.03162089560054319
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -3338882.78125,
+          "delta_vs_fixed": -250274.59375,
+          "delta_vs_paired": 0.0,
+          "delta_vs_pooled": 193090.15625,
+          "delta_vs_uniform": 190056.90625,
+          "edges": 426,
+          "mean_calls_per_edge": 9399.148400821596,
+          "reference_calls": 1550172.0,
+          "sampled_calls": 2453865.21875,
+          "saving_vs_census": 0.4539073073786579,
+          "saving_vs_fixed": 0.054292318477490324,
+          "saving_vs_paired": 0.0,
+          "saving_vs_pooled": -0.04947837870121739,
+          "saving_vs_uniform": -0.054503241646113844,
+          "total_calls": 4004037.21875,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 2,
+          "trajectory_mean_calls_per_edge": 9435.683748947811
+        },
+        "pooled": {
+          "census_calls": 7342920.0,
+          "ci95_vs_census": [
+            0.4647097864793988,
+            0.49563349340707463
+          ],
+          "ci95_vs_fixed": [
+            0.0764365004782216,
+            0.12278447729801205
+          ],
+          "ci95_vs_paired": [
+            0.04042806959625808,
+            0.05344457882836757
+          ],
+          "ci95_vs_pooled": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_uniform": [
+            -0.02813291820540328,
+            0.017606699196296684
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -3531972.9375,
+          "delta_vs_fixed": -443364.75,
+          "delta_vs_paired": -193090.15625,
+          "delta_vs_pooled": 0.0,
+          "delta_vs_uniform": -3033.25,
+          "edges": 426,
+          "mean_calls_per_edge": 8945.885123239437,
+          "reference_calls": 1550172.0,
+          "sampled_calls": 2260775.0625,
+          "saving_vs_census": 0.479831858934899,
+          "saving_vs_fixed": 0.098922137555913,
+          "saving_vs_paired": 0.04693841658768545,
+          "saving_vs_pooled": 0.0,
+          "saving_vs_uniform": -0.005048525129343343,
+          "total_calls": 3810947.0625,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 9,
+          "trajectory_mean_calls_per_edge": 8987.916258943604
+        },
+        "routed": {
+          "census_calls": 7342920.0,
+          "ci95_vs_census": [
+            0.4825608622775694,
+            0.5136192140635234
+          ],
+          "ci95_vs_fixed": [
+            0.11300589866776367,
+            0.14969225933119976
+          ],
+          "ci95_vs_paired": [
+            0.07115369089398732,
+            0.08890010282835425
+          ],
+          "ci95_vs_pooled": [
+            0.025084157720568555,
+            0.04480410177965025
+          ],
+          "ci95_vs_uniform": [
+            0.015761495482470942,
+            0.045757292867365795
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -3658086.75,
+          "delta_vs_fixed": -569478.5625,
+          "delta_vs_paired": -319203.96875,
+          "delta_vs_pooled": -126113.8125,
+          "delta_vs_uniform": -129147.0625,
+          "edges": 426,
+          "mean_calls_per_edge": 8649.843309859154,
+          "reference_calls": 1550172.0,
+          "sampled_calls": 2134661.25,
+          "saving_vs_census": 0.4978372550695556,
+          "saving_vs_fixed": 0.13071702404142985,
+          "saving_vs_paired": 0.07999623440922354,
+          "saving_vs_pooled": 0.03454546646456147,
+          "saving_vs_uniform": 0.030561944967838692,
+          "total_calls": 3684833.25,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 12,
+          "trajectory_mean_calls_per_edge": 8676.474321338384
+        },
+        "uniform": {
+          "census_calls": 7342920.0,
+          "ci95_vs_census": [
+            0.4670298872423716,
+            0.49737711976633964
+          ],
+          "ci95_vs_fixed": [
+            0.09137045764351615,
+            0.11645498370249321
+          ],
+          "ci95_vs_paired": [
+            0.028208010178272784,
+            0.0694565584854771
+          ],
+          "ci95_vs_pooled": [
+            -0.0202396207470745,
+            0.024829811349323678
+          ],
+          "ci95_vs_uniform": [
+            0.0,
+            0.0
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -3528939.6875,
+          "delta_vs_fixed": -440331.5,
+          "delta_vs_paired": -190056.90625,
+          "delta_vs_pooled": 3033.25,
+          "delta_vs_uniform": 0.0,
+          "edges": 426,
+          "mean_calls_per_edge": 8953.005428403756,
+          "reference_calls": 1550172.0,
+          "sampled_calls": 2263808.3125,
+          "saving_vs_census": 0.4818062580084114,
+          "saving_vs_fixed": 0.10331458847274402,
+          "saving_vs_paired": 0.049606721599927434,
+          "saving_vs_pooled": 0.0025597725181850262,
+          "saving_vs_uniform": 0.0,
+          "total_calls": 3813980.3125,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 8952.811047102974
+        }
+      },
+      "reused": {
+        "fixed": {
+          "census_calls": 5792748.0,
+          "ci95_vs_census": [
+            0.5207305164863753,
+            0.5524299813167343
+          ],
+          "ci95_vs_fixed": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_paired": [
+            -0.16196332618423712,
+            -0.05524148182289693
+          ],
+          "ci95_vs_pooled": [
+            -0.25495937837758803,
+            -0.1445763376635905
+          ],
+          "ci95_vs_uniform": [
+            -0.23662248092895596,
+            -0.17043746359808581
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -3088608.1875,
+          "delta_vs_fixed": 0.0,
+          "delta_vs_paired": 250274.59375,
+          "delta_vs_pooled": 443364.75,
+          "delta_vs_uniform": 440331.5,
+          "edges": 426,
+          "mean_calls_per_edge": 6347.7460387323945,
+          "reference_calls": 0.0,
+          "sampled_calls": 2704139.8125,
+          "saving_vs_census": 0.5368247613045504,
+          "saving_vs_fixed": 0.0,
+          "saving_vs_paired": -0.10464510467027385,
+          "saving_vs_pooled": -0.19622498463547874,
+          "saving_vs_uniform": -0.20107683832311904,
+          "total_calls": 2704139.8125,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 6298.256895780724
+        },
+        "paired": {
+          "census_calls": 5792748.0,
+          "ci95_vs_census": [
+            0.5550859062050382,
+            0.5999806299851799
+          ],
+          "ci95_vs_fixed": [
+            0.04720526964307943,
+            0.12773771489514235
+          ],
+          "ci95_vs_paired": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_pooled": [
+            -0.09571541876377308,
+            -0.0722203476515844
+          ],
+          "ci95_vs_uniform": [
+            -0.13532497613341915,
+            -0.05356947326342004
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -3338882.78125,
+          "delta_vs_fixed": -250274.59375,
+          "delta_vs_paired": 0.0,
+          "delta_vs_pooled": 193090.15625,
+          "delta_vs_uniform": 190056.90625,
+          "edges": 426,
+          "mean_calls_per_edge": 5760.246992370892,
+          "reference_calls": 0.0,
+          "sampled_calls": 2453865.21875,
+          "saving_vs_census": 0.5767205755061275,
+          "saving_vs_fixed": 0.08570290656890611,
+          "saving_vs_paired": 0.0,
+          "saving_vs_pooled": -0.0836443467072767,
+          "saving_vs_uniform": -0.0946676241646806,
+          "total_calls": 2453865.21875,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 2,
+          "trajectory_mean_calls_per_edge": 5755.753614267676
+        },
+        "pooled": {
+          "census_calls": 5792748.0,
+          "ci95_vs_census": [
+            0.5905732273287928,
+            0.6296850907415645
+          ],
+          "ci95_vs_fixed": [
+            0.12102202370944874,
+            0.1939197196248397
+          ],
+          "ci95_vs_paired": [
+            0.06698707817636387,
+            0.08676029300170673
+          ],
+          "ci95_vs_pooled": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_uniform": [
+            -0.05250206569814932,
+            0.0294650602303204
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -3531972.9375,
+          "delta_vs_fixed": -443364.75,
+          "delta_vs_paired": -193090.15625,
+          "delta_vs_pooled": 0.0,
+          "delta_vs_uniform": -3033.25,
+          "edges": 426,
+          "mean_calls_per_edge": 5306.983714788732,
+          "reference_calls": 0.0,
+          "sampled_calls": 2260775.0625,
+          "saving_vs_census": 0.6096494981421189,
+          "saving_vs_fixed": 0.15629202545095466,
+          "saving_vs_paired": 0.07668542548812317,
+          "saving_vs_pooled": 0.0,
+          "saving_vs_uniform": -0.011018312910886202,
+          "total_calls": 2260775.0625,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 9,
+          "trajectory_mean_calls_per_edge": 5307.986124263469
+        },
+        "routed": {
+          "census_calls": 5792748.0,
+          "ci95_vs_census": [
+            0.6130620802267347,
+            0.6527141687905754
+          ],
+          "ci95_vs_fixed": [
+            0.17914109528276054,
+            0.23779860068531794
+          ],
+          "ci95_vs_paired": [
+            0.11741988067421122,
+            0.14585084394603962
+          ],
+          "ci95_vs_pooled": [
+            0.04263392055104167,
+            0.07662523845353554
+          ],
+          "ci95_vs_uniform": [
+            0.025931590635652656,
+            0.077541841954125
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -3658086.75,
+          "delta_vs_fixed": -569478.5625,
+          "delta_vs_paired": -319203.96875,
+          "delta_vs_pooled": -126113.8125,
+          "delta_vs_uniform": -129147.0625,
+          "edges": 426,
+          "mean_calls_per_edge": 5010.941901408451,
+          "reference_calls": 0.0,
+          "sampled_calls": 2134661.25,
+          "saving_vs_census": 0.6325530087764194,
+          "saving_vs_fixed": 0.2075365524548333,
+          "saving_vs_paired": 0.13139461953212883,
+          "saving_vs_pooled": 0.05884338553376083,
+          "saving_vs_uniform": 0.05121988916606704,
+          "total_calls": 2134661.25,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 12,
+          "trajectory_mean_calls_per_edge": 4996.54418665825
+        },
+        "uniform": {
+          "census_calls": 5792748.0,
+          "ci95_vs_census": [
+            0.593182627927592,
+            0.6324701994857118
+          ],
+          "ci95_vs_fixed": [
+            0.1444000338442438,
+            0.1872143769547889
+          ],
+          "ci95_vs_paired": [
+            0.04371407729593044,
+            0.11381601553258756
+          ],
+          "ci95_vs_pooled": [
+            -0.0377981445326755,
+            0.0426468246597349
+          ],
+          "ci95_vs_uniform": [
+            0.0,
+            0.0
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -3528939.6875,
+          "delta_vs_fixed": -440331.5,
+          "delta_vs_paired": -190056.90625,
+          "delta_vs_pooled": 3033.25,
+          "delta_vs_uniform": 0.0,
+          "edges": 426,
+          "mean_calls_per_edge": 5314.104019953052,
+          "reference_calls": 0.0,
+          "sampled_calls": 2263808.3125,
+          "saving_vs_census": 0.612231143372346,
+          "saving_vs_fixed": 0.16462929509142163,
+          "saving_vs_paired": 0.08030021436012598,
+          "saving_vs_pooled": 0.0031596005052493097,
+          "saving_vs_uniform": 0.0,
+          "total_calls": 2263808.3125,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 5272.880912422839
+        }
+      }
+    },
+    "edges": 426,
+    "edges_costing_less": 142,
+    "edges_costing_more": 216,
+    "leave_one_out": {
+      "dclm-baseline": {
+        "census_calls": 4895280.0,
+        "ci95_vs_census": [
+          0.4830264544231425,
+          0.5231521545207698
+        ],
+        "ci95_vs_fixed": [
+          0.11846454910773169,
+          0.16317361620657522
+        ],
+        "ci95_vs_paired": [
+          0.06431739985645739,
+          0.08437879972996296
+        ],
+        "ci95_vs_pooled": [
+          0.02208957179655655,
+          0.04437815231000841
+        ],
+        "ci95_vs_uniform": [
+          0.010715379189606125,
+          0.04887897616632593
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -2450767.90625,
+        "delta_vs_fixed": -400101.71875,
+        "delta_vs_paired": -195543.40625,
+        "delta_vs_pooled": -77680.59375,
+        "delta_vs_uniform": -80583.71875,
+        "edges": 284,
+        "mean_calls_per_edge": 8607.436949823943,
+        "reference_calls": 1033448.0,
+        "sampled_calls": 1411064.09375,
+        "saving_vs_census": 0.5030148162954103,
+        "saving_vs_fixed": 0.13953674812638656,
+        "saving_vs_paired": 0.07404273824944613,
+        "saving_vs_pooled": 0.03282645807460484,
+        "saving_vs_uniform": 0.028890450507456072,
+        "total_calls": 2444512.09375,
+        "trajectories": 12,
+        "trajectories_beating_uniform": 8,
+        "trajectory_mean_calls_per_edge": 8585.877172111743
+      },
+      "dolma1.7": {
+        "census_calls": 4895280.0,
+        "ci95_vs_census": [
+          0.4666316368502111,
+          0.4968186788671026
+        ],
+        "ci95_vs_fixed": [
+          0.09920990898108267,
+          0.13139685081027694
+        ],
+        "ci95_vs_paired": [
+          0.07635840093061942,
+          0.09658547383052551
+        ],
+        "ci95_vs_pooled": [
+          0.02220201049363666,
+          0.04787436744623917
+        ],
+        "ci95_vs_uniform": [
+          0.011735889542847936,
+          0.042422092955287365
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -2367522.5625,
+        "delta_vs_fixed": -353035.4375,
+        "delta_vs_paired": -233769.375,
+        "delta_vs_pooled": -84400.21875,
+        "delta_vs_uniform": -82472.4375,
+        "edges": 284,
+        "mean_calls_per_edge": 8900.554357394367,
+        "reference_calls": 1033448.0,
+        "sampled_calls": 1494309.4375,
+        "saving_vs_census": 0.4817087596439709,
+        "saving_vs_fixed": 0.11592352149860989,
+        "saving_vs_paired": 0.08606724664610906,
+        "saving_vs_pooled": 0.033813911543601284,
+        "saving_vs_uniform": 0.027562245910273998,
+        "total_calls": 2527757.4375,
+        "trajectories": 12,
+        "trajectories_beating_uniform": 8,
+        "trajectory_mean_calls_per_edge": 8955.80697666772
+      },
+      "fineweb-edu": {
+        "census_calls": 4895280.0,
+        "ci95_vs_census": [
+          0.48942489518477716,
+          0.527614990797682
+        ],
+        "ci95_vs_fixed": [
+          0.11267314023024426,
+          0.16194540136030314
+        ],
+        "ci95_vs_paired": [
+          0.06839076475047477,
+          0.09123505305034513
+        ],
+        "ci95_vs_pooled": [
+          0.025692883899921103,
+          0.05052531361356075
+        ],
+        "ci95_vs_uniform": [
+          0.015426128584792769,
+          0.05583769817248657
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -2497883.03125,
+        "delta_vs_fixed": -385819.96875,
+        "delta_vs_paired": -209095.15625,
+        "delta_vs_pooled": -90146.8125,
+        "delta_vs_uniform": -95237.96875,
+        "edges": 284,
+        "mean_calls_per_edge": 8441.538622359154,
+        "reference_calls": 1033448.0,
+        "sampled_calls": 1363948.96875,
+        "saving_vs_census": 0.5087881892692857,
+        "saving_vs_fixed": 0.13669080249929313,
+        "saving_vs_paired": 0.07987871833211545,
+        "saving_vs_pooled": 0.03699602977547828,
+        "saving_vs_uniform": 0.03523313848578601,
+        "total_calls": 2397396.96875,
+        "trajectories": 12,
+        "trajectories_beating_uniform": 8,
+        "trajectory_mean_calls_per_edge": 8487.73881523569
+      }
+    },
+    "methods": {
+      "fixed": {
+        "affected_edges": 14,
+        "below_cap": true,
+        "by_half": {
+          "early": {
+            "affected_edges": 6,
+            "below_cap": true,
+            "edges": 213,
+            "errors": 6,
+            "max_errors_on_edge": 1,
+            "mean_calls": 5704.944835680752,
+            "mean_rounds": 5.126026995305164,
+            "rate": 0.0008802816901408451,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5671.7838480289,
+            "trials": 6816
+          },
+          "late": {
+            "affected_edges": 8,
+            "below_cap": true,
+            "edges": 213,
+            "errors": 8,
+            "max_errors_on_edge": 1,
+            "mean_calls": 6990.547241784037,
+            "mean_rounds": 5.554430751173709,
+            "rate": 0.0011737089201877935,
+            "trajectories": 18,
+            "trajectory_mean_calls": 6924.729943532548,
+            "trials": 6816
+          }
+        },
+        "by_truth": {
+          "block": {
+            "affected_edges": 9,
+            "below_cap": true,
+            "edges": 108,
+            "errors": 9,
+            "max_errors_on_edge": 1,
+            "mean_calls": 5998.176793981482,
+            "mean_rounds": 4.8998842592592595,
+            "rate": 0.0026041666666666665,
+            "trajectories": 18,
+            "trajectory_mean_calls": 6183.768591733305,
+            "trials": 3456
+          },
+          "ship": {
+            "affected_edges": 5,
+            "below_cap": true,
+            "edges": 318,
+            "errors": 5,
+            "max_errors_on_edge": 1,
+            "mean_calls": 6466.467669025157,
+            "mean_rounds": 5.489779874213837,
+            "rate": 0.0004913522012578616,
+            "trajectories": 18,
+            "trajectory_mean_calls": 6363.938362046957,
+            "trials": 10176
+          }
+        },
+        "edges": 426,
+        "errors": 14,
+        "false_block": {
+          "affected_edges": 5,
+          "below_cap": true,
+          "edges": 318,
+          "errors": 5,
+          "max_errors_on_edge": 1,
+          "mean_calls": 6466.467669025157,
+          "mean_rounds": 5.489779874213837,
+          "rate": 0.0004913522012578616,
+          "trajectories": 18,
+          "trajectory_mean_calls": 6363.938362046957,
+          "trials": 10176
+        },
+        "false_clear": {
+          "affected_edges": 9,
+          "below_cap": true,
+          "edges": 108,
+          "errors": 9,
+          "max_errors_on_edge": 1,
+          "mean_calls": 5998.176793981482,
+          "mean_rounds": 4.8998842592592595,
+          "rate": 0.0026041666666666665,
+          "trajectories": 18,
+          "trajectory_mean_calls": 6183.768591733305,
+          "trials": 3456
+        },
+        "max_errors_on_edge": 1,
+        "mean_calls": 6347.7460387323945,
+        "mean_rounds": 5.340228873239437,
+        "rate": 0.0010269953051643193,
+        "trajectories": 18,
+        "trajectory_mean_calls": 6298.256895780724,
+        "trials": 13632
+      },
+      "paired": {
+        "affected_edges": 0,
+        "below_cap": true,
+        "by_half": {
+          "early": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 213,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 5615.6964495305165,
+            "mean_rounds": 32.45921361502347,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5609.461453949214,
+            "trials": 6816
+          },
+          "late": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 213,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 5904.797535211268,
+            "mean_rounds": 30.28301056338028,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5902.045774586139,
+            "trials": 6816
+          }
+        },
+        "by_truth": {
+          "block": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 108,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 4581.395543981482,
+            "mean_rounds": 37.284432870370374,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 4728.566333912037,
+            "trials": 3456
+          },
+          "ship": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 318,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 6160.611635220126,
+            "mean_rounds": 29.362814465408807,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 6131.42401031487,
+            "trials": 10176
+          }
+        },
+        "edges": 426,
+        "errors": 0,
+        "false_block": {
+          "affected_edges": 0,
+          "below_cap": true,
+          "edges": 318,
+          "errors": 0,
+          "max_errors_on_edge": 0,
+          "mean_calls": 6160.611635220126,
+          "mean_rounds": 29.362814465408807,
+          "rate": 0.0,
+          "trajectories": 18,
+          "trajectory_mean_calls": 6131.42401031487,
+          "trials": 10176
+        },
+        "false_clear": {
+          "affected_edges": 0,
+          "below_cap": true,
+          "edges": 108,
+          "errors": 0,
+          "max_errors_on_edge": 0,
+          "mean_calls": 4581.395543981482,
+          "mean_rounds": 37.284432870370374,
+          "rate": 0.0,
+          "trajectories": 18,
+          "trajectory_mean_calls": 4728.566333912037,
+          "trials": 3456
+        },
+        "max_errors_on_edge": 0,
+        "mean_calls": 5760.246992370892,
+        "mean_rounds": 31.371112089201876,
+        "rate": 0.0,
+        "trajectories": 18,
+        "trajectory_mean_calls": 5755.753614267676,
+        "trials": 13632
+      },
+      "pooled": {
+        "affected_edges": 0,
+        "below_cap": true,
+        "by_half": {
+          "early": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 213,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 5260.022007042254,
+            "mean_rounds": 30.8268779342723,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5248.0792789001125,
+            "trials": 6816
+          },
+          "late": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 213,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 5353.945422535211,
+            "mean_rounds": 27.53961267605634,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5367.892969626823,
+            "trials": 6816
+          }
+        },
+        "by_truth": {
+          "block": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 108,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 4479.575231481482,
+            "mean_rounds": 37.21440972222222,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 4627.48589365881,
+            "trials": 3456
+          },
+          "ship": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 318,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 5587.990369496855,
+            "mean_rounds": 26.45568003144654,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5579.065334762151,
+            "trials": 10176
+          }
+        },
+        "edges": 426,
+        "errors": 0,
+        "false_block": {
+          "affected_edges": 0,
+          "below_cap": true,
+          "edges": 318,
+          "errors": 0,
+          "max_errors_on_edge": 0,
+          "mean_calls": 5587.990369496855,
+          "mean_rounds": 26.45568003144654,
+          "rate": 0.0,
+          "trajectories": 18,
+          "trajectory_mean_calls": 5579.065334762151,
+          "trials": 10176
+        },
+        "false_clear": {
+          "affected_edges": 0,
+          "below_cap": true,
+          "edges": 108,
+          "errors": 0,
+          "max_errors_on_edge": 0,
+          "mean_calls": 4479.575231481482,
+          "mean_rounds": 37.21440972222222,
+          "rate": 0.0,
+          "trajectories": 18,
+          "trajectory_mean_calls": 4627.48589365881,
+          "trials": 3456
+        },
+        "max_errors_on_edge": 0,
+        "mean_calls": 5306.983714788732,
+        "mean_rounds": 29.18324530516432,
+        "rate": 0.0,
+        "trajectories": 18,
+        "trajectory_mean_calls": 5307.986124263469,
+        "trials": 13632
+      },
+      "routed": {
+        "affected_edges": 5,
+        "below_cap": true,
+        "by_half": {
+          "early": {
+            "affected_edges": 1,
+            "below_cap": true,
+            "edges": 213,
+            "errors": 1,
+            "max_errors_on_edge": 1,
+            "mean_calls": 4739.262910798122,
+            "mean_rounds": 25.047975352112676,
+            "rate": 0.00014671361502347418,
+            "trajectories": 18,
+            "trajectory_mean_calls": 4744.914967382155,
+            "trials": 6816
+          },
+          "late": {
+            "affected_edges": 4,
+            "below_cap": true,
+            "edges": 213,
+            "errors": 6,
+            "max_errors_on_edge": 2,
+            "mean_calls": 5282.620892018779,
+            "mean_rounds": 26.229900234741784,
+            "rate": 0.0008802816901408451,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5248.1734059343435,
+            "trials": 6816
+          }
+        },
+        "by_truth": {
+          "block": {
+            "affected_edges": 4,
+            "below_cap": true,
+            "edges": 108,
+            "errors": 6,
+            "max_errors_on_edge": 2,
+            "mean_calls": 3807.0500578703704,
+            "mean_rounds": 28.732349537037038,
+            "rate": 0.001736111111111111,
+            "trajectories": 18,
+            "trajectory_mean_calls": 4042.276849221381,
+            "trials": 3456
+          },
+          "ship": {
+            "affected_edges": 1,
+            "below_cap": true,
+            "edges": 318,
+            "errors": 1,
+            "max_errors_on_edge": 1,
+            "mean_calls": 5419.810829402516,
+            "mean_rounds": 24.588345125786162,
+            "rate": 9.827044025157233e-05,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5385.431398327637,
+            "trials": 10176
+          }
+        },
+        "edges": 426,
+        "errors": 7,
+        "false_block": {
+          "affected_edges": 1,
+          "below_cap": true,
+          "edges": 318,
+          "errors": 1,
+          "max_errors_on_edge": 1,
+          "mean_calls": 5419.810829402516,
+          "mean_rounds": 24.588345125786162,
+          "rate": 9.827044025157233e-05,
+          "trajectories": 18,
+          "trajectory_mean_calls": 5385.431398327637,
+          "trials": 10176
+        },
+        "false_clear": {
+          "affected_edges": 4,
+          "below_cap": true,
+          "edges": 108,
+          "errors": 6,
+          "max_errors_on_edge": 2,
+          "mean_calls": 3807.0500578703704,
+          "mean_rounds": 28.732349537037038,
+          "rate": 0.001736111111111111,
+          "trajectories": 18,
+          "trajectory_mean_calls": 4042.276849221381,
+          "trials": 3456
+        },
+        "max_errors_on_edge": 2,
+        "mean_calls": 5010.941901408451,
+        "mean_rounds": 25.638937793427232,
+        "rate": 0.0005134976525821597,
+        "trajectories": 18,
+        "trajectory_mean_calls": 4996.54418665825,
+        "trials": 13632
+      },
+      "uniform": {
+        "affected_edges": 7,
+        "below_cap": true,
+        "by_half": {
+          "early": {
+            "affected_edges": 2,
+            "below_cap": true,
+            "edges": 213,
+            "errors": 2,
+            "max_errors_on_edge": 1,
+            "mean_calls": 4680.224911971831,
+            "mean_rounds": 24.345803990610328,
+            "rate": 0.00029342723004694836,
+            "trajectories": 18,
+            "trajectory_mean_calls": 4692.468465909091,
+            "trials": 6816
+          },
+          "late": {
+            "affected_edges": 5,
+            "below_cap": true,
+            "edges": 213,
+            "errors": 7,
+            "max_errors_on_edge": 2,
+            "mean_calls": 5947.9831279342725,
+            "mean_rounds": 26.72711267605634,
+            "rate": 0.0010269953051643193,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5853.293358936588,
+            "trials": 6816
+          }
+        },
+        "by_truth": {
+          "block": {
+            "affected_edges": 6,
+            "below_cap": true,
+            "edges": 108,
+            "errors": 8,
+            "max_errors_on_edge": 2,
+            "mean_calls": 3803.107060185185,
+            "mean_rounds": 26.897569444444443,
+            "rate": 0.0023148148148148147,
+            "trajectories": 18,
+            "trajectory_mean_calls": 4042.6575713734564,
+            "trials": 3456
+          },
+          "ship": {
+            "affected_edges": 1,
+            "below_cap": true,
+            "edges": 318,
+            "errors": 1,
+            "max_errors_on_edge": 1,
+            "mean_calls": 5827.272798742139,
+            "mean_rounds": 25.074194182389938,
+            "rate": 9.827044025157233e-05,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5747.579111784177,
+            "trials": 10176
+          }
+        },
+        "edges": 426,
+        "errors": 9,
+        "false_block": {
+          "affected_edges": 1,
+          "below_cap": true,
+          "edges": 318,
+          "errors": 1,
+          "max_errors_on_edge": 1,
+          "mean_calls": 5827.272798742139,
+          "mean_rounds": 25.074194182389938,
+          "rate": 9.827044025157233e-05,
+          "trajectories": 18,
+          "trajectory_mean_calls": 5747.579111784177,
+          "trials": 10176
+        },
+        "false_clear": {
+          "affected_edges": 6,
+          "below_cap": true,
+          "edges": 108,
+          "errors": 8,
+          "max_errors_on_edge": 2,
+          "mean_calls": 3803.107060185185,
+          "mean_rounds": 26.897569444444443,
+          "rate": 0.0023148148148148147,
+          "trajectories": 18,
+          "trajectory_mean_calls": 4042.6575713734564,
+          "trials": 3456
+        },
+        "max_errors_on_edge": 2,
+        "mean_calls": 5314.104019953052,
+        "mean_rounds": 25.536458333333332,
+        "rate": 0.0006602112676056338,
+        "trajectories": 18,
+        "trajectory_mean_calls": 5272.880912422839,
+        "trials": 13632
+      }
+    },
+    "net_blocks": 108,
+    "net_blocks_with_nondecreasing_accuracy": 20,
+    "net_only": 0,
+    "retention_blocks": 416,
+    "retention_only": 308,
+    "worst": {
+      "delta_vs_uniform": 2134.0,
+      "fixed_calls": 5937.15625,
+      "fixed_errors": 0,
+      "late": 1,
+      "mode": "anchor",
+      "n": 13598,
+      "new": 7574,
+      "old": 7400,
+      "paired_calls": 7527.6875,
+      "paired_errors": 0,
+      "pooled_calls": 7324.6875,
+      "pooled_errors": 0,
+      "ref": 40000,
+      "retention": "block",
+      "routed_calls": 7444.0,
+      "routed_errors": 0,
+      "run": "dolma1.7-1B-5",
+      "saving_vs_uniform": -0.40188323917137475,
+      "step": 45000,
+      "trials": 32,
+      "truth": "ship",
+      "uniform_calls": 5310.0,
+      "uniform_errors": 0,
+      "worst_net_drop": -0.000544069640914037,
+      "worst_task": "piqa"
+    },
+    "worst_relative": {
+      "delta_vs_uniform": 468.0,
+      "fixed_calls": 1088.0,
+      "fixed_errors": 0,
+      "late": 1,
+      "mode": "anchor",
+      "n": 13598,
+      "new": 6379,
+      "old": 7117,
+      "paired_calls": 2950.0,
+      "paired_errors": 0,
+      "pooled_calls": 2950.0,
+      "pooled_errors": 0,
+      "ref": 20000,
+      "retention": "block",
+      "routed_calls": 1028.0,
+      "routed_errors": 0,
+      "run": "dolma1.7-750M-14",
+      "saving_vs_uniform": -0.8357142857142857,
+      "step": 22500,
+      "trials": 32,
+      "truth": "block",
+      "uniform_calls": 560.0,
+      "uniform_errors": 0,
+      "worst_net_drop": 0.23577981651376148,
+      "worst_task": "boolq"
+    },
+    "worst_run": {
+      "census_calls": 312754,
+      "completion_calls": 0.0,
+      "delta_vs_census": -162965.4375,
+      "delta_vs_fixed": -17658.53125,
+      "delta_vs_paired": -18988.90625,
+      "delta_vs_pooled": -10418.8125,
+      "delta_vs_uniform": 2280.5625,
+      "edges": 18,
+      "method": "routed",
+      "mixture": "fineweb-edu",
+      "mode": "anchor",
+      "reference_calls": 67990,
+      "run": "fineweb-edu-750M-14",
+      "sampled_calls": 81798.5625,
+      "saving_vs_census": 0.5210658776546423,
+      "saving_vs_fixed": 0.10545737674231805,
+      "saving_vs_paired": 0.11250853796206137,
+      "saving_vs_pooled": 0.06503328888573326,
+      "saving_vs_uniform": -0.015460602136833257,
+      "scenario": "cold",
+      "seed": "14",
+      "size": "750M",
+      "total_calls": 149788.5625
+    }
+  },
+  "assumptions": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 615005,
+    "cap_per_direction": 0.025,
+    "censoring": "Keep every available edge even after a block. No extrapolation beyond the last observed checkpoint. Only the terminal audit can save calls in a chain.",
+    "chain": "Pay the initial census and complete every candidate used as a later reference.",
+    "chain_complete": "Also complete the terminal candidate in a cold chain. No savings remain.",
+    "chain_reused": "As chain, with a free first reference.",
+    "cold": "Pay one census per distinct reference, shared within each nonempty anchor block.",
+    "early": "First ceiling-half of the ordered edges within each trajectory and cadence.",
+    "errors": "Observed conditional frequencies per audit. Empty classes are null. The per-candidate cap is not a simultaneous guarantee across a sequence.",
+    "interval": "Paired percentile interval over whole trajectories sorted by run name. Shared seeds, questions and training data limit interpretation to this panel.",
+    "means": "mean_calls pools edges. trajectory_mean_calls weights runs equally among those with at least one matching edge. Conditional costs include only candidate calls.",
+    "reused": "Reference scores already exist for every comparison.",
+    "totals": "One pass, averaged over audit seeds. All pilot questions and errors count.",
+    "unit": "One scored question. No dollar, token, latency or training-time equivalence.",
+    "weight": "Mean of within-trajectory fractional savings. Raw totals weight every edge.",
+    "worst": "Largest mean extra candidate calls versus uniform. Positive deltas cost more."
+  },
+  "next": {
+    "by_mixture": {
+      "dclm-baseline": {
+        "census_calls": 2379650.0,
+        "ci95_vs_census": [
+          0.5577440309849487,
+          0.6083664687095415
+        ],
+        "ci95_vs_fixed": [
+          0.14919064373309343,
+          0.23215145809990786
+        ],
+        "ci95_vs_paired": [
+          0.121124553471931,
+          0.14910650823405
+        ],
+        "ci95_vs_pooled": [
+          0.051685598973156915,
+          0.07303864126174962
+        ],
+        "ci95_vs_uniform": [
+          0.022262781673570438,
+          0.11018140743768767
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -1400620.40625,
+        "delta_vs_fixed": -251683.75,
+        "delta_vs_paired": -151946.9375,
+        "delta_vs_pooled": -66393.59375,
+        "delta_vs_uniform": -78544.15625,
+        "edges": 175,
+        "mean_calls_per_edge": 5594.454821428571,
+        "reference_calls": 0.0,
+        "sampled_calls": 979029.59375,
+        "saving_vs_census": 0.5845820616744573,
+        "saving_vs_fixed": 0.19358878924124454,
+        "saving_vs_paired": 0.13467582948066045,
+        "saving_vs_pooled": 0.06334683059090725,
+        "saving_vs_uniform": 0.06631772287172237,
+        "total_calls": 979029.59375,
+        "trajectories": 6,
+        "trajectories_beating_uniform": 4,
+        "trajectory_mean_calls_per_edge": 5648.853125350729
+      },
+      "dolma1.7": {
+        "census_calls": 2379650.0,
+        "ci95_vs_census": [
+          0.6081513677254397,
+          0.6497565290525577
+        ],
+        "ci95_vs_fixed": [
+          0.21848501677889098,
+          0.2685334868861838
+        ],
+        "ci95_vs_paired": [
+          0.07372404264625372,
+          0.1297062272830395
+        ],
+        "ci95_vs_pooled": [
+          0.012183288639634754,
+          0.08450668003304353
+        ],
+        "ci95_vs_uniform": [
+          0.016575205160718347,
+          0.12540612952708666
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -1487242.78125,
+        "delta_vs_fixed": -287414.59375,
+        "delta_vs_paired": -101285.65625,
+        "delta_vs_pooled": -44259.125,
+        "delta_vs_uniform": -79007.15625,
+        "edges": 175,
+        "mean_calls_per_edge": 5099.469821428572,
+        "reference_calls": 0.0,
+        "sampled_calls": 892407.21875,
+        "saving_vs_census": 0.6268900110582711,
+        "saving_vs_fixed": 0.2428393924635517,
+        "saving_vs_paired": 0.10203311764260692,
+        "saving_vs_pooled": 0.04761023591911765,
+        "saving_vs_uniform": 0.07297053272330972,
+        "total_calls": 892407.21875,
+        "trajectories": 6,
+        "trajectories_beating_uniform": 5,
+        "trajectory_mean_calls_per_edge": 5073.54962962963
+      },
+      "fineweb-edu": {
+        "census_calls": 2379650.0,
+        "ci95_vs_census": [
+          0.5549943161080828,
+          0.5932330011754828
+        ],
+        "ci95_vs_fixed": [
+          0.15458431430758982,
+          0.22594993402888272
+        ],
+        "ci95_vs_paired": [
+          0.09729019954445585,
+          0.14177580846059454
+        ],
+        "ci95_vs_pooled": [
+          0.010039048857227714,
+          0.0617122286179027
+        ],
+        "ci95_vs_uniform": [
+          0.01223109157407843,
+          0.08495708500694045
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -1373774.34375,
+        "delta_vs_fixed": -252840.125,
+        "delta_vs_paired": -135919.65625,
+        "delta_vs_pooled": -34969.34375,
+        "delta_vs_uniform": -62011.4375,
+        "edges": 175,
+        "mean_calls_per_edge": 5747.860892857143,
+        "reference_calls": 0.0,
+        "sampled_calls": 1005875.65625,
+        "saving_vs_census": 0.5752938886121844,
+        "saving_vs_fixed": 0.19447812552681967,
+        "saving_vs_paired": 0.12038162904108418,
+        "saving_vs_pooled": 0.03614637321200822,
+        "saving_vs_uniform": 0.0504792736014718,
+        "total_calls": 1005875.65625,
+        "trajectories": 6,
+        "trajectories_beating_uniform": 4,
+        "trajectory_mean_calls_per_edge": 5775.153702651515
+      }
+    },
+    "by_size": {
+      "1B": {
+        "census_calls": 3304314.0,
+        "ci95_vs_census": [
+          0.5892908603249418,
+          0.6191719060767983
+        ],
+        "ci95_vs_fixed": [
+          0.2209859550771027,
+          0.2575719521048171
+        ],
+        "ci95_vs_paired": [
+          0.09120569398509867,
+          0.13791965449150145
+        ],
+        "ci95_vs_pooled": [
+          0.01992349750047499,
+          0.057022404631546654
+        ],
+        "ci95_vs_uniform": [
+          0.09450913953761511,
+          0.12642872557370313
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -1999392.53125,
+        "delta_vs_fixed": -409822.65625,
+        "delta_vs_paired": -173759.40625,
+        "delta_vs_pooled": -54356.09375,
+        "delta_vs_uniform": -160344.4375,
+        "edges": 243,
+        "mean_calls_per_edge": 5370.047196502058,
+        "reference_calls": 0.0,
+        "sampled_calls": 1304921.46875,
+        "saving_vs_census": 0.6050855128326182,
+        "saving_vs_fixed": 0.2392359757724432,
+        "saving_vs_paired": 0.1155009157013478,
+        "saving_vs_pooled": 0.038943210407905875,
+        "saving_vs_uniform": 0.10977336054469455,
+        "total_calls": 1304921.46875,
+        "trajectories": 9,
+        "trajectories_beating_uniform": 9,
+        "trajectory_mean_calls_per_edge": 5370.047196502058
+      },
+      "750M": {
+        "census_calls": 3834636.0,
+        "ci95_vs_census": [
+          0.5593967412579983,
+          0.615478914939957
+        ],
+        "ci95_vs_fixed": [
+          0.14810872295345115,
+          0.21157253642120583
+        ],
+        "ci95_vs_paired": [
+          0.10619106640752098,
+          0.1379053734336258
+        ],
+        "ci95_vs_pooled": [
+          0.03245241241946087,
+          0.08264831531907031
+        ],
+        "ci95_vs_uniform": [
+          -0.010294131576588782,
+          0.04689824936414799
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -2262245.0,
+        "delta_vs_fixed": -382115.8125,
+        "delta_vs_paired": -215392.84375,
+        "delta_vs_pooled": -91265.96875,
+        "delta_vs_uniform": -59218.3125,
+        "edges": 282,
+        "mean_calls_per_edge": 5575.854609929078,
+        "reference_calls": 0.0,
+        "sampled_calls": 1572391.0,
+        "saving_vs_census": 0.5860917947306571,
+        "saving_vs_fixed": 0.18136822904863406,
+        "saving_vs_paired": 0.12255946840821991,
+        "saving_vs_pooled": 0.05912574940678287,
+        "saving_vs_uniform": 0.016738325586308042,
+        "total_calls": 1572391.0,
+        "trajectories": 9,
+        "trajectories_beating_uniform": 4,
+        "trajectory_mean_calls_per_edge": 5628.323775252526
+      }
+    },
+    "claim": {
+      "checks": {
+        "both_sizes_improve": true,
+        "false_block_below_cap": true,
+        "false_clear_below_cap": true,
+        "lower_above_zero": true,
+        "primary_full_panel": true,
+        "saving_above_3pct": true
+      },
+      "substantial": true
+    },
+    "comparison_scenario": "reused",
+    "completion": {
+      "chain": {
+        "advantage_over_uniform": true,
+        "clears_cost_threshold": false,
+        "saving_vs_census": 0.024925044934526082,
+        "saving_vs_uniform": 0.006055682915197842
+      },
+      "chain_complete": {
+        "advantage_over_uniform": false,
+        "clears_cost_threshold": false,
+        "saving_vs_census": 0.0,
+        "saving_vs_uniform": 0.0
+      },
+      "chain_reused": {
+        "advantage_over_uniform": true,
+        "clears_cost_threshold": false,
+        "saving_vs_census": 0.025881529324240975,
+        "saving_vs_uniform": 0.006269782960793826
+      },
+      "reused": {
+        "advantage_over_uniform": true,
+        "clears_cost_threshold": true,
+        "saving_vs_census": 0.5955886537816376,
+        "saving_vs_uniform": 0.0632558430655013
+      }
+    },
+    "costs": {
+      "chain": {
+        "fixed": {
+          "census_calls": 7383714.0,
+          "ci95_vs_census": [
+            0.013754278409996684,
+            0.018949433990155508
+          ],
+          "ci95_vs_fixed": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_paired": [
+            -0.01006064006935136,
+            -0.005730191975598344
+          ],
+          "ci95_vs_pooled": [
+            -0.010906238659178214,
+            -0.006713961058960035
+          ],
+          "ci95_vs_uniform": [
+            -0.004527988399885675,
+            -0.0016722202185594562
+          ],
+          "completion_calls": 3359362.25,
+          "delta_vs_census": -110336.8125,
+          "delta_vs_fixed": 0.0,
+          "delta_vs_paired": 57450.84375,
+          "delta_vs_pooled": 63304.5,
+          "delta_vs_uniform": 17782.4375,
+          "edges": 525,
+          "mean_calls_per_edge": 13854.051785714286,
+          "reference_calls": 244764.0,
+          "sampled_calls": 3669250.9375,
+          "saving_vs_census": 0.016263336365617526,
+          "saving_vs_fixed": 0.0,
+          "saving_vs_paired": -0.007968851868000879,
+          "saving_vs_pooled": -0.008879583275840439,
+          "saving_vs_uniform": -0.0027692999536283337,
+          "total_calls": 7273377.1875,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 13871.320644407033
+        },
+        "paired": {
+          "census_calls": 7383714.0,
+          "ci95_vs_census": [
+            0.021384703419106702,
+            0.026333094441113706
+          ],
+          "ci95_vs_fixed": [
+            0.005676809197358848,
+            0.009943059576562514
+          ],
+          "ci95_vs_paired": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_pooled": [
+            -0.00123509080925733,
+            -0.0006142791035777328
+          ],
+          "ci95_vs_uniform": [
+            0.002652780111651348,
+            0.007517037569141081
+          ],
+          "completion_calls": 3704697.625,
+          "delta_vs_census": -167787.65625,
+          "delta_vs_fixed": -57450.84375,
+          "delta_vs_paired": 0.0,
+          "delta_vs_pooled": 5853.65625,
+          "delta_vs_uniform": -39668.40625,
+          "edges": 525,
+          "mean_calls_per_edge": 13744.621607142857,
+          "reference_calls": 244764.0,
+          "sampled_calls": 3266464.71875,
+          "saving_vs_census": 0.024030748184470745,
+          "saving_vs_fixed": 0.00788402832681649,
+          "saving_vs_paired": 0.0,
+          "saving_vs_pooled": -0.0009045488198995161,
+          "saving_vs_uniform": 0.005139138777540816,
+          "total_calls": 7215926.34375,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 14,
+          "trajectory_mean_calls_per_edge": 13761.897098882342
+        },
+        "pooled": {
+          "census_calls": 7383714.0,
+          "ci95_vs_census": [
+            0.022214845201613473,
+            0.027213845594470747
+          ],
+          "ci95_vs_fixed": [
+            0.006646872183908945,
+            0.010776064212262383
+          ],
+          "ci95_vs_paired": [
+            0.0006138194470663534,
+            0.0012329856620746716
+          ],
+          "ci95_vs_pooled": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_uniform": [
+            0.0035634424581615525,
+            0.008358542928196256
+          ],
+          "completion_calls": 3942374.15625,
+          "delta_vs_census": -173641.3125,
+          "delta_vs_fixed": -63304.5,
+          "delta_vs_paired": -5853.65625,
+          "delta_vs_pooled": 0.0,
+          "delta_vs_uniform": -45522.0625,
+          "edges": 525,
+          "mean_calls_per_edge": 13733.471785714286,
+          "reference_calls": 244764.0,
+          "sampled_calls": 3022934.53125,
+          "saving_vs_census": 0.024912208472577517,
+          "saving_vs_fixed": 0.00878119527049562,
+          "saving_vs_paired": 0.0009032770577481841,
+          "saving_vs_pooled": 0.0,
+          "saving_vs_uniform": 0.006038415133495652,
+          "total_calls": 7210072.6875,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 15,
+          "trajectory_mean_calls_per_edge": 13749.433660563973
+        },
+        "routed": {
+          "census_calls": 7383714.0,
+          "ci95_vs_census": [
+            0.022104446507648735,
+            0.027394852579233648
+          ],
+          "ci95_vs_fixed": [
+            0.006587244438787952,
+            0.010902768625055454
+          ],
+          "ci95_vs_paired": [
+            0.0005061805158320695,
+            0.0014671294615094678
+          ],
+          "ci95_vs_pooled": [
+            -0.0004254500113803489,
+            0.000646300251026942
+          ],
+          "ci95_vs_uniform": [
+            0.003875558922086355,
+            0.00819055692365004
+          ],
+          "completion_calls": 4088117.78125,
+          "delta_vs_census": -173519.75,
+          "delta_vs_fixed": -63182.9375,
+          "delta_vs_paired": -5732.09375,
+          "delta_vs_pooled": 121.5625,
+          "delta_vs_uniform": -45400.5,
+          "edges": 525,
+          "mean_calls_per_edge": 13733.703333333333,
+          "reference_calls": 244764.0,
+          "sampled_calls": 2877312.46875,
+          "saving_vs_census": 0.024925044934526082,
+          "saving_vs_fixed": 0.008794948511414645,
+          "saving_vs_paired": 0.0009177665607088698,
+          "saving_vs_pooled": 1.4123704142000958e-05,
+          "saving_vs_uniform": 0.006055682915197842,
+          "total_calls": 7210194.25,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 15,
+          "trajectory_mean_calls_per_edge": 13749.234748760755
+        },
+        "uniform": {
+          "census_calls": 7383714.0,
+          "ci95_vs_census": [
+            0.01596274736075346,
+            0.02209680207416052
+          ],
+          "ci95_vs_fixed": [
+            0.0016689011257756403,
+            0.0044792492468350735
+          ],
+          "ci95_vs_paired": [
+            -0.007594005463602685,
+            -0.002690560728086927
+          ],
+          "ci95_vs_pooled": [
+            -0.008446565820812886,
+            -0.003604166760690396
+          ],
+          "ci95_vs_uniform": [
+            0.0,
+            0.0
+          ],
+          "completion_calls": 3913955.53125,
+          "delta_vs_census": -128119.25,
+          "delta_vs_fixed": -17782.4375,
+          "delta_vs_paired": 39668.40625,
+          "delta_vs_pooled": 45522.0625,
+          "delta_vs_uniform": 0.0,
+          "edges": 525,
+          "mean_calls_per_edge": 13820.180476190477,
+          "reference_calls": 244764.0,
+          "sampled_calls": 3096875.21875,
+          "saving_vs_census": 0.018967527466939735,
+          "saving_vs_fixed": 0.002750191784700478,
+          "saving_vs_paired": -0.005194178181729622,
+          "saving_vs_pooled": -0.006102775923999104,
+          "saving_vs_uniform": 0.0,
+          "total_calls": 7255594.75,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 13833.058560138421
+        }
+      },
+      "chain_complete": {
+        "fixed": {
+          "census_calls": 7383714.0,
+          "ci95_vs_census": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_fixed": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_paired": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_pooled": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_uniform": [
+            0.0,
+            0.0
+          ],
+          "completion_calls": 3469699.0625,
+          "delta_vs_census": 0.0,
+          "delta_vs_fixed": 0.0,
+          "delta_vs_paired": 0.0,
+          "delta_vs_pooled": 0.0,
+          "delta_vs_uniform": 0.0,
+          "edges": 525,
+          "mean_calls_per_edge": 14064.217142857144,
+          "reference_calls": 244764.0,
+          "sampled_calls": 3669250.9375,
+          "saving_vs_census": 0.0,
+          "saving_vs_fixed": 0.0,
+          "saving_vs_paired": 0.0,
+          "saving_vs_pooled": 0.0,
+          "saving_vs_uniform": 0.0,
+          "total_calls": 7383714.0,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 14101.171784511786
+        },
+        "paired": {
+          "census_calls": 7383714.0,
+          "ci95_vs_census": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_fixed": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_paired": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_pooled": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_uniform": [
+            0.0,
+            0.0
+          ],
+          "completion_calls": 3872485.28125,
+          "delta_vs_census": 0.0,
+          "delta_vs_fixed": 0.0,
+          "delta_vs_paired": 0.0,
+          "delta_vs_pooled": 0.0,
+          "delta_vs_uniform": 0.0,
+          "edges": 525,
+          "mean_calls_per_edge": 14064.217142857144,
+          "reference_calls": 244764.0,
+          "sampled_calls": 3266464.71875,
+          "saving_vs_census": 0.0,
+          "saving_vs_fixed": 0.0,
+          "saving_vs_paired": 0.0,
+          "saving_vs_pooled": 0.0,
+          "saving_vs_uniform": 0.0,
+          "total_calls": 7383714.0,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 14101.171784511786
+        },
+        "pooled": {
+          "census_calls": 7383714.0,
+          "ci95_vs_census": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_fixed": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_paired": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_pooled": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_uniform": [
+            0.0,
+            0.0
+          ],
+          "completion_calls": 4116015.46875,
+          "delta_vs_census": 0.0,
+          "delta_vs_fixed": 0.0,
+          "delta_vs_paired": 0.0,
+          "delta_vs_pooled": 0.0,
+          "delta_vs_uniform": 0.0,
+          "edges": 525,
+          "mean_calls_per_edge": 14064.217142857144,
+          "reference_calls": 244764.0,
+          "sampled_calls": 3022934.53125,
+          "saving_vs_census": 0.0,
+          "saving_vs_fixed": 0.0,
+          "saving_vs_paired": 0.0,
+          "saving_vs_pooled": 0.0,
+          "saving_vs_uniform": 0.0,
+          "total_calls": 7383714.0,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 14101.171784511786
+        },
+        "routed": {
+          "census_calls": 7383714.0,
+          "ci95_vs_census": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_fixed": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_paired": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_pooled": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_uniform": [
+            0.0,
+            0.0
+          ],
+          "completion_calls": 4261637.53125,
+          "delta_vs_census": 0.0,
+          "delta_vs_fixed": 0.0,
+          "delta_vs_paired": 0.0,
+          "delta_vs_pooled": 0.0,
+          "delta_vs_uniform": 0.0,
+          "edges": 525,
+          "mean_calls_per_edge": 14064.217142857144,
+          "reference_calls": 244764.0,
+          "sampled_calls": 2877312.46875,
+          "saving_vs_census": 0.0,
+          "saving_vs_fixed": 0.0,
+          "saving_vs_paired": 0.0,
+          "saving_vs_pooled": 0.0,
+          "saving_vs_uniform": 0.0,
+          "total_calls": 7383714.0,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 14101.171784511786
+        },
+        "uniform": {
+          "census_calls": 7383714.0,
+          "ci95_vs_census": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_fixed": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_paired": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_pooled": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_uniform": [
+            0.0,
+            0.0
+          ],
+          "completion_calls": 4042074.78125,
+          "delta_vs_census": 0.0,
+          "delta_vs_fixed": 0.0,
+          "delta_vs_paired": 0.0,
+          "delta_vs_pooled": 0.0,
+          "delta_vs_uniform": 0.0,
+          "edges": 525,
+          "mean_calls_per_edge": 14064.217142857144,
+          "reference_calls": 244764.0,
+          "sampled_calls": 3096875.21875,
+          "saving_vs_census": 0.0,
+          "saving_vs_fixed": 0.0,
+          "saving_vs_paired": 0.0,
+          "saving_vs_pooled": 0.0,
+          "saving_vs_uniform": 0.0,
+          "total_calls": 7383714.0,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 14101.171784511786
+        }
+      },
+      "chain_reused": {
+        "fixed": {
+          "census_calls": 7138950.0,
+          "ci95_vs_census": [
+            0.014251931399247728,
+            0.019738730488824262
+          ],
+          "ci95_vs_fixed": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_paired": [
+            -0.010437734492486458,
+            -0.005937450785585728
+          ],
+          "ci95_vs_pooled": [
+            -0.011323146377327802,
+            -0.006968877413971462
+          ],
+          "ci95_vs_uniform": [
+            -0.004730737717725456,
+            -0.0017357791748023295
+          ],
+          "completion_calls": 3359362.25,
+          "delta_vs_census": -110336.8125,
+          "delta_vs_fixed": 0.0,
+          "delta_vs_paired": 57450.84375,
+          "delta_vs_pooled": 63304.5,
+          "delta_vs_uniform": 17782.4375,
+          "edges": 525,
+          "mean_calls_per_edge": 13387.834642857142,
+          "reference_calls": 0.0,
+          "sampled_calls": 3669250.9375,
+          "saving_vs_census": 0.016903304905482516,
+          "saving_vs_fixed": 0.0,
+          "saving_vs_paired": -0.008263865084325847,
+          "saving_vs_pooled": -0.009212096788767887,
+          "saving_vs_uniform": -0.002884646378014443,
+          "total_calls": 7028613.1875,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 13368.14885989525
+        },
+        "paired": {
+          "census_calls": 7138950.0,
+          "ci95_vs_census": [
+            0.02216204589619434,
+            0.027374547567391168
+          ],
+          "ci95_vs_fixed": [
+            0.005880235800677822,
+            0.010317578147478263
+          ],
+          "ci95_vs_paired": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_pooled": [
+            -0.0012877200088445594,
+            -0.0006372529946740724
+          ],
+          "ci95_vs_uniform": [
+            0.0027332500183836015,
+            0.007788558786935955
+          ],
+          "completion_calls": 3704697.625,
+          "delta_vs_census": -167787.65625,
+          "delta_vs_fixed": -57450.84375,
+          "delta_vs_paired": 0.0,
+          "delta_vs_pooled": 5853.65625,
+          "delta_vs_uniform": -39668.40625,
+          "edges": 525,
+          "mean_calls_per_edge": 13278.404464285713,
+          "reference_calls": 0.0,
+          "sampled_calls": 3266464.71875,
+          "saving_vs_census": 0.02495033722822787,
+          "saving_vs_fixed": 0.008172555933229997,
+          "saving_vs_paired": 0.0,
+          "saving_vs_pooled": -0.0009415695065633488,
+          "saving_vs_uniform": 0.00531436451525678,
+          "total_calls": 6971162.34375,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 14,
+          "trajectory_mean_calls_per_edge": 13258.725314370557
+        },
+        "pooled": {
+          "census_calls": 7138950.0,
+          "ci95_vs_census": [
+            0.023006324031964866,
+            0.02829702073450248
+          ],
+          "ci95_vs_fixed": [
+            0.006897727461243624,
+            0.01118097373010731
+          ],
+          "ci95_vs_paired": [
+            0.0006367220322578687,
+            0.0012853840852525924
+          ],
+          "ci95_vs_pooled": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_uniform": [
+            0.0036765445956553266,
+            0.008663633152952103
+          ],
+          "completion_calls": 3942374.15625,
+          "delta_vs_census": -173641.3125,
+          "delta_vs_fixed": -63304.5,
+          "delta_vs_paired": -5853.65625,
+          "delta_vs_pooled": 0.0,
+          "delta_vs_uniform": -45522.0625,
+          "edges": 525,
+          "mean_calls_per_edge": 13267.254642857142,
+          "reference_calls": 0.0,
+          "sampled_calls": 3022934.53125,
+          "saving_vs_census": 0.025866901305178075,
+          "saving_vs_fixed": 0.009106159379219554,
+          "saving_vs_paired": 0.0009401846073607093,
+          "saving_vs_pooled": 0.0,
+          "saving_vs_uniform": 0.006250258532106551,
+          "total_calls": 6965308.6875,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 15,
+          "trajectory_mean_calls_per_edge": 13246.26187605219
+        },
+        "routed": {
+          "census_calls": 7138950.0,
+          "ci95_vs_census": [
+            0.022901998800418048,
+            0.028484624669094773
+          ],
+          "ci95_vs_fixed": [
+            0.006830058223014308,
+            0.011306875716500941
+          ],
+          "ci95_vs_paired": [
+            0.0005254986735085495,
+            0.0015314171417245745
+          ],
+          "ci95_vs_pooled": [
+            -0.00044396655689277485,
+            0.0006773511221867192
+          ],
+          "ci95_vs_uniform": [
+            0.004007195198542191,
+            0.008483831803822672
+          ],
+          "completion_calls": 4088117.78125,
+          "delta_vs_census": -173519.75,
+          "delta_vs_fixed": -63182.9375,
+          "delta_vs_paired": -5732.09375,
+          "delta_vs_pooled": 121.5625,
+          "delta_vs_uniform": -45400.5,
+          "edges": 525,
+          "mean_calls_per_edge": 13267.486190476191,
+          "reference_calls": 0.0,
+          "sampled_calls": 2877312.46875,
+          "saving_vs_census": 0.025881529324240975,
+          "saving_vs_fixed": 0.009121827540323042,
+          "saving_vs_paired": 0.0009566897895544693,
+          "saving_vs_pooled": 1.6106566205517992e-05,
+          "saving_vs_uniform": 0.006269782960793826,
+          "total_calls": 6965430.25,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 15,
+          "trajectory_mean_calls_per_edge": 13246.062964248971
+        },
+        "uniform": {
+          "census_calls": 7138950.0,
+          "ci95_vs_census": [
+            0.016550708194031965,
+            0.023024603732389345
+          ],
+          "ci95_vs_fixed": [
+            0.0017322683939241317,
+            0.004677373489412766
+          ],
+          "ci95_vs_paired": [
+            -0.007869364031496125,
+            -0.002773366225665819
+          ],
+          "ci95_vs_pooled": [
+            -0.008760725177806006,
+            -0.003723530463733934
+          ],
+          "ci95_vs_uniform": [
+            0.0,
+            0.0
+          ],
+          "completion_calls": 3913955.53125,
+          "delta_vs_census": -128119.25,
+          "delta_vs_fixed": -17782.4375,
+          "delta_vs_paired": 39668.40625,
+          "delta_vs_pooled": 45522.0625,
+          "delta_vs_uniform": 0.0,
+          "edges": 525,
+          "mean_calls_per_edge": 13353.963333333333,
+          "reference_calls": 0.0,
+          "sampled_calls": 3096875.21875,
+          "saving_vs_census": 0.01971710724910746,
+          "saving_vs_fixed": 0.002863764487753437,
+          "saving_vs_paired": -0.0053735675852523285,
+          "saving_vs_pooled": -0.006319481545658517,
+          "saving_vs_uniform": 0.0,
+          "total_calls": 7010830.75,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 13329.886775626635
+        }
+      },
+      "cold": {
+        "fixed": {
+          "census_calls": 14277900.0,
+          "ci95_vs_census": [
+            0.23792407306349353,
+            0.2517371123825611
+          ],
+          "ci95_vs_fixed": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_paired": [
+            -0.04830346579022839,
+            -0.025674917849509447
+          ],
+          "ci95_vs_pooled": [
+            -0.07249491415471224,
+            -0.050243024000862634
+          ],
+          "ci95_vs_uniform": [
+            -0.06059957586499794,
+            -0.051023572411128294
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -3469699.0625,
+          "delta_vs_fixed": 0.0,
+          "delta_vs_paired": 402786.21875,
+          "delta_vs_pooled": 646316.40625,
+          "delta_vs_uniform": 572375.71875,
+          "edges": 525,
+          "mean_calls_per_edge": 20587.049404761903,
+          "reference_calls": 7138950.0,
+          "sampled_calls": 3669250.9375,
+          "saving_vs_census": 0.24396211163270198,
+          "saving_vs_fixed": 0.0,
+          "saving_vs_paired": -0.03656621741731894,
+          "saving_vs_pooled": -0.06121147446965106,
+          "saving_vs_uniform": -0.05571458076901085,
+          "total_calls": 10808200.9375,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 20561.206412037034
+        },
+        "paired": {
+          "census_calls": 14277900.0,
+          "ci95_vs_census": [
+            0.261089627096457,
+            0.2799554639148952
+          ],
+          "ci95_vs_fixed": [
+            0.02463228322392566,
+            0.045518065037503906
+          ],
+          "ci95_vs_paired": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_pooled": [
+            -0.026727082784552783,
+            -0.02082771773316155
+          ],
+          "ci95_vs_uniform": [
+            -0.029847947639963842,
+            -0.007818085658024101
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -3872485.28125,
+          "delta_vs_fixed": -402786.21875,
+          "delta_vs_paired": 0.0,
+          "delta_vs_pooled": 243530.1875,
+          "delta_vs_uniform": 169589.5,
+          "edges": 525,
+          "mean_calls_per_edge": 19819.83755952381,
+          "reference_calls": 7138950.0,
+          "sampled_calls": 3266464.71875,
+          "saving_vs_census": 0.27029058421550656,
+          "saving_vs_fixed": 0.034739810619680254,
+          "saving_vs_paired": 0.0,
+          "saving_vs_pooled": -0.023816511081558092,
+          "saving_vs_uniform": -0.018991058319089496,
+          "total_calls": 10405414.71875,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 3,
+          "trajectory_mean_calls_per_edge": 19845.177271675086
+        },
+        "pooled": {
+          "census_calls": 14277900.0,
+          "ci95_vs_census": [
+            0.2793167799817948,
+            0.2955773804991352
+          ],
+          "ci95_vs_fixed": [
+            0.04743922016013508,
+            0.06717051462937099
+          ],
+          "ci95_vs_paired": [
+            0.020364573845566513,
+            0.025999061104433605
+          ],
+          "ci95_vs_pooled": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_uniform": [
+            -0.006764106957130115,
+            0.015608435302659762
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -4116015.46875,
+          "delta_vs_fixed": -646316.40625,
+          "delta_vs_paired": -243530.1875,
+          "delta_vs_pooled": 0.0,
+          "delta_vs_uniform": -73940.6875,
+          "edges": 525,
+          "mean_calls_per_edge": 19355.970535714285,
+          "reference_calls": 7138950.0,
+          "sampled_calls": 3022934.53125,
+          "saving_vs_census": 0.28731751260951455,
+          "saving_vs_fixed": 0.05719324008200951,
+          "saving_vs_paired": 0.02322414787954674,
+          "saving_vs_pooled": 0.0,
+          "saving_vs_uniform": 0.004672840609107973,
+          "total_calls": 10161884.53125,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 13,
+          "trajectory_mean_calls_per_edge": 19382.112927071645
+        },
+        "routed": {
+          "census_calls": 14277900.0,
+          "ci95_vs_census": [
+            0.28959393518458765,
+            0.30607322563754225
+          ],
+          "ci95_vs_fixed": [
+            0.06287095178905464,
+            0.07861877531186602
+          ],
+          "ci95_vs_paired": [
+            0.03262021562022078,
+            0.04204447264126847
+          ],
+          "ci95_vs_pooled": [
+            0.009625670618090979,
+            0.019373617296873428
+          ],
+          "ci95_vs_uniform": [
+            0.011191069178268134,
+            0.02728242533588571
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -4261637.53125,
+          "delta_vs_fixed": -791938.46875,
+          "delta_vs_paired": -389152.25,
+          "delta_vs_pooled": -145622.0625,
+          "delta_vs_uniform": -219562.75,
+          "edges": 525,
+          "mean_calls_per_edge": 19078.595178571428,
+          "reference_calls": 7138950.0,
+          "sampled_calls": 2877312.46875,
+          "saving_vs_census": 0.2977943268908188,
+          "saving_vs_fixed": 0.07114970647692348,
+          "saving_vs_paired": 0.037561807604749656,
+          "saving_vs_pooled": 0.014660063114252315,
+          "saving_vs_uniform": 0.019452508233621314,
+          "total_calls": 10016262.46875,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 13,
+          "trajectory_mean_calls_per_edge": 19097.18548587729
+        },
+        "uniform": {
+          "census_calls": 14277900.0,
+          "ci95_vs_census": [
+            0.27645171373873506,
+            0.29262016451258865
+          ],
+          "ci95_vs_fixed": [
+            0.048475967141848444,
+            0.057035057954283375
+          ],
+          "ci95_vs_paired": [
+            0.007229134379675213,
+            0.028514573644209756
+          ],
+          "ci95_vs_pooled": [
+            -0.016308789307459073,
+            0.0060918831449659275
+          ],
+          "ci95_vs_uniform": [
+            0.0,
+            0.0
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -4042074.78125,
+          "delta_vs_fixed": -572375.71875,
+          "delta_vs_paired": -169589.5,
+          "delta_vs_pooled": 73940.6875,
+          "delta_vs_uniform": 0.0,
+          "edges": 525,
+          "mean_calls_per_edge": 19496.80994047619,
+          "reference_calls": 7138950.0,
+          "sampled_calls": 3096875.21875,
+          "saving_vs_census": 0.28375009999840706,
+          "saving_vs_fixed": 0.05268242960102624,
+          "saving_vs_paired": 0.018090291257392463,
+          "saving_vs_pooled": -0.005294487516325049,
+          "saving_vs_uniform": 0.0,
+          "total_calls": 10235825.21875,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 19479.132280443322
+        }
+      },
+      "reused": {
+        "fixed": {
+          "census_calls": 7138950.0,
+          "ci95_vs_census": [
+            0.47584814612698706,
+            0.5034742247651222
+          ],
+          "ci95_vs_fixed": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_paired": [
+            -0.16209507402859633,
+            -0.08288549898327158
+          ],
+          "ci95_vs_pooled": [
+            -0.2519560900293544,
+            -0.16864967851789106
+          ],
+          "ci95_vs_uniform": [
+            -0.20851330780772723,
+            -0.1671757344014039
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -3469699.0625,
+          "delta_vs_fixed": 0.0,
+          "delta_vs_paired": 402786.21875,
+          "delta_vs_pooled": 646316.40625,
+          "delta_vs_uniform": 572375.71875,
+          "edges": 525,
+          "mean_calls_per_edge": 6989.049404761905,
+          "reference_calls": 0.0,
+          "sampled_calls": 3669250.9375,
+          "saving_vs_census": 0.48792422326540397,
+          "saving_vs_fixed": 0.0,
+          "saving_vs_paired": -0.12022780992223396,
+          "saving_vs_pooled": -0.20906490410402606,
+          "saving_vs_uniform": -0.18700624154991732,
+          "total_calls": 3669250.9375,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 6963.206412037038
+        },
+        "paired": {
+          "census_calls": 7138950.0,
+          "ci95_vs_census": [
+            0.522179254192914,
+            0.5599109278297904
+          ],
+          "ci95_vs_fixed": [
+            0.07283254424432936,
+            0.1336175084992247
+          ],
+          "ci95_vs_paired": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_pooled": [
+            -0.08850687020855304,
+            -0.07026453145776049
+          ],
+          "ci95_vs_uniform": [
+            -0.10321598484369957,
+            -0.026810458529699484
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -3872485.28125,
+          "delta_vs_fixed": -402786.21875,
+          "delta_vs_paired": 0.0,
+          "delta_vs_pooled": 243530.1875,
+          "delta_vs_uniform": 169589.5,
+          "edges": 525,
+          "mean_calls_per_edge": 6221.837559523809,
+          "reference_calls": 0.0,
+          "sampled_calls": 3266464.71875,
+          "saving_vs_census": 0.5405811684310131,
+          "saving_vs_fixed": 0.10228407679198796,
+          "saving_vs_paired": 0.0,
+          "saving_vs_pooled": -0.07955684608742881,
+          "saving_vs_uniform": -0.06520509385629089,
+          "total_calls": 3266464.71875,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 3,
+          "trajectory_mean_calls_per_edge": 6247.177271675084
+        },
+        "pooled": {
+          "census_calls": 7138950.0,
+          "ci95_vs_census": [
+            0.5586335599635897,
+            0.5911547609982704
+          ],
+          "ci95_vs_fixed": [
+            0.14055170745326698,
+            0.19664967580307596
+          ],
+          "ci95_vs_paired": [
+            0.06536692753062098,
+            0.08106858567562313
+          ],
+          "ci95_vs_pooled": [
+            0.0,
+            0.0
+          ],
+          "ci95_vs_uniform": [
+            -0.026553568444865068,
+            0.05030851856111972
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -4116015.46875,
+          "delta_vs_fixed": -646316.40625,
+          "delta_vs_paired": -243530.1875,
+          "delta_vs_pooled": 0.0,
+          "delta_vs_uniform": -73940.6875,
+          "edges": 525,
+          "mean_calls_per_edge": 5757.970535714286,
+          "reference_calls": 0.0,
+          "sampled_calls": 3022934.53125,
+          "saving_vs_census": 0.5746350252190291,
+          "saving_vs_fixed": 0.16831873461793181,
+          "saving_vs_paired": 0.07337863500089142,
+          "saving_vs_pooled": 0.0,
+          "saving_vs_uniform": 0.012654967427795854,
+          "total_calls": 3022934.53125,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 13,
+          "trajectory_mean_calls_per_edge": 5784.112927071643
+        },
+        "routed": {
+          "census_calls": 7138950.0,
+          "ci95_vs_census": [
+            0.5791878703691753,
+            0.6121464512750845
+          ],
+          "ci95_vs_fixed": [
+            0.1861547684271499,
+            0.23179263999480426
+          ],
+          "ci95_vs_paired": [
+            0.10388299813799531,
+            0.1325998980937492
+          ],
+          "ci95_vs_pooled": [
+            0.03212131241386739,
+            0.0650488933440736
+          ],
+          "ci95_vs_uniform": [
+            0.035861612366033004,
+            0.0891503631083653
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -4261637.53125,
+          "delta_vs_fixed": -791938.46875,
+          "delta_vs_paired": -389152.25,
+          "delta_vs_pooled": -145622.0625,
+          "delta_vs_uniform": -219562.75,
+          "edges": 525,
+          "mean_calls_per_edge": 5480.595178571429,
+          "reference_calls": 0.0,
+          "sampled_calls": 2877312.46875,
+          "saving_vs_census": 0.5955886537816376,
+          "saving_vs_fixed": 0.21030210241053862,
+          "saving_vs_paired": 0.11903019205478385,
+          "saving_vs_pooled": 0.04903447990734437,
+          "saving_vs_uniform": 0.0632558430655013,
+          "total_calls": 2877312.46875,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 13,
+          "trajectory_mean_calls_per_edge": 5499.185485877291
+        },
+        "uniform": {
+          "census_calls": 7138950.0,
+          "ci95_vs_census": [
+            0.5529034274774701,
+            0.5852403290251773
+          ],
+          "ci95_vs_fixed": [
+            0.14252464900692646,
+            0.1711262564963586
+          ],
+          "ci95_vs_paired": [
+            0.020134291195718492,
+            0.08865212434268803
+          ],
+          "ci95_vs_pooled": [
+            -0.05840553593288711,
+            0.019260429465288293
+          ],
+          "ci95_vs_uniform": [
+            0.0,
+            0.0
+          ],
+          "completion_calls": 0.0,
+          "delta_vs_census": -4042074.78125,
+          "delta_vs_fixed": -572375.71875,
+          "delta_vs_paired": -169589.5,
+          "delta_vs_pooled": 73940.6875,
+          "delta_vs_uniform": 0.0,
+          "edges": 525,
+          "mean_calls_per_edge": 5898.809940476191,
+          "reference_calls": 0.0,
+          "sampled_calls": 3096875.21875,
+          "saving_vs_census": 0.5675001999968141,
+          "saving_vs_fixed": 0.15637708081766216,
+          "saving_vs_paired": 0.05534152588168137,
+          "saving_vs_pooled": -0.02004064673743744,
+          "saving_vs_uniform": 0.0,
+          "total_calls": 3096875.21875,
+          "trajectories": 18,
+          "trajectories_beating_uniform": 0,
+          "trajectory_mean_calls_per_edge": 5881.132280443322
+        }
+      }
+    },
+    "edges": 525,
+    "edges_costing_less": 194,
+    "edges_costing_more": 297,
+    "leave_one_out": {
+      "dclm-baseline": {
+        "census_calls": 4759300.0,
+        "ci95_vs_census": [
+          0.5803059189712263,
+          0.6217779860785607
+        ],
+        "ci95_vs_fixed": [
+          0.19150399353965478,
+          0.24282456149591383
+        ],
+        "ci95_vs_paired": [
+          0.09176072030931436,
+          0.12980190384099888
+        ],
+        "ci95_vs_pooled": [
+          0.019202557944040407,
+          0.06533822992629704
+        ],
+        "ci95_vs_uniform": [
+          0.027887012087390396,
+          0.09415416496940168
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -2861017.125,
+        "delta_vs_fixed": -540254.71875,
+        "delta_vs_paired": -237205.3125,
+        "delta_vs_pooled": -79228.46875,
+        "delta_vs_uniform": -141018.59375,
+        "edges": 350,
+        "mean_calls_per_edge": 5423.665357142857,
+        "reference_calls": 0.0,
+        "sampled_calls": 1898282.875,
+        "saving_vs_census": 0.6010919498352277,
+        "saving_vs_fixed": 0.21865875899518572,
+        "saving_vs_paired": 0.11120737334184555,
+        "saving_vs_pooled": 0.041878304565562935,
+        "saving_vs_uniform": 0.06172490316239076,
+        "total_calls": 1898282.875,
+        "trajectories": 12,
+        "trajectories_beating_uniform": 9,
+        "trajectory_mean_calls_per_edge": 5424.351666140573
+      },
+      "dolma1.7": {
+        "census_calls": 4759300.0,
+        "ci95_vs_census": [
+          0.5631648535126766,
+          0.5957846150382834
+        ],
+        "ci95_vs_fixed": [
+          0.16481564177508662,
+          0.2197523803970517
+        ],
+        "ci95_vs_paired": [
+          0.1128758226432922,
+          0.1413263585292894
+        ],
+        "ci95_vs_pooled": [
+          0.03248965393908807,
+          0.06500864249043393
+        ],
+        "ci95_vs_uniform": [
+          0.0272046549437516,
+          0.0873648401711198
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -2774394.75,
+        "delta_vs_fixed": -504523.875,
+        "delta_vs_paired": -287866.59375,
+        "delta_vs_pooled": -101362.9375,
+        "delta_vs_uniform": -140555.59375,
+        "edges": 350,
+        "mean_calls_per_edge": 5671.157857142857,
+        "reference_calls": 0.0,
+        "sampled_calls": 1984905.25,
+        "saving_vs_census": 0.5799379751433209,
+        "saving_vs_fixed": 0.1940334573840321,
+        "saving_vs_paired": 0.1275287292608723,
+        "saving_vs_pooled": 0.049746601901457736,
+        "saving_vs_uniform": 0.05839849823659709,
+        "total_calls": 1984905.25,
+        "trajectories": 12,
+        "trajectories_beating_uniform": 8,
+        "trajectory_mean_calls_per_edge": 5712.003414001122
+      },
+      "fineweb-edu": {
+        "census_calls": 4759300.0,
+        "ci95_vs_census": [
+          0.585550532189936,
+          0.6264934404281969
+        ],
+        "ci95_vs_fixed": [
+          0.18900593811098224,
+          0.24427956295990536
+        ],
+        "ci95_vs_paired": [
+          0.09870047757460025,
+          0.13546422344109346
+        ],
+        "ci95_vs_pooled": [
+          0.034831577135066495,
+          0.07490118620758934
+        ],
+        "ci95_vs_uniform": [
+          0.032818774979014136,
+          0.10391542603468118
+        ],
+        "completion_calls": 0.0,
+        "delta_vs_census": -2887863.1875,
+        "delta_vs_fixed": -539098.34375,
+        "delta_vs_paired": -253232.59375,
+        "delta_vs_pooled": -110652.71875,
+        "delta_vs_uniform": -157551.3125,
+        "edges": 350,
+        "mean_calls_per_edge": 5346.962321428571,
+        "reference_calls": 0.0,
+        "sampled_calls": 1871436.8125,
+        "saving_vs_census": 0.6057360363663642,
+        "saving_vs_fixed": 0.2182140908523981,
+        "saving_vs_paired": 0.11835447356163369,
+        "saving_vs_pooled": 0.05547853325501245,
+        "saving_vs_uniform": 0.06964412779751604,
+        "total_calls": 1871436.8125,
+        "trajectories": 12,
+        "trajectories_beating_uniform": 9,
+        "trajectory_mean_calls_per_edge": 5361.20137749018
+      }
+    },
+    "methods": {
+      "fixed": {
+        "affected_edges": 13,
+        "below_cap": true,
+        "by_half": {
+          "early": {
+            "affected_edges": 4,
+            "below_cap": true,
+            "edges": 267,
+            "errors": 4,
+            "max_errors_on_edge": 1,
+            "mean_calls": 6564.59761235955,
+            "mean_rounds": 5.334269662921348,
+            "rate": 0.00046816479400749064,
+            "trajectories": 18,
+            "trajectory_mean_calls": 6542.9381195887445,
+            "trials": 8544
+          },
+          "late": {
+            "affected_edges": 9,
+            "below_cap": true,
+            "edges": 258,
+            "errors": 9,
+            "max_errors_on_edge": 1,
+            "mean_calls": 7428.30765503876,
+            "mean_rounds": 5.711845930232558,
+            "rate": 0.0010901162790697674,
+            "trajectories": 18,
+            "trajectory_mean_calls": 7398.9289996115,
+            "trials": 8256
+          }
+        },
+        "by_truth": {
+          "block": {
+            "affected_edges": 5,
+            "below_cap": true,
+            "edges": 106,
+            "errors": 5,
+            "max_errors_on_edge": 1,
+            "mean_calls": 6147.651238207547,
+            "mean_rounds": 4.6848466981132075,
+            "rate": 0.001474056603773585,
+            "trajectories": 18,
+            "trajectory_mean_calls": 6153.579135664682,
+            "trials": 3392
+          },
+          "ship": {
+            "affected_edges": 8,
+            "below_cap": true,
+            "edges": 419,
+            "errors": 8,
+            "max_errors_on_edge": 1,
+            "mean_calls": 7201.909084128878,
+            "mean_rounds": 5.731056085918855,
+            "rate": 0.0005966587112171838,
+            "trajectories": 18,
+            "trajectory_mean_calls": 7153.165893385958,
+            "trials": 13408
+          }
+        },
+        "edges": 525,
+        "errors": 13,
+        "false_block": {
+          "affected_edges": 8,
+          "below_cap": true,
+          "edges": 419,
+          "errors": 8,
+          "max_errors_on_edge": 1,
+          "mean_calls": 7201.909084128878,
+          "mean_rounds": 5.731056085918855,
+          "rate": 0.0005966587112171838,
+          "trajectories": 18,
+          "trajectory_mean_calls": 7153.165893385958,
+          "trials": 13408
+        },
+        "false_clear": {
+          "affected_edges": 5,
+          "below_cap": true,
+          "edges": 106,
+          "errors": 5,
+          "max_errors_on_edge": 1,
+          "mean_calls": 6147.651238207547,
+          "mean_rounds": 4.6848466981132075,
+          "rate": 0.001474056603773585,
+          "trajectories": 18,
+          "trajectory_mean_calls": 6153.579135664682,
+          "trials": 3392
+        },
+        "max_errors_on_edge": 1,
+        "mean_calls": 6989.049404761905,
+        "mean_rounds": 5.519821428571428,
+        "rate": 0.0007738095238095238,
+        "trajectories": 18,
+        "trajectory_mean_calls": 6963.206412037038,
+        "trials": 16800
+      },
+      "paired": {
+        "affected_edges": 0,
+        "below_cap": true,
+        "by_half": {
+          "early": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 267,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 6333.867860486891,
+            "mean_rounds": 32.22846441947566,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 6290.576682900432,
+            "trials": 8544
+          },
+          "late": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 258,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 6105.899224806201,
+            "mean_rounds": 30.3109253875969,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 6186.2483974358975,
+            "trials": 8256
+          }
+        },
+        "by_truth": {
+          "block": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 106,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 4292.831367924528,
+            "mean_rounds": 34.434551886792455,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 4202.872790591931,
+            "trials": 3392
+          },
+          "ship": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 419,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 6709.843899164678,
+            "mean_rounds": 30.4896330548926,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 6734.336996419464,
+            "trials": 13408
+          }
+        },
+        "edges": 525,
+        "errors": 0,
+        "false_block": {
+          "affected_edges": 0,
+          "below_cap": true,
+          "edges": 419,
+          "errors": 0,
+          "max_errors_on_edge": 0,
+          "mean_calls": 6709.843899164678,
+          "mean_rounds": 30.4896330548926,
+          "rate": 0.0,
+          "trajectories": 18,
+          "trajectory_mean_calls": 6734.336996419464,
+          "trials": 13408
+        },
+        "false_clear": {
+          "affected_edges": 0,
+          "below_cap": true,
+          "edges": 106,
+          "errors": 0,
+          "max_errors_on_edge": 0,
+          "mean_calls": 4292.831367924528,
+          "mean_rounds": 34.434551886792455,
+          "rate": 0.0,
+          "trajectories": 18,
+          "trajectory_mean_calls": 4202.872790591931,
+          "trials": 3392
+        },
+        "max_errors_on_edge": 0,
+        "mean_calls": 6221.837559523809,
+        "mean_rounds": 31.28613095238095,
+        "rate": 0.0,
+        "trajectories": 18,
+        "trajectory_mean_calls": 6247.177271675084,
+        "trials": 16800
+      },
+      "pooled": {
+        "affected_edges": 0,
+        "below_cap": true,
+        "by_half": {
+          "early": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 267,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 5940.585088951311,
+            "mean_rounds": 30.4812734082397,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5896.156602182539,
+            "trials": 8544
+          },
+          "late": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 258,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 5568.985707364341,
+            "mean_rounds": 27.870639534883722,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5653.0222416472425,
+            "trials": 8256
+          }
+        },
+        "by_truth": {
+          "block": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 106,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 4214.581073113208,
+            "mean_rounds": 34.43278301886792,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 4136.648429232804,
+            "trials": 3392
+          },
+          "ship": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 419,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 6148.422285202864,
+            "mean_rounds": 27.874105011933175,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 6181.95056705351,
+            "trials": 13408
+          }
+        },
+        "edges": 525,
+        "errors": 0,
+        "false_block": {
+          "affected_edges": 0,
+          "below_cap": true,
+          "edges": 419,
+          "errors": 0,
+          "max_errors_on_edge": 0,
+          "mean_calls": 6148.422285202864,
+          "mean_rounds": 27.874105011933175,
+          "rate": 0.0,
+          "trajectories": 18,
+          "trajectory_mean_calls": 6181.95056705351,
+          "trials": 13408
+        },
+        "false_clear": {
+          "affected_edges": 0,
+          "below_cap": true,
+          "edges": 106,
+          "errors": 0,
+          "max_errors_on_edge": 0,
+          "mean_calls": 4214.581073113208,
+          "mean_rounds": 34.43278301886792,
+          "rate": 0.0,
+          "trajectories": 18,
+          "trajectory_mean_calls": 4136.648429232804,
+          "trials": 3392
+        },
+        "max_errors_on_edge": 0,
+        "mean_calls": 5757.970535714286,
+        "mean_rounds": 29.198333333333334,
+        "rate": 0.0,
+        "trajectories": 18,
+        "trajectory_mean_calls": 5784.112927071643,
+        "trials": 16800
+      },
+      "routed": {
+        "affected_edges": 2,
+        "below_cap": true,
+        "by_half": {
+          "early": {
+            "affected_edges": 1,
+            "below_cap": true,
+            "edges": 267,
+            "errors": 1,
+            "max_errors_on_edge": 1,
+            "mean_calls": 5480.592696629214,
+            "mean_rounds": 26.196161048689138,
+            "rate": 0.00011704119850187266,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5452.998812229437,
+            "trials": 8544
+          },
+          "late": {
+            "affected_edges": 1,
+            "below_cap": true,
+            "edges": 258,
+            "errors": 2,
+            "max_errors_on_edge": 2,
+            "mean_calls": 5480.597747093023,
+            "mean_rounds": 27.266351744186046,
+            "rate": 0.00024224806201550387,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5535.578778651903,
+            "trials": 8256
+          }
+        },
+        "by_truth": {
+          "block": {
+            "affected_edges": 2,
+            "below_cap": true,
+            "edges": 106,
+            "errors": 3,
+            "max_errors_on_edge": 2,
+            "mean_calls": 3604.1182193396226,
+            "mean_rounds": 27.167747641509433,
+            "rate": 0.000884433962264151,
+            "trajectories": 18,
+            "trajectory_mean_calls": 3536.5940414186507,
+            "trials": 3392
+          },
+          "ship": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 419,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 5955.3125,
+            "mean_rounds": 26.609337708830548,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5980.520197841772,
+            "trials": 13408
+          }
+        },
+        "edges": 525,
+        "errors": 3,
+        "false_block": {
+          "affected_edges": 0,
+          "below_cap": true,
+          "edges": 419,
+          "errors": 0,
+          "max_errors_on_edge": 0,
+          "mean_calls": 5955.3125,
+          "mean_rounds": 26.609337708830548,
+          "rate": 0.0,
+          "trajectories": 18,
+          "trajectory_mean_calls": 5980.520197841772,
+          "trials": 13408
+        },
+        "false_clear": {
+          "affected_edges": 2,
+          "below_cap": true,
+          "edges": 106,
+          "errors": 3,
+          "max_errors_on_edge": 2,
+          "mean_calls": 3604.1182193396226,
+          "mean_rounds": 27.167747641509433,
+          "rate": 0.000884433962264151,
+          "trajectories": 18,
+          "trajectory_mean_calls": 3536.5940414186507,
+          "trials": 3392
+        },
+        "max_errors_on_edge": 2,
+        "mean_calls": 5480.595178571429,
+        "mean_rounds": 26.722083333333334,
+        "rate": 0.00017857142857142857,
+        "trajectories": 18,
+        "trajectory_mean_calls": 5499.185485877291,
+        "trials": 16800
+      },
+      "uniform": {
+        "affected_edges": 2,
+        "below_cap": true,
+        "by_half": {
+          "early": {
+            "affected_edges": 1,
+            "below_cap": true,
+            "edges": 267,
+            "errors": 1,
+            "max_errors_on_edge": 1,
+            "mean_calls": 5379.524695692884,
+            "mean_rounds": 25.06694756554307,
+            "rate": 0.00011704119850187266,
+            "trajectories": 18,
+            "trajectory_mean_calls": 5360.979034541848,
+            "trials": 8544
+          },
+          "late": {
+            "affected_edges": 1,
+            "below_cap": true,
+            "edges": 258,
+            "errors": 2,
+            "max_errors_on_edge": 2,
+            "mean_calls": 6436.209786821705,
+            "mean_rounds": 28.480377906976745,
+            "rate": 0.00024224806201550387,
+            "trajectories": 18,
+            "trajectory_mean_calls": 6420.104391025641,
+            "trials": 8256
+          }
+        },
+        "by_truth": {
+          "block": {
+            "affected_edges": 2,
+            "below_cap": true,
+            "edges": 106,
+            "errors": 3,
+            "max_errors_on_edge": 2,
+            "mean_calls": 3601.21875,
+            "mean_rounds": 24.301002358490567,
+            "rate": 0.000884433962264151,
+            "trajectories": 18,
+            "trajectory_mean_calls": 3540.8841600529104,
+            "trials": 3392
+          },
+          "ship": {
+            "affected_edges": 0,
+            "below_cap": true,
+            "edges": 419,
+            "errors": 0,
+            "max_errors_on_edge": 0,
+            "mean_calls": 6480.062127088306,
+            "mean_rounds": 27.36254474940334,
+            "rate": 0.0,
+            "trajectories": 18,
+            "trajectory_mean_calls": 6449.093929390213,
+            "trials": 13408
+          }
+        },
+        "edges": 525,
+        "errors": 3,
+        "false_block": {
+          "affected_edges": 0,
+          "below_cap": true,
+          "edges": 419,
+          "errors": 0,
+          "max_errors_on_edge": 0,
+          "mean_calls": 6480.062127088306,
+          "mean_rounds": 27.36254474940334,
+          "rate": 0.0,
+          "trajectories": 18,
+          "trajectory_mean_calls": 6449.093929390213,
+          "trials": 13408
+        },
+        "false_clear": {
+          "affected_edges": 2,
+          "below_cap": true,
+          "edges": 106,
+          "errors": 3,
+          "max_errors_on_edge": 2,
+          "mean_calls": 3601.21875,
+          "mean_rounds": 24.301002358490567,
+          "rate": 0.000884433962264151,
+          "trajectories": 18,
+          "trajectory_mean_calls": 3540.8841600529104,
+          "trials": 3392
+        },
+        "max_errors_on_edge": 2,
+        "mean_calls": 5898.809940476191,
+        "mean_rounds": 26.74440476190476,
+        "rate": 0.00017857142857142857,
+        "trajectories": 18,
+        "trajectory_mean_calls": 5881.132280443322,
+        "trials": 16800
+      }
+    },
+    "net_blocks": 106,
+    "net_blocks_with_nondecreasing_accuracy": 7,
+    "net_only": 0,
+    "retention_blocks": 500,
+    "retention_only": 394,
+    "worst": {
+      "delta_vs_uniform": 2074.0,
+      "fixed_calls": 6084.9375,
+      "fixed_errors": 0,
+      "late": 1,
+      "mode": "next",
+      "n": 13598,
+      "new": 7381,
+      "old": 6745,
+      "paired_calls": 7692.5625,
+      "paired_errors": 0,
+      "pooled_calls": 7621.90625,
+      "pooled_errors": 0,
+      "ref": 42500,
+      "retention": "block",
+      "routed_calls": 7626.0,
+      "routed_errors": 0,
+      "run": "dolma1.7-750M-2",
+      "saving_vs_uniform": -0.37355907780979825,
+      "step": 43750,
+      "trials": 32,
+      "truth": "ship",
+      "uniform_calls": 5552.0,
+      "uniform_errors": 0,
+      "worst_net_drop": 0.014206787687450671,
+      "worst_task": "winogrande"
+    },
+    "worst_relative": {
+      "delta_vs_uniform": 1544.0,
+      "fixed_calls": 2165.75,
+      "fixed_errors": 0,
+      "late": 1,
+      "mode": "next",
+      "n": 13598,
+      "new": 7315,
+      "old": 7810,
+      "paired_calls": 3348.0,
+      "paired_errors": 0,
+      "pooled_calls": 3348.0,
+      "pooled_errors": 0,
+      "ref": 33750,
+      "retention": "block",
+      "routed_calls": 2430.0,
+      "routed_errors": 0,
+      "run": "fineweb-edu-750M-2",
+      "saving_vs_uniform": -1.742663656884876,
+      "step": 35000,
+      "trials": 32,
+      "truth": "block",
+      "uniform_calls": 886.0,
+      "uniform_errors": 0,
+      "worst_net_drop": 0.145565749235474,
+      "worst_task": "boolq"
+    },
+    "worst_run": {
+      "census_calls": 299156,
+      "completion_calls": 0.0,
+      "delta_vs_census": -172523.96875,
+      "delta_vs_fixed": -26807.78125,
+      "delta_vs_paired": -24373.0625,
+      "delta_vs_pooled": -12350.125,
+      "delta_vs_uniform": 3102.8125,
+      "edges": 22,
+      "method": "routed",
+      "mixture": "fineweb-edu",
+      "mode": "next",
+      "reference_calls": 0,
+      "run": "fineweb-edu-750M-14",
+      "sampled_calls": 126632.03125,
+      "saving_vs_census": 0.5767023517830162,
+      "saving_vs_fixed": 0.1747120308166435,
+      "saving_vs_paired": 0.161405565168228,
+      "saving_vs_pooled": 0.08886122746422709,
+      "saving_vs_uniform": -0.025118045199326575,
+      "scenario": "reused",
+      "seed": "14",
+      "size": "750M",
+      "total_calls": 126632.03125
+    }
+  },
+  "panel": {
+    "checkpoints": 543,
+    "partial_mode": false,
+    "questions": 13598,
+    "repetitions": 32,
+    "tasks": {
+      "arc_challenge": 1172,
+      "arc_easy": 2376,
+      "boolq": 3270,
+      "csqa": 1221,
+      "openbookqa": 500,
+      "piqa": 1838,
+      "socialiqa": 1954,
+      "winogrande": 1267
+    },
+    "trajectories": 18
+  }
+}

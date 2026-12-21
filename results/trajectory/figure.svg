@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 484" role="img" aria-labelledby="title desc">
+<title id="title">How reference scoring changes the cost of a routed audit</title>
+<desc id="desc">Positive savings mean fewer questions. Dots compare routing to anytime uniform sampling and squares compare it to six fixed looks.</desc>
+<rect width="1140" height="484" fill="#f8f9f6"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#112b2a">
+<text x="34" y="48" font-size="31" font-weight="700">How much does routing save?</text>
+<text x="34" y="81" font-size="18">Average reduction in questions scored, relative to each comparator. Higher is better.</text>
+<text x="909" y="120" font-size="18" text-anchor="middle" font-weight="bold" fill="#2456a9">Anytime</text>
+<text x="1031" y="120" font-size="18" text-anchor="middle" font-weight="bold" fill="#a04518">Six looks</text>
+<path d="M 314.0 133 V 405" stroke="#d2dcd7"/><text x="314.0" y="120" fill="#445e59" text-anchor="middle" font-size="16">-5%</text>
+<path d="M 392.3 133 V 405" stroke="#627573"/><text x="392.3" y="120" fill="#445e59" text-anchor="middle" font-size="16">0%</text>
+<path d="M 470.7 133 V 405" stroke="#d2dcd7"/><text x="470.7" y="120" fill="#445e59" text-anchor="middle" font-size="16">5%</text>
+<path d="M 549.0 133 V 405" stroke="#d2dcd7"/><text x="549.0" y="120" fill="#445e59" text-anchor="middle" font-size="16">10%</text>
+<path d="M 627.3 133 V 405" stroke="#d2dcd7"/><text x="627.3" y="120" fill="#445e59" text-anchor="middle" font-size="16">15%</text>
+<path d="M 705.7 133 V 405" stroke="#d2dcd7"/><text x="705.7" y="120" fill="#445e59" text-anchor="middle" font-size="16">20%</text>
+<path d="M 784.0 133 V 405" stroke="#d2dcd7"/><text x="784.0" y="120" fill="#445e59" text-anchor="middle" font-size="16">25%</text>
+<text x="35" y="175" font-size="20">Existing references</text>
+<g fill="#2456a9"><path d="M 448.5 158 H 532.0" stroke="#2456a9" stroke-width="4" stroke-linecap="round"/><circle cx="491.4" cy="158" r="6"/><text x="909" y="175" font-size="20" text-anchor="middle" font-weight="bold">+6.33%</text></g>
+<g fill="#a04518"><path d="M 684.0 178 H 755.5" stroke="#a04518" stroke-width="4" stroke-linecap="round"/><rect x="715.8" y="172" width="12" height="12"/><text x="1031" y="175" font-size="20" text-anchor="middle" font-weight="bold">+21.03%</text></g>
+<text x="35" y="243" font-size="20">Fresh references</text>
+<path d="M 34 202 H 1100" stroke="#dce4de"/>
+<g fill="#2456a9"><path d="M 409.9 226 H 435.1" stroke="#2456a9" stroke-width="4" stroke-linecap="round"/><circle cx="422.8" cy="226" r="6"/><text x="909" y="243" font-size="20" text-anchor="middle" font-weight="bold">+1.95%</text></g>
+<g fill="#a04518"><path d="M 490.8 246 H 515.5" stroke="#a04518" stroke-width="4" stroke-linecap="round"/><rect x="497.8" y="240" width="12" height="12"/><text x="1031" y="243" font-size="20" text-anchor="middle" font-weight="bold">+7.11%</text></g>
+<text x="35" y="311" font-size="20">Blocks of five</text>
+<path d="M 34 270 H 1100" stroke="#dce4de"/>
+<g fill="#2456a9"><path d="M 417.0 294 H 464.0" stroke="#2456a9" stroke-width="4" stroke-linecap="round"/><circle cx="440.2" cy="294" r="6"/><text x="909" y="311" font-size="20" text-anchor="middle" font-weight="bold">+3.06%</text></g>
+<g fill="#a04518"><path d="M 569.4 314 H 626.9" stroke="#a04518" stroke-width="4" stroke-linecap="round"/><rect x="591.1" y="308" width="12" height="12"/><text x="1031" y="311" font-size="20" text-anchor="middle" font-weight="bold">+13.07%</text></g>
+<text x="35" y="379" font-size="20">Continuous chain</text>
+<path d="M 34 338 H 1100" stroke="#dce4de"/>
+<g fill="#2456a9"><path d="M 398.4 362 H 405.2" stroke="#2456a9" stroke-width="4" stroke-linecap="round"/><circle cx="401.8" cy="362" r="6"/><text x="909" y="379" font-size="20" text-anchor="middle" font-weight="bold">+0.61%</text></g>
+<g fill="#a04518"><path d="M 402.7 382 H 409.4" stroke="#a04518" stroke-width="4" stroke-linecap="round"/><rect x="400.1" y="376" width="12" height="12"/><text x="1031" y="379" font-size="20" text-anchor="middle" font-weight="bold">+0.88%</text></g>
+<text x="35" y="441" font-size="17" fill="#445e59">Each of 18 trajectories counts equally. Lines span descriptive 95% bootstrap intervals.</text><text x="35" y="466" font-size="17" fill="#445e59">The chain completes every reference. Only the last checkpoint can save work.</text></g></svg>

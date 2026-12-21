@@ -1,0 +1,15 @@
+reference,candidate,late,task,n,old,lost,recovered,new,net_block,attrition_block,net,retention
+100000,120000,0,ARC-Challenge,1172,384,44,24,364,0,1,ship,block
+100000,120000,0,ARC-Easy,2376,1390,75,74,1389,0,1,ship,block
+120000,138000,0,ARC-Challenge,1172,364,24,42,382,0,1,ship,block
+120000,138000,0,ARC-Easy,2376,1389,63,50,1376,0,0,ship,block
+138000,139000,1,ARC-Challenge,1172,382,18,19,383,0,0,ship,ship
+138000,139000,1,ARC-Easy,2376,1376,46,59,1389,0,0,ship,ship
+139000,140000,1,ARC-Challenge,1172,383,26,16,373,0,1,ship,block
+139000,140000,1,ARC-Easy,2376,1389,49,41,1381,0,0,ship,block
+140000,141000,1,ARC-Challenge,1172,373,16,25,382,0,0,ship,ship
+140000,141000,1,ARC-Easy,2376,1381,51,62,1392,0,0,ship,ship
+141000,142000,1,ARC-Challenge,1172,382,26,15,371,0,1,ship,block
+141000,142000,1,ARC-Easy,2376,1392,51,56,1397,0,0,ship,block
+142000,143000,1,ARC-Challenge,1172,371,13,29,387,0,0,ship,ship
+142000,143000,1,ARC-Easy,2376,1397,51,51,1397,0,0,ship,ship

@@ -1,0 +1,144 @@
+[
+  {
+    "run": "dclm-baseline-top-10p-1B-2",
+    "steps": 28,
+    "missing": [],
+    "extra": []
+  },
+  {
+    "run": "dclm-baseline-top-10p-1B-4",
+    "steps": 28,
+    "missing": [],
+    "extra": []
+  },
+  {
+    "run": "dclm-baseline-top-10p-1B-5",
+    "steps": 29,
+    "missing": [],
+    "extra": [
+      58852
+    ]
+  },
+  {
+    "run": "dclm-baseline-top-10p-750M-14",
+    "steps": 10,
+    "missing": [
+      1250,
+      2500,
+      3750,
+      5000,
+      6250,
+      7500,
+      8750,
+      10000,
+      11250,
+      12500,
+      13750,
+      15000,
+      16250
+    ],
+    "extra": []
+  },
+  {
+    "run": "dclm-baseline-top-10p-750M-15",
+    "steps": 10,
+    "missing": [
+      1250,
+      2500,
+      3750,
+      5000,
+      6250,
+      7500,
+      8750,
+      10000,
+      11250,
+      12500,
+      13750,
+      15000,
+      16250
+    ],
+    "extra": []
+  },
+  {
+    "run": "dclm-baseline-top-10p-750M-2",
+    "steps": 52,
+    "missing": [],
+    "extra": [
+      63599
+    ]
+  },
+  {
+    "run": "dolma1.7-no-reddit-1B-2",
+    "steps": 28,
+    "missing": [],
+    "extra": []
+  },
+  {
+    "run": "dolma1.7-no-reddit-1B-4",
+    "steps": 27,
+    "missing": [
+      60000
+    ],
+    "extra": []
+  },
+  {
+    "run": "dolma1.7-no-reddit-1B-5",
+    "steps": 28,
+    "missing": [],
+    "extra": []
+  },
+  {
+    "run": "dolma1.7-no-reddit-750M-14",
+    "steps": 23,
+    "missing": [],
+    "extra": []
+  },
+  {
+    "run": "dolma1.7-no-reddit-750M-15",
+    "steps": 23,
+    "missing": [],
+    "extra": []
+  },
+  {
+    "run": "dolma1.7-no-reddit-750M-2",
+    "steps": 51,
+    "missing": [],
+    "extra": []
+  },
+  {
+    "run": "falcon-with-cc-1B-2",
+    "steps": 28,
+    "missing": [],
+    "extra": []
+  },
+  {
+    "run": "falcon-with-cc-1B-4",
+    "steps": 28,
+    "missing": [],
+    "extra": []
+  },
+  {
+    "run": "falcon-with-cc-1B-5",
+    "steps": 28,
+    "missing": [],
+    "extra": []
+  },
+  {
+    "run": "falcon-with-cc-750M-14",
+    "steps": 23,
+    "missing": [],
+    "extra": []
+  },
+  {
+    "run": "falcon-with-cc-750M-15",
+    "steps": 23,
+    "missing": [],
+    "extra": []
+  },
+  {
+    "run": "falcon-with-cc-750M-2",
+    "steps": 51,
+    "missing": [],
+    "extra": []
+  }
+]
