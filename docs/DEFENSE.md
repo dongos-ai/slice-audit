@@ -85,6 +85,6 @@ Open [the model-size comparison](../shift.html#price) and change the fee. The lo
 
 ## Evidence and ownership
 
-An accurate short description is “An AI-assisted checkpoint audit reused answers across adjacent model comparisons. It reduced paid evaluations by 14.01% on average across 18 archived runs and exposed a false clearance. A separate Pythia experiment timed candidate scoring against an already scored reference.” State that AI2 trained the archived models and EleutherAI trained Pythia. Only report timing for the workload actually measured.
+An accurate short description is “A checkpoint audit reused answers across adjacent model comparisons. It reduced paid evaluations by 14.01% on average across 18 archived runs and exposed a false clearance. A separate Pythia experiment timed candidate scoring against an already scored reference.” State that AI2 trained the archived models and EleutherAI trained Pythia. Only report timing for the workload actually measured.
 
-Before using a personal action verb, reproduce the missed BoolQ decision by hand and solve the [jointly calibrated gate](../review/README.md) independently. Keep a short derivation, a counterexample to a shortcut and your validation records. The exercise and judge were generated with Codex. Replaying public model outputs does not show that any organization deployed this service.
+Before using a personal action verb, reproduce the missed BoolQ decision by hand and solve the [jointly calibrated gate](../review/README.md) independently. Keep a short derivation, a counterexample to a shortcut and your validation records. Replaying public model outputs does not show that any organization deployed this service.

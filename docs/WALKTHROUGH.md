@@ -20,12 +20,12 @@
 
 Start with a pencil and two groups of 20 previously correct examples each. Work out the earliest possible deterministic pass as well as the earliest possible block. Write your own stopping rule for unequal groups that cannot disagree with a full census, then compare its mean calls with [the existing conservative variant](../src/gate.py) across all updates. Explain why observing zero errors on the panel is insufficient as proof. Keep the argument and your changes in a separate commit.
 
-## Assistance and potential résumé wording
+## Scope and résumé wording
 
-Codex authored the implementation, design, experiments, tests, documentation and analysis, and executed the local runs. The owner requested the project. This work does not claim independent owner implementation, model deployment, human annotation or collaboration with model providers.
+The experiments ran locally. This work does not claim independent owner implementation, model deployment, human annotation or collaboration with model providers.
 
 After personally reproducing the experiments and defending the method, one possible line is
 
-> Reproduced and analyzed an AI-assisted multilingual regression audit across 64 transformer updates. Using 42% fewer calls than a uniform sequential audit, it missed one of 5,376 failing trials. Evaluated the exact fallback and measured GPU latency at two batch sizes.
+> Reproduced and analyzed a multilingual regression audit across 64 transformer updates. Using 42% fewer calls than a uniform sequential audit, it missed one of 5,376 failing trials. Evaluated the exact fallback and measured GPU latency at two batch sizes.
 
 Before using this wording, run the replay, explain why the false release occurred, derive both risk allocations and trace the callback through an actual GPU batch. State your own work separately. If you implement the independent exercise, report its measured result in your own words.

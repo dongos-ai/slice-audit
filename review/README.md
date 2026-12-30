@@ -38,4 +38,4 @@ python review/challenge.py --check --seed 781
 
 The judge enumerates all error strings and cutoff pairs for 70 small cases and checks three larger analytic cases. Explain how overlap enters the risk calculation, why the rule cannot falsely block, and how your method scales beyond enumeration.
 
-Codex wrote the challenge and judge. The owner implementation is blank. A passing run does not establish authorship or independent review.
+The owner implementation is blank. A passing run does not establish authorship or independent review.

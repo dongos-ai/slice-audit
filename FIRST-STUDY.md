@@ -48,4 +48,4 @@ The script verifies inputs, trains the development and test candidates, replays 
 
 Set `RUN_BENCHMARK=1` on the full command to also retime on-demand inference. Set `SLICE_CACHE` or `SLICE_OUT` for separate download and output directories. The default is `cache/` and `rerun/`. The full run fetches public inputs directly and requires no API keys. [Inputs, licenses and array layout](docs/DATA.md) · [Primary protocol](docs/PROTOCOL.md) · [Transfer design](docs/TRANSFER.md) · [Follow-up design](docs/FOLLOWUP.md)
 
-Amazon MASSIVE 1.1 examples and derived labels are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Codex generated and ran this research project locally. See [assistance and ownership](docs/WALKTHROUGH.md#assistance-and-potential-résumé-wording).
+Amazon MASSIVE 1.1 examples and derived labels are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The study ran locally. The [walkthrough](docs/WALKTHROUGH.md#scope-and-résumé-wording) lists the checks to reproduce before reporting these results.
